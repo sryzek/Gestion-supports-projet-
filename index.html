@@ -1,15 +1,16 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
+<link rel="icon" type="image/png" href="./icon.png" />
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Fiche projet — V1.16 (SENTINELLE & Pont PPM)</title>
+<title>Fiche projet — V1.16 (SENTINELLE)</title>
 <link rel="manifest" href="./manifest.json" />
 <link rel="icon" type="image/png" href="./icon.png" />
 <link rel="apple-touch-icon" href="./icon.png" />
 <meta name="theme-color" content="#C00000" />
 <script>
-  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
       navigator.serviceWorker.register('./sw.js').catch(err => console.warn('SW non enregistré:', err));
     });
@@ -25,7 +26,7 @@
   --bad:#E74C3C;
   --border:#e8e8e8;
   --ghost:#9aa3af;
-
+  
   /* Variables pour hauteurs dynamiques */
   --stripH: 34px;
   --tabsH: 44px;
@@ -68,6 +69,7 @@ body.trend-pluie{background:#f5f7fb;}
 body.trend-soleil .sticky-header-group { background: #fffdf5; }
 body.trend-nuages .sticky-header-group { background: #f7f9ff; }
 body.trend-pluie .sticky-header-group { background: #f5f7fb; }
+
 
 /* Bandeau principal */
 .bar{
@@ -146,7 +148,6 @@ body.trend-pluie .sticky-header-group { background: #f5f7fb; }
   display:flex;
   flex-wrap:wrap;
   gap:8px;
-  align-items:center;
 }
 .btn{
   border:none;
@@ -160,18 +161,11 @@ body.trend-pluie .sticky-header-group { background: #f5f7fb; }
   display:inline-flex;
   align-items:center;
   gap:6px;
-  text-decoration:none;
 }
 .btn.secondary{
   background:#e5e7eb;
   color:#111827;
   box-shadow:none;
-}
-.btn.ppm-back{
-  background:#0f172a;
-  color:#fff;
-  font-weight:700;
-  box-shadow:0 3px 8px rgba(15,23,42,.22);
 }
 .btn.link{
   background:transparent;
@@ -185,27 +179,6 @@ body.trend-pluie .sticky-header-group { background: #f5f7fb; }
   font-size:11px;
   margin-bottom:4px;
   color:var(--muted);
-}
-
-/* Bandeau d'alerte contextuelle PPM (non bloquant) */
-.ppm-banner{
-  display:none;
-  margin:6px 0 2px;
-  padding:7px 12px;
-  border-radius:10px;
-  font-size:12px;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
-  flex-wrap:wrap;
-  border:1px solid #bfdbfe;
-  background:#eff6ff;
-  color:#1e3a8a;
-}
-.ppm-banner.warn{
-  border-color:#fdba74;
-  background:#fff7ed;
-  color:#9a3412;
 }
 
 /* Conso ETP : masqué dans la fiche projet */
@@ -564,6 +537,19 @@ canvas#projectGantt{
   font-size:12px;
   box-shadow:0 1px 3px rgba(15,23,42,.12);
 }
+.bc-demandes-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  margin-top:6px;
+  padding:3px 9px;
+  border-radius:999px;
+  background:#eff6ff;
+  border:1px solid #bfdbfe;
+  color:#1d4ed8;
+  font-size:11px;
+  font-weight:700;
+}
 
 /* Éditeur Modal */
 .editor-backdrop{
@@ -656,44 +642,45 @@ canvas#projectGantt{
 .edit-card-budget{ border-left:8px solid #c00000; }
 .edit-card-charges{ border-left:8px solid #1f5fbf; }
 
+
 /* =========================
    CSS D'IMPRESSION STRICTEMENT LIMITÉ À 2 PAGES
 ========================= */
 @page{ size: A4 landscape; margin: 10mm; }
 
 @media print {
-  * {
-    -webkit-print-color-adjust: exact !important;
+- {
+    -webkit-print-color-adjust: exact !important; 
     print-color-adjust: exact !important;
   }
-
-  html, body {
-    background: #fff !important;
-    font-size: 11px !important;
+  
+  html, body { 
+    background: #fff !important; 
+    font-size: 11px !important; 
   }
 
-  .sticky-header-group {
-    position: static !important;
-    background: transparent !important;
-    padding: 0 !important;
-    margin: 0 !important;
-    box-shadow: none !important;
+  .sticky-header-group { 
+    position: static !important; 
+    background: transparent !important; 
+    padding: 0 !important; 
+    margin: 0 !important; 
+    box-shadow: none !important; 
     border: none !important;
   }
-  .toolbar, #editor, .help, .page-ver, .no-print, .support-section, .btn, button, .ppm-banner {
-    display: none !important;
+  .toolbar, #editor, .help, .page-ver, .no-print, .support-section, .btn, button { 
+    display: none !important; 
   }
   .charges-block { display: none !important; }
 
   .wrap { max-width: none !important; margin: 0 !important; padding: 0 !important; box-shadow: none !important; }
-
-  .bar {
-    box-shadow: none !important;
-    background: var(--brand) !important;
-    color: #fff !important;
-    border-radius: 10px !important;
-    padding: 6px 12px !important;
-    margin-bottom: 6px !important;
+  
+  .bar { 
+    box-shadow: none !important; 
+    background: var(--brand) !important; 
+    color: #fff !important; 
+    border-radius: 10px !important; 
+    padding: 6px 12px !important; 
+    margin-bottom: 6px !important; 
   }
   .bar::before { display: none !important; }
   .bar * { color: #fff !important; }
@@ -702,37 +689,37 @@ canvas#projectGantt{
   .title .meta-line { font-size: 12px !important; }
 
   .section { margin-top: 6px !important; break-inside: avoid; page-break-inside: avoid; }
-  .box {
-    padding: 8px 12px !important;
-    border: 1px solid var(--border) !important;
-    border-radius: 10px !important;
-    background: #fff !important;
+  .box { 
+    padding: 8px 12px !important; 
+    border: 1px solid var(--border) !important; 
+    border-radius: 10px !important; 
+    background: #fff !important; 
   }
   .sect { font-size: 12px !important; margin-bottom: 4px !important; color: #111 !important; }
   .kv, ul { font-size: 12px !important; line-height: 1.3 !important; }
   ul { margin-top: 2px !important; margin-bottom: 2px !important; padding-left: 16px !important; }
   li { margin-bottom: 2px !important; }
-
+  
   .tendance-grid { gap: 6px !important; margin-top: 4px !important; display: flex !important; }
-  .tendance-item {
-    flex: 1; padding: 6px !important; border: 1px solid #e0e0e0 !important;
-    border-radius: 8px !important; background: #fdfdfd !important;
+  .tendance-item { 
+    flex: 1; padding: 6px !important; border: 1px solid #e0e0e0 !important; 
+    border-radius: 8px !important; background: #fdfdfd !important; 
   }
   .tendance-label { font-size: 11px !important; margin-bottom: 4px !important; }
-  .tendance-item .trend-badge {
-    width: 34px !important; height: 34px !important; font-size: 18px !important;
-    margin: 0 auto 4px !important; border: 1px solid #eee !important;
+  .tendance-item .trend-badge { 
+    width: 34px !important; height: 34px !important; font-size: 18px !important; 
+    margin: 0 auto 4px !important; border: 1px solid #eee !important; 
   }
   .trend-state { font-size: 13px !important; margin-bottom: 2px !important; }
   .trend-detail { font-size: 11px !important; }
   .tendance-status { gap: 2px !important; }
   .tendance-status li { font-size: 12px !important; }
   .dot { width: 8px !important; height: 8px !important; margin-right: 4px !important; }
-
+  
   .progress-wrapper { margin-top: 4px !important; }
   .progress-meta { font-size: 12px !important; margin-bottom: 4px !important; }
   .progress-bar-bg { height: 8px !important; background: #eee !important; }
-
+  
   .lists-grid { gap: 8px !important; display: flex !important; }
   .lists-grid > div { flex: 1; }
   .lists-grid strong { font-size: 12px !important; display: inline-block; margin-bottom: 2px !important; }
@@ -747,16 +734,16 @@ canvas#projectGantt{
   .bc-kpi .unit { font-size: 12px !important; }
   .bc-note { font-size: 11px !important; margin-top: 4px !important; }
   .bc-pill { font-size: 11px !important; padding: 2px 6px !important; border: 1px solid #e0e0e0 !important; background: #fff !important; }
-
+  
   .planning-section { page-break-before: avoid !important; break-before: avoid !important; margin-top: 8px !important; }
   .timeline-card { padding: 6px !important; border: 1px solid var(--border) !important; }
   .gantt-wrap { padding: 0 !important; border: none !important; background: #fff !important; overflow: hidden !important; }
-
+  
   canvas#projectGantt { width: 100% !important; max-height: 125mm !important; object-fit: contain !important; }
 
   .legend { font-size: 11px !important; margin-top: 6px !important; gap: 8px !important; justify-content: center !important; }
   .legend-color { width: 12px !important; height: 8px !important; border: 1px solid #ccc !important; }
-
+  
   .info { display: none !important; }
 }
 
@@ -791,13 +778,14 @@ canvas#projectGantt{
 .slider:before { position: absolute; content: ""; height: 12px; width: 12px; left: 3px; bottom: 3px; background-color: white; transition: .4s; border-radius: 50%; }
 input:checked + .slider { background-color: #E67E22; }
 input:checked + .slider:before { transform: translateX(18px); }
+
 </style>
 </head>
 
 <body class="trend-nuages">
 
 <div class="wrap" id="printRoot">
-
+  
   <div class="sticky-header-group">
     <div class="bar">
       <div class="bar-inner">
@@ -821,7 +809,6 @@ input:checked + .slider:before { transform: translateX(18px); }
     </div>
 
     <div class="toolbar">
-      <a id="btnBackPpm" class="btn ppm-back" href="https://sryzek.github.io/Gouvernance-PMO/Gouvernance%20-%202.%20Portefeuille.html" style="display:none;">⬅️ Retour Gouvernance PPM</a>
       <button class="btn" onclick="window.print()">🖨️ Exporter en PDF (2 pages)</button>
       <button class="btn" onclick="openEditor()">✏️ Éditer la présentation</button>
       <button class="btn secondary" onclick="saveJson()">💾 Sauvegarder (.json)</button>
@@ -836,16 +823,11 @@ input:checked + .slider:before { transform: translateX(18px); }
         </label>
         <span style="font-weight:bold; font-size:12px; color:#555;">MODE SENTINELLE</span>
         <span id="badgeSentinelle" class="sentinelle-badge">🛡️ ACTIF</span>
-      </div>
+        </div>
     </div>
-
-    <div id="ppmBanner" class="ppm-banner no-print">
-      <span id="ppmBannerText"></span>
-      <button class="btn secondary" style="padding:3px 10px; font-size:11px;" onclick="hidePpmBanner()">Masquer</button>
-    </div>
-
+    
     <div class="help">
-      Workflow recommandé : <b>1) Présentation du projet (ici)</b> → <b>2) Feuille de route</b> (planning) → <b>3) Fiche météo</b> (tendance & actions).
+      Workflow recommandé : <b>1) Présentation du projet (ici)</b> → <b>2) Feuille de route</b> (chantiers) → <b>3) Ressources DNSI</b> (sollicitations datées) → <b>4) Fiche météo</b> (tendance & actions).
     </div>
 
     <div class="section support-section">
@@ -854,6 +836,10 @@ input:checked + .slider:before { transform: translateX(18px); }
         <div class="support-flow">
           <button class="support-chip primary" onclick="openFeuilleDeRoute()">
             📅 Feuille de route
+          </button>
+          <span class="support-arrow">➜</span>
+          <button class="support-chip" onclick="openRessources()">
+            👥 Ressources DNSI
           </button>
           <span class="support-arrow">➜</span>
           <button class="support-chip" onclick="openRaci()">
@@ -874,7 +860,7 @@ input:checked + .slider:before { transform: translateX(18px); }
         </div>
       </div>
     </div>
-  </div>
+  </div> 
 
   <div class="page-ver">V1.16</div>
 
@@ -944,13 +930,14 @@ input:checked + .slider:before { transform: translateX(18px); }
       </div>
 
       <div class="info">
-        Vert : conforme · Orange : sous vigilance · Rouge : dégradé.
+        Vert : conforme · Orange : sous vigilance · Rouge : dégradé.  
         <b>Non modifiable ici :</b> cette tendance est alimentée par la fiche météo.
       </div>
       <button class="btn link" onclick="openMeteo()">➡ <span class="no-print">Modifier la tendance dans la fiche météo</span></button>
     </div>
   </div>
 
+  
   <div class="section">
     <div class="box">
       <div class="sect">ÉTAT D’AVANCEMENT</div>
@@ -1030,7 +1017,11 @@ input:checked + .slider:before { transform: translateX(18px); }
             <div class="unit">jours</div>
           </div>
           <div class="bc-pills" id="chargesProjetTeams"></div>
+          <div id="chargesProjetDemandesMeta" class="no-print"></div>
           <div class="bc-note" id="chargesProjetAssumption"></div>
+          <div class="no-print" style="margin-top:6px;">
+            <button class="btn link" onclick="openRessources()">➡ Détailler les sollicitations par chantier dans Ressources DNSI</button>
+          </div>
         </div>
       </div>
       <div class="info" style="margin-top:6px;">
@@ -1046,12 +1037,12 @@ input:checked + .slider:before { transform: translateX(18px); }
         <div id="ganttContainer"></div>
       </div>
       <div class="info">
-        <b>Non modifiable ici :</b> ce planning vient de la feuille de route cible.
+        <b>Non modifiable ici :</b> ce planning vient de la feuille de route cible.  
       </div>
       <button class="btn link" onclick="openFeuilleDeRoute()">➡ <span class="no-print">Modifier le planning dans la feuille de route</span></button>
     </div>
   </div>
-
+  
 </div>
 
 <div class="editor-backdrop" id="editor" role="dialog" aria-modal="true" style="display:none">
@@ -1211,7 +1202,7 @@ input:checked + .slider:before { transform: translateX(18px); }
             <label>Hypothèses / commentaire</label>
             <textarea id="e_cp_assumption" placeholder="Hypothèses : éditeur fait l’intégration…"
                       oninput="updateChargesProjetAssumption(this.value)"></textarea>
-            <div class="hint">Le total (jours) est recalculé automatiquement.</div>
+            <div class="hint">Le total (jours) est recalculé automatiquement. Pour la répartition datée par chantier, utilise <b>👥 Ressources DNSI</b>.</div>
           </div>
         </div>
       </div>
@@ -1226,8 +1217,6 @@ input:checked + .slider:before { transform: translateX(18px); }
 
 <script>
 const APP_VERSION = "V1.16";
-const GOV_STORAGE_KEY = "GOUVERNANCE_JSON";
-const PPM_PORTFOLIO_URL = "https://sryzek.github.io/Gouvernance-PMO/Gouvernance%20-%202.%20Portefeuille.html";
 
 /* Modèle interne */
 let data = {
@@ -1281,22 +1270,10 @@ let data = {
       { code: "TIRS",   label: "TIRS / Infra / Réseau", estimated: 0 },
       { code: "SSI",    label: "SSI", estimated: 0 }
     ],
-    totalEstimated: 0
+    totalEstimated: 0,
+    demandes: []
   }
 };
-
-function showPpmBanner(msg, isWarn=false){
-  const el = document.getElementById("ppmBanner");
-  const txt = document.getElementById("ppmBannerText");
-  if(!el || !txt) return;
-  txt.innerHTML = msg;
-  el.classList.toggle("warn", !!isWarn);
-  el.style.display = "flex";
-}
-function hidePpmBanner(){
-  const el = document.getElementById("ppmBanner");
-  if(el) el.style.display = "none";
-}
 
 // --- LOGIQUE SENTINELLE ---
 function toggleSentinelle() {
@@ -1306,114 +1283,30 @@ function toggleSentinelle() {
   pivotModel.config.sentinelleActive = isActive;
 
   if(isActive) {
-    localStorage.setItem('sentinelle_baseline', JSON.stringify(pivotModel));
-    window.open('GOLD_Vigie.html', 'VigieWindow');
+      localStorage.setItem('sentinelle_baseline', JSON.stringify(pivotModel));
+      
+      // OUVERTURE AUTOMATIQUE DE LA VIGIE DANS UN ONGLET UNIQUE
+      window.open('GOLD_Vigie.html', 'VigieWindow');
   }
-
+  
   if (typeof autoSaveToLocalStorage === "function") autoSaveToLocalStorage();
   if (typeof broadcastProjectUpdate === "function") broadcastProjectUpdate();
   updateSentinelleUI();
 }
 
 function updateSentinelleUI() {
-  const isActive = pivotModel && pivotModel.config && pivotModel.config.sentinelleActive;
-  const check = document.getElementById('checkSentinelle');
-  const badge = document.getElementById('badgeSentinelle');
-
-  if(check) check.checked = isActive;
-  if(badge) {
-    badge.style.display = isActive ? 'flex' : 'none';
-    if(!isActive) {
-      badge.innerHTML = "🛡️ ACTIF";
-      badge.classList.remove("mode-corrompu");
+    const isActive = pivotModel && pivotModel.config && pivotModel.config.sentinelleActive;
+    const check = document.getElementById('checkSentinelle');
+    const badge = document.getElementById('badgeSentinelle');
+    
+    if(check) check.checked = isActive;
+    if(badge) {
+        badge.style.display = isActive ? 'flex' : 'none';
+        if(!isActive) {
+            badge.innerHTML = "🛡️ ACTIF";
+            badge.classList.remove("mode-corrompu");
+        }
     }
-  }
-}
-
-/* ==========================================
-   PONT RETOUR VERS GOUVERNANCE PPM (NON INTRUSIF)
-   Ne s'exécute QUE si GOUVERNANCE_JSON existe déjà
-   ET contient cet identifiant de projet.
-   ========================================== */
-function syncPivotBackToGovernance(pivot){
-  try{
-    if(!pivot || !pivot.project) return;
-    const pid = String(pivot.project.id || "").trim();
-    if(!pid) return;
-
-    const rawGov = localStorage.getItem(GOV_STORAGE_KEY);
-    if(!rawGov) return; // Utilisation autonome : on ne crée jamais GOUVERNANCE_JSON
-
-    const gov = JSON.parse(rawGov);
-    if(!gov || !gov.portefeuille || !Array.isArray(gov.portefeuille.projets)) return;
-
-    const existing = gov.portefeuille.projets.find(x => String(x.id) === pid);
-    if(!existing) return; // Projet hors portefeuille PPM : on ne pollue pas la gouvernance
-
-    gov.portefeuille.pivotsById = (gov.portefeuille.pivotsById && typeof gov.portefeuille.pivotsById === "object")
-      ? gov.portefeuille.pivotsById
-      : {};
-    gov.portefeuille.pivotsById[pid] = JSON.parse(JSON.stringify(pivot));
-
-    const proj = pivot.project;
-    if(proj.title) { existing.nom = proj.title; existing.name = proj.title; }
-    if(proj.domain || proj.directionPorteuse) existing.direction = proj.domain || proj.directionPorteuse;
-    if(proj.phaseCourante) existing.phase = proj.phaseCourante;
-
-    const cdpFromPivot = proj.actors?.moe || proj.owner || proj.actors?.directeurProjet || "";
-    if(cdpFromPivot) existing.cdp_nom = cdpFromPivot;
-
-    if(proj.progress && proj.progress.percent != null){
-      const av = Math.max(0, Math.min(100, Number(proj.progress.percent) || 0));
-      existing.avancement = av;
-      existing.avancement_pct = av;
-    }
-
-    if(pivot.budget){
-      const invK = Number(pivot.budget.investK ?? pivot.budget.amountK ?? (pivot.budget.amount != null ? Math.round(Number(pivot.budget.amount)/1000) : existing.budget?.investK ?? 0)) || 0;
-      const fctK = Number(pivot.budget.fonctK ?? existing.budget?.fonctK ?? 0) || 0;
-      existing.budget = {
-        year: Number(pivot.budget.year ?? existing.budget?.year ?? 2026),
-        amountK: invK,
-        investK: invK,
-        fonctK: fctK
-      };
-    }
-
-    if(pivot.chargesProjet && Array.isArray(pivot.chargesProjet.teams) && pivot.chargesProjet.teams.length > 0){
-      let cdpJ = 0, mcoJ = 0;
-      pivot.chargesProjet.teams.forEach(t => {
-        const code = String(t.code || "").toUpperCase();
-        const est = Number(t.estimated ?? 0) || 0;
-        if(["TIRS", "SSI", "MCO", "INFRA"].includes(code)) mcoJ += est;
-        else cdpJ += est;
-      });
-      const totJ = cdpJ + mcoJ;
-      if(totJ > 0){
-        existing.charges = { unite: "jours", cdp: cdpJ, mco: mcoJ, total: totJ };
-        existing.charge_estimee_jours = totJ;
-      }
-    }
-
-    existing.has_pivot = true;
-    existing.hasPivot = true;
-    existing.status = "cadrage_valide";
-    existing._last_pivot_update_at = proj.updatedAt || new Date().toISOString();
-
-    const ts = new Date().toISOString();
-    gov.meta = gov.meta || { schema: "gouvernance-dnsi" };
-    gov.meta.lastUpdatedAt = ts;
-    gov.meta.dernier_enregistrement = ts;
-
-    localStorage.setItem(GOV_STORAGE_KEY, JSON.stringify(gov));
-    try{
-      const bc = new BroadcastChannel("dnsi-gouvernance");
-      bc.postMessage({ type: "GOUVERNANCE_UPDATED", source: "fiche-projet-bridge", projectId: pid });
-      bc.close();
-    }catch(e){}
-  }catch(e){
-    console.warn("Synchro retour Gouvernance ignorée :", e);
-  }
 }
 
 /* ==========================================
@@ -1423,25 +1316,20 @@ window.isReceivingSync = false;
 
 function handleIncomingUpdate(parsedData, source) {
   if(source === "portal" || source === "fiche-projet") return;
-
+  
   if(parsedData && parsedData.project) {
     console.log("📥 [GOLD SYNC] Mise à jour reçue de : " + source);
-
+    
     if (pivotModel && pivotModel.config && pivotModel.config.sentinelleActive) {
-      if (!parsedData.config) parsedData.config = {};
-      parsedData.config.sentinelleActive = true;
+        if (!parsedData.config) parsedData.config = {};
+        parsedData.config.sentinelleActive = true;
     }
-
-    pivotModel = parsedData;
+    
+    pivotModel = parsedData; 
     updateSentinelleUI();
-    window.isReceivingSync = true;
-    try {
-      applyPivotToMeteo(parsedData);
-      syncPivotBackToGovernance(parsedData);
-    } finally {
-      window.isReceivingSync = false;
-    }
-
+    applyPivotToMeteo(parsedData); 
+    renderAll(); 
+    
     const toast = document.createElement("div");
     toast.style = "position:fixed; bottom:20px; right:20px; background:#1BAE70; color:#fff; padding:8px 16px; border-radius:20px; z-index:9999; font-size:12px; font-weight:bold; box-shadow:0 4px 12px rgba(0,0,0,0.15);";
     toast.textContent = "Données synchronisées (" + source + ")";
@@ -1455,26 +1343,27 @@ try {
       handleIncomingUpdate(ev.data.payload, ev.data.source);
     }
     if (ev?.data?.type === "SYNC_LEAVES") {
-      try {
-        const raw = localStorage.getItem("currentProjectJson");
-        if(raw) handleIncomingUpdate(JSON.parse(raw), "conges");
-      } catch(e){}
+       try {
+           const raw = localStorage.getItem("currentProjectJson");
+           if(raw) handleIncomingUpdate(JSON.parse(raw), "conges");
+       } catch(e){}
     }
     if (ev?.data?.type === "INTEGRITY_ALARM") {
-      const badge = document.getElementById('badgeSentinelle');
-      if (badge) {
-        badge.innerHTML = "⚠️ CORRUPTION DÉTECTÉE (" + ev.data.source + ")";
-        badge.classList.add("mode-corrompu");
-      }
+        const badge = document.getElementById('badgeSentinelle');
+        if (badge) {
+            badge.innerHTML = "⚠️ CORRUPTION DÉTECTÉE (" + ev.data.source + ")";
+            badge.classList.add("mode-corrompu");
+        }
     }
   };
 } catch(e){ console.warn("BroadcastChannel non supporté"); }
 
 window.addEventListener("storage", (ev) => {
-  if (ev.key === "currentProjectJson" && ev.newValue) {
+  if (ev.key === "currentProjectJson") {
     try { handleIncomingUpdate(JSON.parse(ev.newValue), "storage"); } catch(e){}
   }
 });
+
 
 /* Autosave brouillon (localStorage) */
 const AUTOSAVE_KEY = "SIGF_FICHE_PROJET_AUTOSAVE";
@@ -1488,11 +1377,10 @@ function scheduleAutoSave(){
 }
 
 function autoSaveToLocalStorage(){
-  if(window.isReceivingSync) return;
+  if(window.isReceivingSync) return; 
   try{
     if(pivotModel){
-      syncDataIntoPivot(pivotModel);
-      syncPivotBackToGovernance(pivotModel);
+      syncDataIntoPivot(pivotModel); 
     }
     const payload = pivotModel ? pivotModel : data;
 
@@ -1547,7 +1435,7 @@ function showToast(msg){
     div.style.left = "10px";
     div.style.background = "#111827";
     div.style.color = "white";
-    div.style.padding = "6px 12px";
+    div.style.padding = "6px 10px";
     div.style.borderRadius = "999px";
     div.style.fontSize = "12px";
     div.style.zIndex = "99999";
@@ -1566,7 +1454,6 @@ function syncDataIntoPivot(p){
   p.project.title = data.Nom_du_projet || p.project.title || "";
   p.project.description = data.Description || p.project.description || "";
   p.project.domain = data.Direction_porteur || p.project.domain || "";
-  p.project.directionPorteuse = data.Direction_porteur || p.project.directionPorteuse || "";
   p.project.phaseCourante = data.Phase_projet || p.project.phaseCourante || "";
   p.project.id = data.Id_marche || p.project.id || "";
 
@@ -1581,14 +1468,18 @@ function syncDataIntoPivot(p){
     p.project.progress.label = data.progress.label || "";
   }
 
-  ensureCharges();
-  if(data.charges) p.charges = JSON.parse(JSON.stringify(data.charges));
-
+  // Préservation stricte de chargesProjet.demandes[] et initialEnvelope (V1.16)
   ensureBudgetChargesProjet();
-  const prevFonctK = p.budget && p.budget.fonctK != null ? p.budget.fonctK : undefined;
-  p.budget = JSON.parse(JSON.stringify(data.budget || {}));
-  if(prevFonctK !== undefined && p.budget.fonctK == null) p.budget.fonctK = prevFonctK;
+  const prevDemandes = Array.isArray(p.chargesProjet?.demandes) ? p.chargesProjet.demandes : [];
+  const prevEnvelope = p.chargesProjet?.initialEnvelope || null;
   p.chargesProjet = JSON.parse(JSON.stringify(data.chargesProjet || {}));
+  if((!Array.isArray(p.chargesProjet.demandes) || p.chargesProjet.demandes.length === 0) && prevDemandes.length > 0){
+    p.chargesProjet.demandes = prevDemandes;
+  }
+  if(!p.chargesProjet.initialEnvelope && prevEnvelope){
+    p.chargesProjet.initialEnvelope = prevEnvelope;
+  }
+  p.budget = JSON.parse(JSON.stringify(data.budget || {}));
 
   p.project.updatedAt = new Date().toISOString();
 }
@@ -1614,8 +1505,7 @@ function dotClass(v){
 
 /* Rendu textes */
 function renderTextOrGhost(node,key){
-  let v = key === "progress.label" ? (data.progress && data.progress.label) : data[key];
-  const ph = node.getAttribute("data-ph") || "";
+  let v = data[key], ph = node.getAttribute("data-ph") || "";
   if(key === "Date_meteo") v = toFR(v);
   if(key === "Id_marche" && (!v || !String(v).trim())){
     node.textContent = "Non concerné";
@@ -1718,7 +1608,7 @@ const PHASES_META = [
   {name:"Déploiement", color:"#E1BEE7", accent:"#BA68C8"}
 ];
 
-let zoomFactor = 0;
+let zoomFactor = 0; 
 
 function textEllipsis(ctx, text, maxWidth){
   if(!text) return '';
@@ -1981,7 +1871,6 @@ function renderTimeline(){
     if(container) container.innerHTML = `<div class="empty-state"><p>Aucun chantier issu du pivot.</p></div>`;
   }
 }
-
 /* Rendu global */
 function ensureCharges(){
   if(!data.charges){
@@ -2000,8 +1889,9 @@ function ensureCharges(){
 
 function ensureBudgetChargesProjet(){
   if(!data.budget) data.budget = { year: 2026, currency: "EUR", amount: 0, amountK: 0, comment: "" };
-  if(!data.chargesProjet) data.chargesProjet = { unit: "jours", assumption: "", teams: [], totalEstimated: 0 };
+  if(!data.chargesProjet) data.chargesProjet = { unit: "jours", assumption: "", teams: [], totalEstimated: 0, demandes: [] };
   data.chargesProjet.teams = Array.isArray(data.chargesProjet.teams) ? data.chargesProjet.teams : [];
+  data.chargesProjet.demandes = Array.isArray(data.chargesProjet.demandes) ? data.chargesProjet.demandes : [];
   const defaults = [
     { code:"ETUDES", label:"Études / Pilotage" },
     { code:"PIIA",   label:"PIIA / Données / Interfaces" },
@@ -2049,6 +1939,25 @@ function renderBudgetChargesProjet(){
       pill.innerHTML = `<span>${lab}</span><b>${est} j</b>`;
       teamsEl.appendChild(pill);
     });
+  }
+
+  // Synthèse discrète des sollicitations datées (écran uniquement, masquée à l'impression 2 pages)
+  const demMetaEl = document.getElementById("chargesProjetDemandesMeta");
+  if(demMetaEl){
+    const dems = Array.isArray(cp.demandes) ? cp.demandes : [];
+    if(dems.length > 0){
+      const sumDem = Math.round(dems.reduce((s, d) => s + (+d.joursDemandes || 0), 0) * 10) / 10;
+      const sumAcc = Math.round(dems.reduce((s, d) => {
+        if(d.statut === "refuse") return s;
+        if(d.statut === "accorde" || (d.joursAccordes !== null && d.joursAccordes !== undefined && d.joursAccordes !== "")){
+          return s + (+(d.joursAccordes ?? d.joursDemandes) || 0);
+        }
+        return s;
+      }, 0) * 10) / 10;
+      demMetaEl.innerHTML = `<span class="bc-demandes-pill">👥 ${dems.length} sollicitation(s) datée(s) · ${sumAcc} j accordés / ${sumDem} j demandés</span>`;
+    } else {
+      demMetaEl.innerHTML = "";
+    }
   }
 
   const aEl = document.getElementById("chargesProjetAssumption");
@@ -2178,7 +2087,6 @@ function openEditor(){
   if(document.getElementById("e_charges_tirs_actual"))   document.getElementById("e_charges_tirs_actual").value   = dTirs.actualEtp ?? 0;
   if(document.getElementById("e_charges_ssi_actual"))    document.getElementById("e_charges_ssi_actual").value    = dSsi.actualEtp ?? 0;
 
-  ensureBudgetChargesProjet();
   if(document.getElementById("e_budget_amountK")) document.getElementById("e_budget_amountK").value = (data.budget && data.budget.amountK != null) ? data.budget.amountK : 0;
   if(document.getElementById("e_budget_year"))    document.getElementById("e_budget_year").value    = (data.budget && data.budget.year != null) ? data.budget.year : "";
   if(document.getElementById("e_budget_comment")) document.getElementById("e_budget_comment").value = (data.budget && data.budget.comment) ? data.budget.comment : "";
@@ -2196,7 +2104,6 @@ function openEditor(){
 
 function broadcastProjectUpdate() {
   try {
-    if(pivotModel) syncDataIntoPivot(pivotModel);
     const payload = pivotModel ? pivotModel : data;
     new BroadcastChannel('gold-project-sync').postMessage({ type: "PROJECT_UPDATED", source: "fiche-projet", payload: payload });
   } catch(e){}
@@ -2215,14 +2122,14 @@ function live(k,v){
   data[k] = v;
   renderAll();
   autoSaveToLocalStorage();
-  broadcastProjectUpdate();
+  broadcastProjectUpdate(); 
 }
 
 function liveDate(fr){
   data.Date_meteo = toISO(fr || "");
   renderAll();
   autoSaveToLocalStorage();
-  broadcastProjectUpdate();
+  broadcastProjectUpdate(); 
 }
 
 function normaliseTrendCode(raw){
@@ -2238,24 +2145,24 @@ function applyPivotToMeteo(pivot){
 
   const proj = pivot.project || {};
   const a    = proj.actors || {};
-  const m    = proj.meteo  || pivot.meteo || {};
+  const m    = proj.meteo  || {};
 
-  data.Nom_du_projet     = proj.title || proj.name || proj.libelle || proj.id || "";
-  data.Description       = proj.description || m.resume || "";
-  data.Direction_porteur = proj.domain || proj.directionPorteuse || "";
-  data.Phase_projet      = proj.phaseCourante || "";
-  data.Id_marche         = proj.id || "";
+  data.Nom_du_projet = proj.title || proj.name || proj.libelle || proj.id || data.Nom_du_projet || "";
+  data.Description       = proj.description || m.resume || data.Description || "";
+  data.Direction_porteur = proj.domain || proj.directionPorteuse || data.Direction_porteur || "";
+  data.Phase_projet      = proj.phaseCourante || data.Phase_projet || "";
+  data.Id_marche         = proj.id || data.Id_marche || "";
 
-  data.Acteur_CP         = proj.owner || a.directeurProjet || "";
-  data.Acteur_Metier     = a.expertMetier  || "";
-  data.Acteur_MOE        = a.moe           || "";
-  data.Acteur_Presta     = a.prestataire   || "";
+  data.Acteur_CP         = proj.owner || a.directeurProjet || data.Acteur_CP || "";
+  data.Acteur_Metier     = a.expertMetier  || data.Acteur_Metier  || "";
+  data.Acteur_MOE        = a.moe           || data.Acteur_MOE     || "";
+  data.Acteur_Presta     = a.prestataire   || data.Acteur_Presta  || "";
 
   const isoUpd = (proj.updatedAt || "").slice(0,10);
-  data.Date_meteo = isoUpd || new Date().toISOString().slice(0,10);
+  data.Date_meteo = isoUpd || data.Date_meteo || new Date().toISOString().slice(0,10);
 
   const situation = (m.situation || "").toLowerCase();
-  const code = normaliseTrendCode(m.tendance || "stable");
+  const code = normaliseTrendCode(m.tendance || data.Tendance_code || "stable");
 
   if(["soleil","soleil_nuages","soleil_nuages_pluie"].includes(situation)){
     data.Tendance = situation;
@@ -2267,15 +2174,15 @@ function applyPivotToMeteo(pivot){
   }
 
   data.Tendance_code   = code;
-  data.Tendance_detail = m.tendanceCommentaire || m.tendanceDetail || m.tendance || "";
+  data.Tendance_detail = m.tendanceCommentaire || m.tendanceDetail || m.tendance || data.Tendance_detail || "";
 
-  data.Statut_planning   = m.statutPlanning   || "Vert";
-  data.Statut_perimetre  = m.statutPerimetre  || "Vert";
-  data.Statut_ressources = m.statutRessources || "Vert";
+  data.Statut_planning   = m.statutPlanning   || data.Statut_planning   || "Vert";
+  data.Statut_perimetre  = m.statutPerimetre  || data.Statut_perimetre  || "Vert";
+  data.Statut_ressources = m.statutRessources || data.Statut_ressources || "Vert";
 
-  data.Actions_realisees = Array.isArray(m.actionsRealisees) ? m.actionsRealisees.slice() : [];
-  data.Actions_en_cours  = Array.isArray(m.actionsEnCours) ? m.actionsEnCours.slice() : [];
-  data.Points_attention  = Array.isArray(m.pointsAttention) ? m.pointsAttention.slice() : [];
+  data.Actions_realisees = Array.isArray(m.actionsRealisees) ? m.actionsRealisees.slice() : (data.Actions_realisees || []);
+  data.Actions_en_cours  = Array.isArray(m.actionsEnCours) ? m.actionsEnCours.slice() : (data.Actions_en_cours || []);
+  data.Points_attention  = Array.isArray(m.pointsAttention) ? m.pointsAttention.slice() : (data.Points_attention || []);
 
   let actions = [];
   if(pivot.feuilleDeRoute && Array.isArray(pivot.feuilleDeRoute.actions)){
@@ -2295,54 +2202,40 @@ function applyPivotToMeteo(pivot){
 
   ensureCharges();
   if(pivot.charges) data.charges = JSON.parse(JSON.stringify(pivot.charges));
-
+  
   if(proj.progress){
     data.progress = { percent: proj.progress.percent ?? 0, label: proj.progress.label || "" };
   } else if (pivot.progress) {
     data.progress = { percent: pivot.progress.percent ?? 0, label: pivot.progress.label || "" };
-  } else {
-    data.progress = { percent: 0, label: "" };
   }
-
   ensureBudgetChargesProjet();
   if(pivot.budget){
     const pb = pivot.budget || {};
     data.budget = {
       year: (pb.year != null ? pb.year : data.budget.year),
       currency: pb.currency || data.budget.currency || "EUR",
-      amount: (pb.amount != null ? pb.amount : ((pb.amountK != null) ? Math.round((+pb.amountK||0)*1000) : 0)),
-      amountK: (pb.amountK != null ? pb.amountK : ((pb.amount!=null)? Math.round((+pb.amount||0)/1000) : 0)),
-      fonctK: pb.fonctK,
+      amount: (pb.amount != null ? pb.amount : (data.budget.amount ?? 0)),
+      amountK: (pb.amountK != null ? pb.amountK : ((pb.amount!=null)? Math.round((+pb.amount||0)/1000) : (data.budget.amountK ?? 0))),
       comment: pb.comment || ""
     };
-  } else {
-    data.budget = { year: 2026, currency: "EUR", amount: 0, amountK: 0, comment: "" };
   }
-
   if(pivot.chargesProjet){
     const pc = pivot.chargesProjet || {};
-    data.chargesProjet.unit = pc.unit || "jours";
+    data.chargesProjet.unit = pc.unit || data.chargesProjet.unit || "jours";
     data.chargesProjet.assumption = pc.assumption || "";
     if(Array.isArray(pc.teams)){
       data.chargesProjet.teams = pc.teams.map(t=>({
         code: t.code, label: t.label || t.code, estimated: (t.estimated != null ? t.estimated : 0)
       }));
-    } else {
-      data.chargesProjet.teams = [];
     }
-    ensureBudgetChargesProjet();
     data.chargesProjet.totalEstimated = (pc.totalEstimated != null) ? pc.totalEstimated : (data.chargesProjet.teams||[]).reduce((s,t)=>s+(+t.estimated||0),0);
-  } else {
-    data.chargesProjet = {
-      unit: "jours", assumption: "",
-      teams: [
-        { code:"ETUDES", label:"Études / Pilotage", estimated:0 },
-        { code:"PIIA",   label:"PIIA / Données / Interfaces", estimated:0 },
-        { code:"TIRS",   label:"TIRS / Infra / Réseau", estimated:0 },
-        { code:"SSI",    label:"SSI", estimated:0 }
-      ],
-      totalEstimated: 0
-    };
+    // Préservation des sollicitations datées et de l'enveloppe initiale (V1.16)
+    data.chargesProjet.demandes = Array.isArray(pc.demandes) ? JSON.parse(JSON.stringify(pc.demandes)) : [];
+    if(pc.initialEnvelope && typeof pc.initialEnvelope === "object"){
+      data.chargesProjet.initialEnvelope = JSON.parse(JSON.stringify(pc.initialEnvelope));
+    } else if(data.chargesProjet.initialEnvelope){
+      delete data.chargesProjet.initialEnvelope;
+    }
   }
 
   renderAll();
@@ -2351,23 +2244,25 @@ function applyPivotToMeteo(pivot){
 function saveJson(){
   try{
     try {
-      const raw = localStorage.getItem("currentProjectJson");
-      if(raw) {
-        const parsed = JSON.parse(raw);
-        if(parsed && parsed.project && (!pivotModel || parsed.project.id === pivotModel.project?.id)) {
-          pivotModel = parsed;
+        const raw = localStorage.getItem("currentProjectJson");
+        if(raw) {
+            const parsed = JSON.parse(raw);
+            if(parsed && parsed.project) pivotModel = parsed;
         }
-      }
     } catch(e) {}
 
     let out;
     if(pivotModel){
+      // Sauvegarder demandes[]/initialEnvelope présents sur le dernier pivot en mémoire avant sync
+      const storedDemandes = Array.isArray(pivotModel.chargesProjet?.demandes) ? JSON.parse(JSON.stringify(pivotModel.chargesProjet.demandes)) : [];
+      const storedEnvelope = pivotModel.chargesProjet?.initialEnvelope ? JSON.parse(JSON.stringify(pivotModel.chargesProjet.initialEnvelope)) : null;
+
       syncDataIntoPivot(pivotModel);
       out = JSON.parse(JSON.stringify(pivotModel));
-
+      
       if(!out.project) out.project = {};
       if(!out.project.meteo) out.project.meteo = {};
-
+      
       const tIcon = (data.Tendance || "").toLowerCase();
       let color;
       if(tIcon === "soleil")                 color = "vert";
@@ -2378,7 +2273,7 @@ function saveJson(){
       out.project.meteo.tendance  = data.Tendance_code || "stable";
       out.project.meteo.color     = color;
       out.project.meteo.resume    = data.Description || out.project.meteo.resume || "";
-
+      
       out.project.meteo.statutPlanning   = data.Statut_planning || "Vert";
       out.project.meteo.statutPerimetre  = data.Statut_perimetre || "Vert";
       out.project.meteo.statutRessources = data.Statut_ressources || "Vert";
@@ -2397,31 +2292,33 @@ function saveJson(){
       out.project.actors.prestataire     = data.Acteur_Presta  || "";
       out.project.phaseCourante          = data.Phase_projet   || out.project.phaseCourante || "";
       out.project.updatedAt              = new Date().toISOString();
-
+      
       ensureCharges();
       if(data.charges) out.charges = JSON.parse(JSON.stringify(data.charges));
-
+      
       if(data.progress){
         if (!out.project.progress) out.project.progress = {};
         out.project.progress.percent = data.progress.percent || 0;
         out.project.progress.label = data.progress.label || "";
+        
         if(out.progress) delete out.progress;
       }
 
       ensureBudgetChargesProjet();
-      const prevFonctK = out.budget && out.budget.fonctK != null ? out.budget.fonctK : undefined;
       out.budget = JSON.parse(JSON.stringify(data.budget || {}));
-      if(prevFonctK !== undefined && out.budget.fonctK == null) out.budget.fonctK = prevFonctK;
       out.chargesProjet = JSON.parse(JSON.stringify(data.chargesProjet || {}));
+      if((!Array.isArray(out.chargesProjet.demandes) || out.chargesProjet.demandes.length === 0) && storedDemandes.length > 0){
+        out.chargesProjet.demandes = storedDemandes;
+      }
+      if(!out.chargesProjet.initialEnvelope && storedEnvelope){
+        out.chargesProjet.initialEnvelope = storedEnvelope;
+      }
 
     }else{
       out = data;
     }
 
-    if(pivotModel){
-      pivotModel = out;
-      syncPivotBackToGovernance(pivotModel);
-    }
+    if(pivotModel){ pivotModel = out; }
     const json = JSON.stringify(out,null,2);
 
     try{
@@ -2434,11 +2331,8 @@ function saveJson(){
     const blob = new Blob([json],{type:"application/json"});
     const a = document.createElement("a");
     const d = (data.Date_meteo || new Date().toISOString().slice(0,10)).replace(/[^0-9-]/g,"");
-    const safeId = (data.Id_marche || "").trim();
     a.href = URL.createObjectURL(blob);
-    a.download = safeId
-      ? `${safeId.replace(/[^\w\-]+/g,"-")}.json`
-      : `fiche_projet_${(data.Nom_du_projet || "modele").replace(/[^\w\-]+/g,"-")}_${d}.json`;
+    a.download = `fiche_projet_${(data.Nom_du_projet || "modele").replace(/[^\w\-]+/g,"-")}_${d}.json`;
     document.body.appendChild(a);
     a.click();
     setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },0);
@@ -2475,7 +2369,6 @@ function doImport(inp){
         console.warn("localStorage non disponible.", e);
       }
       autoSaveToLocalStorage();
-      hidePpmBanner();
       alert("Modèle importé ✅");
     }catch(err){
       console.error(err);
@@ -2532,22 +2425,19 @@ function updateBudgetYear(v){
   const n = parseInt(v,10);
   if(!data.budget) data.budget = { year: 2026, currency:"EUR", amount:0, amountK:0, comment:"" };
   data.budget.year = isFinite(n) ? n : (data.budget.year || 2026);
-  renderBudgetChargesProjet();
 }
 
 function updateBudgetComment(v){
   ensureCharges();
-  const n = (v || "").toString();
   if(!data.budget) data.budget = { year: 2026, currency:"EUR", amount:0, amountK:0, comment:"" };
-  data.budget.comment = n;
+  data.budget.comment = (v || "").toString();
   renderBudgetChargesProjet();
 }
 
 function updateChargesProjetTeam(code, v){
   const n = parseFloat(v);
   const val = isFinite(n) ? n : 0;
-  if(!data.chargesProjet) data.chargesProjet = { unit:"jours", assumption:"", teams:[], totalEstimated:0 };
-  if(!Array.isArray(data.chargesProjet.teams)) data.chargesProjet.teams = [];
+  ensureBudgetChargesProjet();
   let t = data.chargesProjet.teams.find(x=>x.code===code);
   if(!t){
     const labels = { ETUDES:"Études / Pilotage", PIIA:"PIIA / Données / Interfaces", TIRS:"TIRS / Infra / Réseau", SSI:"SSI" };
@@ -2560,7 +2450,7 @@ function updateChargesProjetTeam(code, v){
 }
 
 function updateChargesProjetAssumption(v){
-  if(!data.chargesProjet) data.chargesProjet = { unit:"jours", assumption:"", teams:[], totalEstimated:0 };
+  ensureBudgetChargesProjet();
   data.chargesProjet.assumption = (v || "").toString();
   renderBudgetChargesProjet();
 }
@@ -2597,235 +2487,41 @@ function openSupport(target, url){
     return;
   }
   try{
-    if(pivotModel) syncDataIntoPivot(pivotModel);
-    const toStore = pivotModel ? pivotModel : data;
-    localStorage.setItem("currentProjectJson", JSON.stringify(toStore));
+    const existing = localStorage.getItem("currentProjectJson");
+    if(!existing){
+      const toStore = pivotModel ? pivotModel : data;
+      localStorage.setItem("currentProjectJson", JSON.stringify(toStore));
+    }
   }catch(e){}
   window.open(url + "?from=portal", "_blank");
 }
 
 function openFeuilleDeRoute(){ openSupport("fiche-projet","GOLD_FeuilleDeRoute.html"); }
+function openRessources(){ openSupport("fiche-projet","GOLD_Ressources.html"); }
 function openMeteo(){ openSupport("fiche-projet","GOLD_FicheMeteo.html"); }
 function openRaci(){ openSupport("fiche-projet","GOLD_RACI.html"); }
 function openPlanningDetaille(){ openSupport("fiche-projet","GOLD_Planning.html"); }
 function openConges(){ openSupport("fiche-projet","GOLD_Conges.html"); }
-
-/* ==========================================
-   PRÉ-HYDRATATION DEPUIS UN PROJET PORTEFEUILLE PPM
-   ========================================== */
-function buildHydratedPivotFromPortfolio(proj, gov){
-  const progList = Array.isArray(gov?.programmes) ? gov.programmes : [];
-  const prg = progList.find(x => String(x.id) === String(proj.programme_id || proj.axe_strategique || ""));
-  const cdpJ = Number(proj?.charges?.cdp ?? 0) || 0;
-  const mcoJ = Number(proj?.charges?.mco ?? 0) || 0;
-  const totJ = Number(proj?.charges?.total ?? proj.charge_estimee_jours ?? (cdpJ + mcoJ)) || 0;
-  const invK = Number(proj?.budget?.investK ?? proj?.budget?.amountK ?? 0) || 0;
-  const fctK = Number(proj?.budget?.fonctK ?? 0) || 0;
-  const av = Math.max(0, Math.min(100, Number(proj.avancement ?? proj.avancement_pct ?? 0) || 0));
-  const now = new Date().toISOString();
-
-  return {
-    version: "1.1",
-    project: {
-      id: String(proj.id || ""),
-      title: String(proj.nom || proj.name || proj.id || ""),
-      description: String(proj.description_besoin || "Fiche projet initialisée depuis le Portefeuille PPM. Complétez la feuille de route, le RACI et la météo."),
-      domain: String(proj.direction || ""),
-      directionPorteuse: String(proj.direction || ""),
-      programmeId: prg ? prg.id : "",
-      programmeTitle: prg ? prg.titre : "Hors programme",
-      status: "",
-      start: "",
-      end: "",
-      owner: String(proj.cdp_nom || ""),
-      updatedAt: proj._last_pivot_update_at || now,
-      actors: {
-        directeurProjet: "",
-        expertMetier: "",
-        moe: String(proj.cdp_nom || ""),
-        prestataire: ""
-      },
-      phaseCourante: String(proj.phase || (proj.status === "pre_cadrage" ? "Pré-cadrage" : "Cadrage")),
-      meteo: {
-        situation: "soleil_nuages",
-        tendance: "stable",
-        color: "orange",
-        resume: String(proj.description_besoin || ""),
-        tendanceDetail: "",
-        actionsRealisees: [],
-        actionsEnCours: [],
-        pointsAttention: [],
-        statutPlanning: "Vert",
-        statutPerimetre: "Vert",
-        statutRessources: "Vert"
-      },
-      progress: {
-        percent: av,
-        label: String(proj.phase || "")
-      }
-    },
-    phases: [],
-    actors: [],
-    raci: { version: "2.3", matrix: [] },
-    leaves: [],
-    planningDetailed: { timeWindow: { start: "", end: "" }, phases: [], actions: [], links: [], globalConflicts: [] },
-    budget: {
-      year: Number(proj?.budget?.year ?? 2026),
-      currency: "EUR",
-      amount: Math.round(invK * 1000),
-      amountK: invK,
-      fonctK: fctK,
-      comment: "Issu du Portefeuille PPM"
-    },
-    chargesProjet: {
-      unit: "jours",
-      assumption: "Chiffrage issu du Portefeuille PPM (modifiable ici)",
-      teams: [
-        { code: "ETUDES", label: "Études / Pilotage", estimated: cdpJ },
-        { code: "PIIA",   label: "PIIA / Données / Interfaces", estimated: 0 },
-        { code: "TIRS",   label: "TIRS / Infra / Réseau", estimated: mcoJ },
-        { code: "SSI",    label: "SSI", estimated: 0 }
-      ],
-      totalEstimated: totJ
-    },
-    feuilleDeRoute: {
-      title: String(proj.nom || proj.name || proj.id || ""),
-      phases: [],
-      actions: []
-    },
-    config: { sentinelleActive: false }
-  };
-}
-
-/* ==========================================
-   ROUTEUR CONTEXTUALISÉ (Pont PPM ➔ Supports Projet)
-   100 % inactif si ?id= est absent (autonomie complète)
-   ========================================== */
-async function loadProjectFromUrl() {
-  const params = new URLSearchParams(window.location.search);
-  const projectId = (params.get("id") || "").trim();
-  const fromParam = (params.get("from") || "").toLowerCase();
-
-  if (fromParam === "ppm") {
-    const backBtn = document.getElementById("btnBackPpm");
-    if (backBtn) backBtn.style.display = "inline-flex";
-  }
-
-  if (!projectId) {
-    return false;
-  }
-
-  let gov = null;
-  try {
-    const rawGov = localStorage.getItem(GOV_STORAGE_KEY);
-    if (rawGov) gov = JSON.parse(rawGov);
-  } catch(e) { gov = null; }
-
-  const activatePivot = (pivotObj, bannerHtml, toastMsg, isWarn=false) => {
-    try { clearAutoSave(); } catch(e) {}
-    if (!pivotObj.config) pivotObj.config = {};
-    pivotObj.config.sentinelleActive = false;
-
-    window.isReceivingSync = true;
-    try {
-      applyPivotToMeteo(pivotObj);
-      localStorage.setItem("currentProjectJson", JSON.stringify(pivotModel || pivotObj));
-    } finally {
-      window.isReceivingSync = false;
-    }
-    updateSentinelleUI();
-    if (bannerHtml) showPpmBanner(bannerHtml, isWarn);
-    if (toastMsg) showToast(toastMsg);
-  };
-
-  // --- ÉTAPE 1 : Pont localStorage partagé (GOUVERNANCE_JSON.portefeuille.pivotsById) ---
-  const localPivot = gov?.portefeuille?.pivotsById?.[projectId];
-  if (localPivot && (localPivot.project || localPivot.phases || localPivot.feuilleDeRoute)) {
-    activatePivot(
-      JSON.parse(JSON.stringify(localPivot)),
-      `🔗 <b>Projet ${projectId}</b> ouvert depuis votre Gouvernance PPM (pivot complet synchronisé en temps réel).`,
-      `✅ Projet ${projectId} chargé depuis la Gouvernance PPM`
-    );
-    return true;
-  }
-
-  // --- ÉTAPE 2 : Repli fichiers JSON sur le dépôt GitHub Pages Gestion-supports-projet- ---
-  const safeId = encodeURIComponent(projectId);
-  const candidateUrls = [
-    `./pivots/${safeId}.json`,
-    `./${safeId}.json`,
-    `https://raw.githubusercontent.com/sryzek/Gestion-supports-projet-/main/pivots/${safeId}.json`
-  ];
-
-  for (const jsonUrl of candidateUrls) {
-    try {
-      const response = await fetch(jsonUrl, { cache: "no-store" });
-      if (!response.ok) continue;
-      const projectJson = await response.json();
-      if (projectJson && (projectJson.project || projectJson.phases || projectJson.feuilleDeRoute)) {
-        activatePivot(
-          projectJson,
-          `📡 <b>Projet ${projectId}</b> chargé depuis le dépôt GitHub (<b>Gestion-supports-projet-</b>).`,
-          `✅ Projet ${projectId} chargé depuis GitHub !`
-        );
-        syncPivotBackToGovernance(pivotModel || projectJson);
-        return true;
-      }
-    } catch (err) {
-      // On passe silencieusement à l'URL candidate suivante
-    }
-  }
-
-  // --- ÉTAPE 3 : Pré-hydratation depuis la fiche synthèse du Portefeuille PPM ---
-  const pfProj = (gov?.portefeuille?.projets || []).find(p => String(p.id) === projectId);
-  if (pfProj) {
-    const hydrated = buildHydratedPivotFromPortfolio(pfProj, gov);
-    activatePivot(
-      hydrated,
-      `📋 <b>Projet ${projectId}</b> pré-rempli depuis le Portefeuille PPM (aucun fichier pivot détaillé trouvé — importez son JSON ou complétez la feuille de route ici).`,
-      `📋 Fiche ${projectId} initialisée depuis le Portefeuille`,
-      true
-    );
-    return true;
-  }
-
-  // --- ÉTAPE 4 : Projet demandé mais introuvable (ne pas charger un vieux brouillon d'un autre projet) ---
-  try { clearAutoSave(); } catch(e) {}
-  pivotModel = null;
-  data.Id_marche = projectId;
-  data.Nom_du_projet = `Projet ${projectId} (à importer)`;
-  data.Description = "";
-  renderAll();
-  updateSentinelleUI();
-  showPpmBanner(
-    `⚠️ Le projet <b>${projectId}</b> demandé par le PPM n'a pas encore de fichier JSON disponible. Cliquez sur <b>📥 Importer projet (.json)</b> pour le charger.`,
-    true
-  );
-  showToast(`⚠️ Projet ${projectId} introuvable — prêt pour import JSON`);
-  return true;
-}
-
-document.addEventListener("DOMContentLoaded", async () => {
-  // 1. Chargement contextualisé si ?id= est présent dans l'URL
-  const loadedFromUrl = await loadProjectFromUrl();
-
-  if (!loadedFromUrl) {
-    // 2. Comportement autonome classique (sans paramètre ?id=)
-    const loaded = loadFromPortalIfAny();
-
-    if(loaded){
-      try{ clearAutoSave(); }catch(e){}
-      if(pivotModel && pivotModel.config) pivotModel.config.sentinelleActive = false;
-      updateSentinelleUI();
-      return;
-    }
-
-    try{ restoreAutoSaveIfAny(); }catch(e){}
-    renderAll();
-
+document.addEventListener("DOMContentLoaded", ()=>{
+  const loaded = loadFromPortalIfAny();
+  
+  if(loaded){
+    try{ clearAutoSave(); }catch(e){}
+    
+    // 🛑 ÉVOLUTION : Forcer la Sentinelle à OFF au chargement du JSON
     if(pivotModel && pivotModel.config) pivotModel.config.sentinelleActive = false;
+    
     updateSentinelleUI();
+    return;
   }
+  
+  try{ restoreAutoSaveIfAny(); }catch(e){}
+  renderAll();
+  
+  // 🛑 ÉVOLUTION : Forcer la Sentinelle à OFF au chargement depuis le cache
+  if(pivotModel && pivotModel.config) pivotModel.config.sentinelleActive = false;
+  
+  updateSentinelleUI();
 });
 </script>
 </body>
