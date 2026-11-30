@@ -4,7 +4,7 @@
 <link rel="icon" type="image/png" href="./icon.png" />
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Fiche projet — V1.15 (SENTINELLE)</title>
+<title>Fiche projet — V1.16 (SENTINELLE)</title>
 <link rel="manifest" href="./manifest.json" />
 <link rel="icon" type="image/png" href="./icon.png" />
 <link rel="apple-touch-icon" href="./icon.png" />
@@ -537,6 +537,19 @@ canvas#projectGantt{
   font-size:12px;
   box-shadow:0 1px 3px rgba(15,23,42,.12);
 }
+.bc-demandes-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  margin-top:6px;
+  padding:3px 9px;
+  border-radius:999px;
+  background:#eff6ff;
+  border:1px solid #bfdbfe;
+  color:#1d4ed8;
+  font-size:11px;
+  font-weight:700;
+}
 
 /* Éditeur Modal */
 .editor-backdrop{
@@ -636,7 +649,7 @@ canvas#projectGantt{
 @page{ size: A4 landscape; margin: 10mm; }
 
 @media print {
-  * {
+- {
     -webkit-print-color-adjust: exact !important; 
     print-color-adjust: exact !important;
   }
@@ -791,7 +804,7 @@ input:checked + .slider:before { transform: translateX(18px); }
             <span data-text="Phase_projet" data-ph="&lt;Phase du projet&gt;" class="ghost"></span>
           </div>
         </div>
-        <div class="ver">V1.15 (SENTINELLE)</div>
+        <div class="ver">V1.16 (SENTINELLE)</div>
       </div>
     </div>
 
@@ -814,7 +827,7 @@ input:checked + .slider:before { transform: translateX(18px); }
     </div>
     
     <div class="help">
-      Workflow recommandé : <b>1) Présentation du projet (ici)</b> → <b>2) Feuille de route</b> (planning) → <b>3) Fiche météo</b> (tendance & actions).
+      Workflow recommandé : <b>1) Présentation du projet (ici)</b> → <b>2) Feuille de route</b> (chantiers) → <b>3) Ressources DNSI</b> (sollicitations datées) → <b>4) Fiche météo</b> (tendance & actions).
     </div>
 
     <div class="section support-section">
@@ -823,6 +836,10 @@ input:checked + .slider:before { transform: translateX(18px); }
         <div class="support-flow">
           <button class="support-chip primary" onclick="openFeuilleDeRoute()">
             📅 Feuille de route
+          </button>
+          <span class="support-arrow">➜</span>
+          <button class="support-chip" onclick="openRessources()">
+            👥 Ressources DNSI
           </button>
           <span class="support-arrow">➜</span>
           <button class="support-chip" onclick="openRaci()">
@@ -845,7 +862,7 @@ input:checked + .slider:before { transform: translateX(18px); }
     </div>
   </div> 
 
-  <div class="page-ver">V1.15</div>
+  <div class="page-ver">V1.16</div>
 
   <div class="section">
     <div class="box">
@@ -1000,7 +1017,11 @@ input:checked + .slider:before { transform: translateX(18px); }
             <div class="unit">jours</div>
           </div>
           <div class="bc-pills" id="chargesProjetTeams"></div>
+          <div id="chargesProjetDemandesMeta" class="no-print"></div>
           <div class="bc-note" id="chargesProjetAssumption"></div>
+          <div class="no-print" style="margin-top:6px;">
+            <button class="btn link" onclick="openRessources()">➡ Détailler les sollicitations par chantier dans Ressources DNSI</button>
+          </div>
         </div>
       </div>
       <div class="info" style="margin-top:6px;">
@@ -1181,7 +1202,7 @@ input:checked + .slider:before { transform: translateX(18px); }
             <label>Hypothèses / commentaire</label>
             <textarea id="e_cp_assumption" placeholder="Hypothèses : éditeur fait l’intégration…"
                       oninput="updateChargesProjetAssumption(this.value)"></textarea>
-            <div class="hint">Le total (jours) est recalculé automatiquement.</div>
+            <div class="hint">Le total (jours) est recalculé automatiquement. Pour la répartition datée par chantier, utilise <b>👥 Ressources DNSI</b>.</div>
           </div>
         </div>
       </div>
@@ -1195,7 +1216,7 @@ input:checked + .slider:before { transform: translateX(18px); }
 </div>
 
 <script>
-const APP_VERSION = "V1.15";
+const APP_VERSION = "V1.16";
 
 /* Modèle interne */
 let data = {
@@ -1249,7 +1270,8 @@ let data = {
       { code: "TIRS",   label: "TIRS / Infra / Réseau", estimated: 0 },
       { code: "SSI",    label: "SSI", estimated: 0 }
     ],
-    totalEstimated: 0
+    totalEstimated: 0,
+    demandes: []
   }
 };
 
@@ -1445,6 +1467,19 @@ function syncDataIntoPivot(p){
     p.project.progress.percent = data.progress.percent || 0;
     p.project.progress.label = data.progress.label || "";
   }
+
+  // Préservation stricte de chargesProjet.demandes[] et initialEnvelope (V1.16)
+  ensureBudgetChargesProjet();
+  const prevDemandes = Array.isArray(p.chargesProjet?.demandes) ? p.chargesProjet.demandes : [];
+  const prevEnvelope = p.chargesProjet?.initialEnvelope || null;
+  p.chargesProjet = JSON.parse(JSON.stringify(data.chargesProjet || {}));
+  if((!Array.isArray(p.chargesProjet.demandes) || p.chargesProjet.demandes.length === 0) && prevDemandes.length > 0){
+    p.chargesProjet.demandes = prevDemandes;
+  }
+  if(!p.chargesProjet.initialEnvelope && prevEnvelope){
+    p.chargesProjet.initialEnvelope = prevEnvelope;
+  }
+  p.budget = JSON.parse(JSON.stringify(data.budget || {}));
 
   p.project.updatedAt = new Date().toISOString();
 }
@@ -1854,8 +1889,9 @@ function ensureCharges(){
 
 function ensureBudgetChargesProjet(){
   if(!data.budget) data.budget = { year: 2026, currency: "EUR", amount: 0, amountK: 0, comment: "" };
-  if(!data.chargesProjet) data.chargesProjet = { unit: "jours", assumption: "", teams: [], totalEstimated: 0 };
+  if(!data.chargesProjet) data.chargesProjet = { unit: "jours", assumption: "", teams: [], totalEstimated: 0, demandes: [] };
   data.chargesProjet.teams = Array.isArray(data.chargesProjet.teams) ? data.chargesProjet.teams : [];
+  data.chargesProjet.demandes = Array.isArray(data.chargesProjet.demandes) ? data.chargesProjet.demandes : [];
   const defaults = [
     { code:"ETUDES", label:"Études / Pilotage" },
     { code:"PIIA",   label:"PIIA / Données / Interfaces" },
@@ -1903,6 +1939,25 @@ function renderBudgetChargesProjet(){
       pill.innerHTML = `<span>${lab}</span><b>${est} j</b>`;
       teamsEl.appendChild(pill);
     });
+  }
+
+  // Synthèse discrète des sollicitations datées (écran uniquement, masquée à l'impression 2 pages)
+  const demMetaEl = document.getElementById("chargesProjetDemandesMeta");
+  if(demMetaEl){
+    const dems = Array.isArray(cp.demandes) ? cp.demandes : [];
+    if(dems.length > 0){
+      const sumDem = Math.round(dems.reduce((s, d) => s + (+d.joursDemandes || 0), 0) * 10) / 10;
+      const sumAcc = Math.round(dems.reduce((s, d) => {
+        if(d.statut === "refuse") return s;
+        if(d.statut === "accorde" || (d.joursAccordes !== null && d.joursAccordes !== undefined && d.joursAccordes !== "")){
+          return s + (+(d.joursAccordes ?? d.joursDemandes) || 0);
+        }
+        return s;
+      }, 0) * 10) / 10;
+      demMetaEl.innerHTML = `<span class="bc-demandes-pill">👥 ${dems.length} sollicitation(s) datée(s) · ${sumAcc} j accordés / ${sumDem} j demandés</span>`;
+    } else {
+      demMetaEl.innerHTML = "";
+    }
   }
 
   const aEl = document.getElementById("chargesProjetAssumption");
@@ -2118,7 +2173,7 @@ function applyPivotToMeteo(pivot){
     else                              data.Tendance = "soleil_nuages";
   }
 
- data.Tendance_code   = code;
+  data.Tendance_code   = code;
   data.Tendance_detail = m.tendanceCommentaire || m.tendanceDetail || m.tendance || data.Tendance_detail || "";
 
   data.Statut_planning   = m.statutPlanning   || data.Statut_planning   || "Vert";
@@ -2145,7 +2200,7 @@ function applyPivotToMeteo(pivot){
     return { intitule: a.label || a.title || "", debut: s, fin: e || s || "", type: a.type || "period", isKey: !!a.isKey };
   });
 
-ensureCharges();
+  ensureCharges();
   if(pivot.charges) data.charges = JSON.parse(JSON.stringify(pivot.charges));
   
   if(proj.progress){
@@ -2174,6 +2229,13 @@ ensureCharges();
       }));
     }
     data.chargesProjet.totalEstimated = (pc.totalEstimated != null) ? pc.totalEstimated : (data.chargesProjet.teams||[]).reduce((s,t)=>s+(+t.estimated||0),0);
+    // Préservation des sollicitations datées et de l'enveloppe initiale (V1.16)
+    data.chargesProjet.demandes = Array.isArray(pc.demandes) ? JSON.parse(JSON.stringify(pc.demandes)) : [];
+    if(pc.initialEnvelope && typeof pc.initialEnvelope === "object"){
+      data.chargesProjet.initialEnvelope = JSON.parse(JSON.stringify(pc.initialEnvelope));
+    } else if(data.chargesProjet.initialEnvelope){
+      delete data.chargesProjet.initialEnvelope;
+    }
   }
 
   renderAll();
@@ -2191,6 +2253,10 @@ function saveJson(){
 
     let out;
     if(pivotModel){
+      // Sauvegarder demandes[]/initialEnvelope présents sur le dernier pivot en mémoire avant sync
+      const storedDemandes = Array.isArray(pivotModel.chargesProjet?.demandes) ? JSON.parse(JSON.stringify(pivotModel.chargesProjet.demandes)) : [];
+      const storedEnvelope = pivotModel.chargesProjet?.initialEnvelope ? JSON.parse(JSON.stringify(pivotModel.chargesProjet.initialEnvelope)) : null;
+
       syncDataIntoPivot(pivotModel);
       out = JSON.parse(JSON.stringify(pivotModel));
       
@@ -2203,7 +2269,7 @@ function saveJson(){
       else if(tIcon === "soleil_nuages")     color = "orange";
       else                                   color = "rouge";
 
-     out.project.meteo.situation = data.Tendance || "soleil_nuages";
+      out.project.meteo.situation = data.Tendance || "soleil_nuages";
       out.project.meteo.tendance  = data.Tendance_code || "stable";
       out.project.meteo.color     = color;
       out.project.meteo.resume    = data.Description || out.project.meteo.resume || "";
@@ -2227,7 +2293,7 @@ function saveJson(){
       out.project.phaseCourante          = data.Phase_projet   || out.project.phaseCourante || "";
       out.project.updatedAt              = new Date().toISOString();
       
-ensureCharges();
+      ensureCharges();
       if(data.charges) out.charges = JSON.parse(JSON.stringify(data.charges));
       
       if(data.progress){
@@ -2238,8 +2304,15 @@ ensureCharges();
         if(out.progress) delete out.progress;
       }
 
-      ensureBudgetChargesProjet();      out.budget = JSON.parse(JSON.stringify(data.budget || {}));
+      ensureBudgetChargesProjet();
+      out.budget = JSON.parse(JSON.stringify(data.budget || {}));
       out.chargesProjet = JSON.parse(JSON.stringify(data.chargesProjet || {}));
+      if((!Array.isArray(out.chargesProjet.demandes) || out.chargesProjet.demandes.length === 0) && storedDemandes.length > 0){
+        out.chargesProjet.demandes = storedDemandes;
+      }
+      if(!out.chargesProjet.initialEnvelope && storedEnvelope){
+        out.chargesProjet.initialEnvelope = storedEnvelope;
+      }
 
     }else{
       out = data;
@@ -2364,8 +2437,7 @@ function updateBudgetComment(v){
 function updateChargesProjetTeam(code, v){
   const n = parseFloat(v);
   const val = isFinite(n) ? n : 0;
-  if(!data.chargesProjet) data.chargesProjet = { unit:"jours", assumption:"", teams:[], totalEstimated:0 };
-  if(!Array.isArray(data.chargesProjet.teams)) data.chargesProjet.teams = [];
+  ensureBudgetChargesProjet();
   let t = data.chargesProjet.teams.find(x=>x.code===code);
   if(!t){
     const labels = { ETUDES:"Études / Pilotage", PIIA:"PIIA / Données / Interfaces", TIRS:"TIRS / Infra / Réseau", SSI:"SSI" };
@@ -2378,7 +2450,7 @@ function updateChargesProjetTeam(code, v){
 }
 
 function updateChargesProjetAssumption(v){
-  if(!data.chargesProjet) data.chargesProjet = { unit:"jours", assumption:"", teams:[], totalEstimated:0 };
+  ensureBudgetChargesProjet();
   data.chargesProjet.assumption = (v || "").toString();
   renderBudgetChargesProjet();
 }
@@ -2425,6 +2497,7 @@ function openSupport(target, url){
 }
 
 function openFeuilleDeRoute(){ openSupport("fiche-projet","GOLD_FeuilleDeRoute.html"); }
+function openRessources(){ openSupport("fiche-projet","GOLD_Ressources.html"); }
 function openMeteo(){ openSupport("fiche-projet","GOLD_FicheMeteo.html"); }
 function openRaci(){ openSupport("fiche-projet","GOLD_RACI.html"); }
 function openPlanningDetaille(){ openSupport("fiche-projet","GOLD_Planning.html"); }
