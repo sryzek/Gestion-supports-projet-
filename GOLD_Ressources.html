@@ -1,0 +1,2453 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<link rel="icon" type="image/png" href="./icon.png" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Demande de Ressources DNSI — V1.0 (GOLD)</title>
+<link rel="manifest" href="./manifest.json" />
+<link rel="apple-touch-icon" href="./icon.png" />
+<meta name="theme-color" content="#C00000" />
+<script>
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(err => console.warn('SW non enregistré:', err));
+    });
+  }
+</script>
+<style>
+:root{
+  --brand:#C00000;
+  --brand-dark:#9d0000;
+  --text:#1f2937;
+  --muted:#6b7280;
+  --bg:#f6f7fb;
+  --card:#ffffff;
+  --border:#e5e7eb;
+  --ok:#1BAE70;
+  --warn:#F39C12;
+  --bad:#E74C3C;
+  --info:#2563eb;
+  --ghost:#9aa3af;
+
+  --etudes:#2563eb;
+  --piia:#7c3aed;
+  --tirs:#0891b2;
+  --ssi:#dc2626;
+}
+
+*{box-sizing:border-box;}
+
+html,body{
+  margin:0;
+  padding:0;
+  font-family:Calibri, system-ui, -apple-system, Segoe UI, Arial, sans-serif;
+  color:var(--text);
+  background:var(--bg);
+  font-size:13px;
+}
+
+.wrap{
+  max-width:1320px;
+  margin:0 auto;
+  padding:8px 12px 32px;
+}
+
+/* Sticky Header (aligné Fiche projet GOLD) */
+.sticky-header-group{
+  position:sticky;
+  top:0;
+  z-index:50;
+  background:var(--bg);
+  padding:8px 12px 10px;
+  margin:-8px -12px 0;
+  border-bottom:1px solid rgba(0,0,0,0.06);
+  box-shadow:0 6px 15px rgba(0,0,0,0.03);
+}
+
+.bar{
+  background:var(--brand);
+  color:#fff;
+  border-radius:18px;
+  padding:8px 14px;
+  box-shadow:0 8px 18px rgba(0,0,0,.22);
+  margin-bottom:6px;
+  position:relative;
+}
+.bar::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:18px;
+  border:1px solid rgba(255,255,255,.25);
+  pointer-events:none;
+}
+.bar-inner{
+  position:relative;
+  min-height:48px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:2px 10px;
+}
+.title{text-align:center;}
+.title .date{
+  font-weight:700;
+  font-size:13px;
+  letter-spacing:.3px;
+  margin-bottom:2px;
+  opacity:.95;
+}
+.title .name{
+  font-weight:900;
+  font-size:24px;
+  line-height:1.12;
+  margin:0 auto;
+}
+.title .meta-line{
+  margin-top:2px;
+  font-size:12.5px;
+  opacity:.92;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  max-width:92vw;
+}
+.bar .ver{
+  position:absolute;
+  right:10px;
+  top:6px;
+  font-size:10px;
+  opacity:.88;
+  font-weight:700;
+}
+
+.toolbar{
+  margin:4px 0 2px;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:8px;
+}
+.btn{
+  border:none;
+  border-radius:999px;
+  padding:6px 12px;
+  font-size:12px;
+  font-weight:700;
+  cursor:pointer;
+  background:var(--brand);
+  color:#fff;
+  box-shadow:0 3px 8px rgba(0,0,0,.16);
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  transition:filter .15s ease, transform .1s ease;
+}
+.btn.secondary{
+  background:#e5e7eb;
+  color:#111827;
+  box-shadow:none;
+}
+.btn.dark{
+  background:#111827;
+  color:#fff;
+}
+.btn.outline{
+  background:#fff;
+  color:var(--text);
+  border:1px solid #d1d5db;
+  box-shadow:none;
+}
+.btn.small{
+  padding:4px 10px;
+  font-size:11.5px;
+}
+.btn:hover{filter:brightness(1.05);}
+.btn:active{transform:translateY(1px);}
+
+.sync-pill{
+  margin-left:auto;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:4px 10px;
+  border-radius:999px;
+  background:#fff;
+  border:1px solid #d1d5db;
+  font-size:11px;
+  font-weight:700;
+  color:var(--muted);
+}
+.sentinelle-pill{
+  display:none;
+  background:#E67E22;
+  color:#fff;
+  padding:4px 10px;
+  border-radius:999px;
+  font-size:11px;
+  font-weight:800;
+}
+
+/* Bloc Supports Projet */
+.support-section{margin-top:6px;}
+.box{
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:10px 12px;
+  background:#fff;
+  box-shadow:0 2px 8px rgba(15,23,42,.03);
+}
+.support-section .box{
+  padding:7px 10px;
+  border-color:#d1d5db;
+}
+.sect{
+  font-weight:800;
+  font-size:12.5px;
+  text-transform:uppercase;
+  letter-spacing:.45px;
+  margin-bottom:6px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.sect small{
+  font-size:11px;
+  font-weight:600;
+  color:var(--muted);
+  text-transform:none;
+  letter-spacing:0;
+}
+.support-flow{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:6px;
+}
+.support-chip{
+  border:none;
+  border-radius:999px;
+  padding:4px 10px;
+  font-size:12px;
+  cursor:pointer;
+  background:#f3f4ff;
+  color:#111827;
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  box-shadow:0 1px 3px rgba(15,23,42,.12);
+  text-decoration:none;
+  font-family:inherit;
+}
+.support-chip.active{
+  background:var(--brand);
+  color:#fff;
+  font-weight:800;
+  box-shadow:0 2px 8px rgba(192,0,0,.28);
+}
+.support-chip.primary{
+  background:#fff;
+  color:var(--brand);
+  font-weight:700;
+  border:1px solid rgba(192,0,0,.25);
+}
+.support-chip.secondary{
+  background:#fff7ed;
+  color:#9a3412;
+  font-weight:700;
+}
+.support-chip:hover{filter:brightness(1.03);}
+.support-arrow{font-size:14px; color:#9ca3af;}
+
+.section{margin-top:10px;}
+.mono{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;}
+.muted{color:var(--muted);}
+.ghost{color:var(--ghost); font-style:italic;}
+
+/* KPIs 5 cartes (Total + 4 Pôles) */
+.kpi-grid{
+  display:grid;
+  grid-template-columns:repeat(5, 1fr);
+  gap:10px;
+}
+@media (max-width: 1024px){ .kpi-grid{grid-template-columns:repeat(3, 1fr);} }
+@media (max-width: 640px){ .kpi-grid{grid-template-columns:repeat(2, 1fr);} }
+
+.kpi-card{
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:10px 12px;
+  box-shadow:0 2px 8px rgba(15,23,42,.04);
+  border-top:4px solid #111827;
+}
+.kpi-card.p-etudes{border-top-color:var(--etudes);}
+.kpi-card.p-piia{border-top-color:var(--piia);}
+.kpi-card.p-tirs{border-top-color:var(--tirs);}
+.kpi-card.p-ssi{border-top-color:var(--ssi);}
+
+.kpi-label{
+  font-size:11px;
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:.4px;
+  color:var(--muted);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:4px;
+}
+.kpi-val{
+  font-size:22px;
+  font-weight:900;
+  margin-top:4px;
+  line-height:1.1;
+  color:#111827;
+}
+.kpi-sub{
+  font-size:11px;
+  color:var(--muted);
+  margin-top:4px;
+  line-height:1.35;
+}
+.kpi-years{
+  display:flex;
+  flex-wrap:wrap;
+  gap:4px;
+  margin-top:6px;
+}
+.year-tag{
+  font-size:10.5px;
+  font-weight:800;
+  padding:2px 6px;
+  border-radius:6px;
+  background:#f1f5f9;
+  color:#334155;
+  border:1px solid #e2e8f0;
+}
+
+/* Bandeau Assistant Enveloppe */
+.assistant-banner{
+  display:none;
+  background:#eff6ff;
+  border:1px solid #bfdbfe;
+  border-left:5px solid #2563eb;
+  border-radius:12px;
+  padding:10px 14px;
+  color:#1e3a8a;
+}
+.assistant-banner.visible{display:block;}
+.assistant-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-bottom:8px;
+}
+.assistant-grid{
+  display:grid;
+  grid-template-columns:repeat(4, 1fr);
+  gap:8px;
+}
+@media (max-width: 820px){ .assistant-grid{grid-template-columns:repeat(2, 1fr);} }
+.assist-pill{
+  background:#fff;
+  border:1px solid #dbeafe;
+  border-radius:10px;
+  padding:7px 10px;
+  font-size:11.5px;
+}
+.assist-pill .ap-top{
+  display:flex; justify-content:space-between; font-weight:800; color:#0f172a;
+}
+.assist-pill .ap-diff{
+  margin-top:3px; font-size:11px; font-weight:700;
+}
+.diff-ok{color:var(--ok);}
+.diff-warn{color:#b45309;}
+.diff-bad{color:var(--bad);}
+
+/* Alertes de cohérence (Vigie Ressources) */
+.vigie-list{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+.vigie-item{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:7px 11px;
+  border-radius:10px;
+  font-size:12px;
+  border:1px solid var(--border);
+  background:#f8fafc;
+  flex-wrap:wrap;
+}
+.vigie-item.ok{background:#ecfdf5; border-color:#86efac; color:#166534;}
+.vigie-item.warn{background:#fffbeb; border-color:#fde68a; color:#92400e;}
+.vigie-item.bad{background:#fef2f2; border-color:#fecaca; color:#991b1b;}
+
+/* Onglets Vue Matrice / Liste détaillée */
+.view-tabs{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-bottom:8px;
+}
+.tab-group{
+  display:inline-flex;
+  background:#f1f5f9;
+  padding:3px;
+  border-radius:999px;
+  border:1px solid var(--border);
+  gap:3px;
+}
+.tab-btn{
+  border:none;
+  background:transparent;
+  color:var(--muted);
+  padding:5px 13px;
+  border-radius:999px;
+  font-size:12px;
+  font-weight:800;
+  cursor:pointer;
+}
+.tab-btn.active{
+  background:#111827;
+  color:#fff;
+  box-shadow:0 2px 6px rgba(0,0,0,.15);
+}
+
+/* Table Matrice Chantiers × 4 Pôles */
+.table-wrap{
+  overflow-x:auto;
+  border:1px solid var(--border);
+  border-radius:12px;
+}
+table.matrix-table, table.list-table, table.heat-table{
+  width:100%;
+  border-collapse:collapse;
+  background:#fff;
+}
+table.matrix-table th, table.matrix-table td,
+table.list-table th, table.list-table td{
+  padding:8px 9px;
+  border-bottom:1px solid #f1f5f9;
+  font-size:12px;
+  vertical-align:middle;
+}
+table.matrix-table th, table.list-table th{
+  background:#f8fafc;
+  font-size:10.5px;
+  text-transform:uppercase;
+  letter-spacing:.45px;
+  color:var(--muted);
+  font-weight:800;
+  border-bottom:2px solid var(--border);
+  text-align:left;
+}
+table.matrix-table th.pole-col, table.matrix-table td.pole-col{
+  text-align:center;
+  min-width:128px;
+}
+table.matrix-table tr.phase-row td{
+  background:#f8fafc;
+  font-weight:900;
+  font-size:11.5px;
+  color:#334155;
+  padding:6px 10px;
+  border-top:1px solid #e2e8f0;
+  border-bottom:1px solid #e2e8f0;
+}
+table.matrix-table tr.transverse-row td{
+  background:#fafbff;
+}
+table.matrix-table tfoot td{
+  background:#f1f5f9;
+  border-top:2px solid #cbd5e1;
+  border-bottom:none;
+  font-weight:900;
+}
+
+.phase-dot{
+  display:inline-block;
+  width:10px; height:10px;
+  border-radius:3px;
+  margin-right:6px;
+  vertical-align:middle;
+  border:1px solid rgba(0,0,0,.12);
+}
+.chantier-title{
+  font-weight:800;
+  color:#111827;
+  line-height:1.25;
+}
+.chantier-dates{
+  font-size:11px;
+  color:var(--muted);
+  margin-top:2px;
+}
+.key-star{
+  color:#d97706;
+  font-weight:900;
+  margin-left:4px;
+}
+.date-warn-badge{
+  display:inline-block;
+  margin-left:5px;
+  padding:1px 6px;
+  border-radius:999px;
+  font-size:10px;
+  font-weight:800;
+  background:#fef2f2;
+  color:#b91c1c;
+  border:1px solid #fecaca;
+}
+
+/* Cellules cliquables de la matrice */
+.cell-btn{
+  width:100%;
+  min-height:40px;
+  border:1px dashed #cbd5e1;
+  border-radius:9px;
+  background:#fafafa;
+  color:#94a3b8;
+  font-family:inherit;
+  font-size:11.5px;
+  font-weight:700;
+  padding:5px 7px;
+  cursor:pointer;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:2px;
+  transition:all .15s ease;
+}
+.cell-btn:hover{
+  border-color:#64748b;
+  background:#f1f5f9;
+  color:#0f172a;
+}
+.cell-btn.has-val{
+  border-style:solid;
+  background:#fff;
+  color:#0f172a;
+}
+.cell-btn.st-brouillon{border-color:#94a3b8; background:#f8fafc;}
+.cell-btn.st-demande{border-color:#f59e0b; background:#fffbeb;}
+.cell-btn.st-accorde{border-color:#16a34a; background:#f0fdf4;}
+.cell-btn.st-refuse{border-color:#ef4444; background:#fef2f2; color:#991b1b;}
+.cell-btn.st-zero{border-style:solid; border-color:#cbd5e1; background:#f8fafc; color:#475569;}
+
+.cell-main{
+  font-size:12.5px;
+  font-weight:900;
+  line-height:1.1;
+}
+.cell-sub{
+  font-size:10px;
+  color:var(--muted);
+  max-width:120px;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+/* Badges statut & pôle */
+.badge{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  padding:2px 8px;
+  border-radius:999px;
+  font-size:10.5px;
+  font-weight:800;
+  border:1px solid var(--border);
+  background:#fff;
+  white-space:nowrap;
+}
+.b-brouillon{background:#f1f5f9; border-color:#cbd5e1; color:#475569;}
+.b-demande{background:#fffbeb; border-color:#fcd34d; color:#b45309;}
+.b-accorde{background:#ecfdf5; border-color:#86efac; color:#166534;}
+.b-refuse{background:#fef2f2; border-color:#fca5a5; color:#991b1b;}
+
+.b-etudes{background:rgba(37,99,235,.10); border-color:rgba(37,99,235,.32); color:#1d4ed8;}
+.b-piia{background:rgba(124,58,237,.10); border-color:rgba(124,58,237,.32); color:#6d28d9;}
+.b-tirs{background:rgba(8,145,178,.10); border-color:rgba(8,145,178,.32); color:#0e7490;}
+.b-ssi{background:rgba(220,38,38,.10); border-color:rgba(220,38,38,.32); color:#b91c1c;}
+
+/* Heatmap Mensuelle */
+table.heat-table th, table.heat-table td{
+  padding:6px 5px;
+  border:1px solid #e2e8f0;
+  font-size:11px;
+  text-align:center;
+  white-space:nowrap;
+}
+table.heat-table th{
+  background:#f8fafc;
+  color:var(--muted);
+  font-weight:800;
+}
+table.heat-table th.year-hdr{
+  background:#0f172a;
+  color:#fff;
+  font-size:11px;
+  letter-spacing:.5px;
+}
+table.heat-table td.heat-pole{
+  text-align:left;
+  font-weight:900;
+  background:#f8fafc;
+  min-width:110px;
+  padding:6px 10px;
+}
+table.heat-table td.heat-total-col{
+  font-weight:900;
+  background:#f1f5f9;
+}
+table.heat-table tr.heat-total-row td{
+  font-weight:900;
+  background:#f1f5f9;
+  border-top:2px solid #94a3b8;
+}
+.heat-cell{
+  font-weight:800;
+  cursor:default;
+}
+
+/* Modal Édition Demande */
+.modal-backdrop{
+  position:fixed;
+  inset:0;
+  background:rgba(15,23,42,.52);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:14px;
+  z-index:9999;
+}
+.modal-backdrop.open{display:flex;}
+.modal{
+  width:min(740px, 100%);
+  max-height:90vh;
+  overflow:auto;
+  background:#fff;
+  border-radius:18px;
+  border:1px solid var(--border);
+  box-shadow:0 24px 60px rgba(0,0,0,.28);
+  padding:16px 18px;
+}
+.modal-head{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:10px;
+  padding-bottom:10px;
+  border-bottom:1px solid var(--border);
+}
+.modal-title{font-weight:900; font-size:16px; margin:0;}
+.modal-sub{font-size:12px; color:var(--muted); margin-top:3px;}
+
+.existing-demands{
+  margin-top:10px;
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+.existing-chip{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  padding:7px 10px;
+  border-radius:10px;
+  border:1px solid var(--border);
+  background:#f8fafc;
+  font-size:12px;
+  cursor:pointer;
+}
+.existing-chip.selected{
+  border-color:var(--brand);
+  background:#fff5f5;
+}
+
+.form-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px 12px;
+  margin-top:12px;
+}
+@media (max-width: 640px){ .form-grid{grid-template-columns:1fr;} }
+.field label{
+  display:block;
+  font-weight:800;
+  font-size:11.5px;
+  color:#374151;
+  margin-bottom:4px;
+}
+.field input, .field select, .field textarea{
+  width:100%;
+  border:1px solid #cbd5e1;
+  border-radius:10px;
+  padding:8px 10px;
+  font-size:12.5px;
+  font-family:inherit;
+  background:#f8fafc;
+  outline:none;
+}
+.field input:focus, .field select:focus, .field textarea:focus{
+  background:#fff;
+  border-color:#64748b;
+  box-shadow:0 0 0 3px rgba(100,116,139,.15);
+}
+.field textarea{min-height:60px; resize:vertical;}
+.hint{font-size:11px; color:var(--muted); margin-top:3px;}
+
+.modal-foot{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-top:14px;
+  padding-top:10px;
+  border-top:1px solid var(--border);
+  flex-wrap:wrap;
+}
+
+.empty-state{
+  text-align:center;
+  padding:28px 18px;
+  background:#fff;
+  border:1px dashed #cbd5e1;
+  border-radius:16px;
+  margin-top:14px;
+}
+.empty-state h3{margin:6px 0; font-size:17px;}
+.empty-state p{color:var(--muted); max-width:540px; margin:0 auto 14px; line-height:1.45;}
+
+.toast{
+  position:fixed;
+  left:16px;
+  bottom:16px;
+  background:#111827;
+  color:#fff;
+  padding:8px 14px;
+  border-radius:999px;
+  font-size:12px;
+  font-weight:700;
+  z-index:99999;
+  box-shadow:0 8px 20px rgba(0,0,0,.22);
+}
+
+.page-ver{
+  position:fixed;
+  right:8px;
+  bottom:4px;
+  font-size:10px;
+  color:#999;
+}
+
+/* Impression PDF A4 Paysage */
+@page{ size: A4 landscape; margin: 9mm; }
+@media print{
+  *{-webkit-print-color-adjust:exact !important; print-color-adjust:exact !important;}
+  html, body{background:#fff !important; font-size:10.5px !important;}
+  .sticky-header-group{
+    position:static !important; background:#fff !important;
+    padding:0 !important; margin:0 0 8px 0 !important;
+    box-shadow:none !important; border:none !important;
+  }
+  .toolbar, .support-section, .no-print, .modal-backdrop, .toast, .page-ver, .view-tabs .tab-group{
+    display:none !important;
+  }
+  .wrap{max-width:none !important; padding:0 !important;}
+  .bar{box-shadow:none !important; border-radius:10px !important; padding:6px 12px !important; margin-bottom:6px !important;}
+  .title .name{font-size:18px !important;}
+  .section{margin-top:7px !important; break-inside:avoid; page-break-inside:avoid;}
+  .box{box-shadow:none !important; border:1px solid #cbd5e1 !important; padding:7px 9px !important;}
+  .kpi-grid{grid-template-columns:repeat(5, 1fr) !important; gap:6px !important;}
+  .kpi-card{padding:6px 8px !important; box-shadow:none !important;}
+  .kpi-val{font-size:16px !important;}
+  .cell-btn{border-width:1px !important; min-height:24px !important; padding:3px 4px !important;}
+  table.matrix-table th, table.matrix-table td,
+  table.list-table th, table.list-table td{padding:4px 5px !important; font-size:10px !important;}
+  table.heat-table th, table.heat-table td{padding:3px 3px !important; font-size:9.5px !important;}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap" id="printRoot">
+
+  <!-- En-tête figé uniforme GOLD -->
+  <div class="sticky-header-group">
+    <div class="bar">
+      <div class="bar-inner">
+        <div class="title">
+          <div class="date">DEMANDE DE RESSOURCES DNSI — <span id="hdrDate">—</span></div>
+          <div class="name" id="hdrProjectTitle">&lt;Aucun projet chargé&gt;</div>
+          <div class="meta-line" id="hdrMeta">Importez un JSON pivot projet ou ouvrez depuis la Fiche projet</div>
+        </div>
+        <div class="ver">V1.0 (GOLD)</div>
+      </div>
+    </div>
+
+    <div class="toolbar no-print">
+      <button type="button" class="btn" id="btnAddDemand">➕ Nouvelle sollicitation</button>
+      <button type="button" class="btn secondary" id="btnResyncDates" title="Réaligne les dates des demandes liées sur les dates actuelles de la Feuille de route">📅 Resynchroniser dates FDR</button>
+      <button type="button" class="btn secondary" id="btnSaveJson">💾 Sauvegarder pivot (.json)</button>
+      <button type="button" class="btn secondary" id="btnImportJson">📥 Importer pivot (.json)</button>
+      <button type="button" class="btn secondary" id="btnRefresh">🔄 Réactualiser</button>
+      <button type="button" class="btn dark" id="btnPdf">🖨️ Export PDF (A4)</button>
+      <input type="file" id="importInput" accept=".json,application/json" style="display:none" />
+
+      <span id="sentinellePill" class="sentinelle-pill">🛡️ SENTINELLE ACTIVE</span>
+      <span class="sync-pill" id="syncStatus">En attente de projet</span>
+    </div>
+
+    <div class="support-section no-print">
+      <div class="box">
+        <div class="sect" style="margin-bottom:4px;">
+          <span>SUPPORTS PROJET (SUITE GOLD)</span>
+          <small>Les sollicitations datées mettent automatiquement à jour <span class="mono">chargesProjet</span> dans le JSON pivot</small>
+        </div>
+        <div class="support-flow">
+          <button type="button" class="support-chip primary" onclick="openSupport('index.html')">📄 Fiche projet</button>
+          <span class="support-arrow">➜</span>
+          <button type="button" class="support-chip" onclick="openSupport('GOLD_FeuilleDeRoute.html')">📅 Feuille de route</button>
+          <span class="support-arrow">➜</span>
+          <button type="button" class="support-chip" onclick="openSupport('GOLD_RACI.html')">🧩 RACI</button>
+          <span class="support-arrow">➜</span>
+          <button type="button" class="support-chip active" disabled>👥 Ressources DNSI</button>
+          <span class="support-arrow">➜</span>
+          <button type="button" class="support-chip" onclick="openSupport('GOLD_Planning.html')">📋 Planning détaillé</button>
+          <span class="support-arrow">➜</span>
+          <button type="button" class="support-chip" onclick="openSupport('GOLD_Conges.html')">🏖️ Absences</button>
+          <span style="margin-left:8px;"></span>
+          <button type="button" class="support-chip secondary" onclick="openSupport('GOLD_FicheMeteo.html')">🌤️ Fiche météo</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- État vide si aucun JSON pivot chargé -->
+  <section id="emptyState" class="empty-state no-print" style="display:none;">
+    <div style="font-size:38px;">👥</div>
+    <h3>Aucun projet GOLD chargé en mémoire</h3>
+    <p>
+      Ouvre cet écran depuis le bouton <b>👥 Ressources DNSI</b> de la <b>Fiche projet</b>, ou importe directement un fichier JSON pivot (ex. <span class="mono">GOLD_Pivot_SIGF.json</span>) pour planifier tes sollicitations sur les 4 pôles DNSI.
+    </p>
+    <button type="button" class="btn" id="btnEmptyImport">📥 Importer un JSON pivot projet</button>
+  </section>
+
+  <!-- CONTENU PRINCIPAL -->
+  <div id="mainContent" style="display:none;">
+
+    <!-- 1. SYNTHÈSE KPI PAR PÔLE & PAR ANNÉE -->
+    <section class="section">
+      <div class="kpi-grid" id="kpiGrid"></div>
+    </section>
+
+    <!-- 2. ASSISTANT ENVELOPPE INITIALE (affiché si enveloppe existante avant ventilation complète) -->
+    <section class="section no-print">
+      <div class="assistant-banner" id="assistantBanner">
+        <div class="assistant-head">
+          <div>
+            <b>🧭 Assistant de ventilation — Enveloppe initiale détectée (<span id="assistTotalInit">0</span> j)</b>
+            <div style="font-size:11.5px; margin-top:2px;">
+              Compare tes sollicitations datées par chantier avec l'enveloppe macro initialement déclarée dans <span class="mono">chargesProjet.teams</span>.
+            </div>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="btn small" id="btnBootstrapTransverse" title="Crée 1 ligne de pilotage/transverse par pôle à partir de l'enveloppe initiale pour démarrer rapidement">⚡ Initialiser en Transverse</button>
+            <button type="button" class="btn small outline" id="btnDismissAssist" title="Masquer l'assistant pour cette session">Masquer</button>
+          </div>
+        </div>
+        <div class="assistant-grid" id="assistantGrid"></div>
+      </div>
+    </section>
+
+    <!-- 3. CONTRÔLES DE COHÉRENCE (ESPRIT VIGIE) -->
+    <section class="section">
+      <div class="box">
+        <div class="sect">
+          <span>🛡️ Contrôles de cohérence &amp; RACI (Vigie Ressources)</span>
+          <small id="vigieSummary">Analyse automatique</small>
+        </div>
+        <div class="vigie-list" id="vigieList"></div>
+      </div>
+    </section>
+
+    <!-- 4. SAISIE CHANTIERS × 4 PÔLES (MATRICE + LISTE DÉTAILLÉE) -->
+    <section class="section">
+      <div class="box">
+        <div class="view-tabs">
+          <div class="sect" style="margin:0;">
+            <span>📋 Plan de sollicitation par chantier (ossature Feuille de route)</span>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <div class="tab-group no-print" role="tablist">
+              <button type="button" class="tab-btn active" id="tabMatrix" role="tab" aria-selected="true">🧱 Matrice Chantiers × 4 Pôles</button>
+              <button type="button" class="tab-btn" id="tabList" role="tab" aria-selected="false">📑 Liste détaillée &amp; Arbitrage</button>
+            </div>
+            <select id="filterStatut" class="no-print" style="border:1px solid #cbd5e1; border-radius:999px; padding:5px 10px; font-size:11.5px; font-weight:700; background:#fff;">
+              <option value="all">Tous statuts</option>
+              <option value="brouillon">📝 Brouillon</option>
+              <option value="demande">📤 Demandé</option>
+              <option value="accorde">✅ Accordé</option>
+              <option value="refuse">⛔ Refusé</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- VUE MATRICE -->
+        <div id="viewMatrix">
+          <div style="font-size:11.5px; color:var(--muted); margin-bottom:8px;" class="no-print">
+            💡 Clique sur une case <b>Chantier × Pôle</b> pour saisir les jours demandés, le statut (<i>Brouillon ➔ Demandé ➔ Accordé</i>), la compétence et l'acteur DNSI. Saisir <b>0 j</b> permet de confirmer que le pôle a bien été vérifié et n'est pas sollicité.
+          </div>
+          <div class="table-wrap" id="matrixContainer"></div>
+        </div>
+
+        <!-- VUE LISTE DÉTAILLÉE -->
+        <div id="viewList" style="display:none;">
+          <div class="table-wrap" id="listContainer"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. HEATMAP MENSUELLE DU PROJET (PROJECTION TEMPORELLE) -->
+    <section class="section">
+      <div class="box">
+        <div class="sect">
+          <span>📆 Projection mensuelle des sollicitations DNSI (jours ouvrés au prorata)</span>
+          <small id="heatLegend">Survol d'une cellule = détail des chantiers contributeurs • Prêt pour consolidation PPM</small>
+        </div>
+        <div class="table-wrap" id="heatmapContainer"></div>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<div class="page-ver">GOLD_Ressources V1.0</div>
+
+<!-- MODAL ÉDITION D'UNE SOLLICITATION -->
+<div class="modal-backdrop no-print" id="demandModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <div class="modal-head">
+      <div>
+        <h3 class="modal-title" id="modalTitle">Sollicitation DNSI</h3>
+        <div class="modal-sub" id="modalSub">Saisis le besoin en jours et son statut d'arbitrage.</div>
+      </div>
+      <button type="button" class="btn small secondary" id="btnModalClose" aria-label="Fermer">✕</button>
+    </div>
+
+    <!-- Si plusieurs sollicitations existent déjà sur cette case (ex. 2 compétences TIRS) -->
+    <div id="existingInCellWrap" style="display:none;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-top:10px;">
+        <span style="font-size:11.5px; font-weight:800; color:var(--muted);">Sollicitations sur ce chantier / pôle :</span>
+        <button type="button" class="btn small outline" id="btnAddAnotherInCell">➕ Ajouter une autre compétence</button>
+      </div>
+      <div class="existing-demands" id="existingInCellList"></div>
+    </div>
+
+    <div class="form-grid">
+      <div class="field">
+        <label for="mPole">Pôle DNSI *</label>
+        <select id="mPole">
+          <option value="ETUDES">📐 ETUDES — Études / Pilotage</option>
+          <option value="PIIA">🔗 PIIA — Données / Interfaces</option>
+          <option value="TIRS">🖥️ TIRS — Infra / Réseau</option>
+          <option value="SSI">🛡️ SSI — Sécurité</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="mScopeTarget">Chantier (Feuille de route) *</label>
+        <select id="mScopeTarget"></select>
+        <div class="hint" id="mDatesHint">Dates calées automatiquement sur le chantier sélectionné.</div>
+      </div>
+
+      <div class="field">
+        <label for="mStart">Date début *</label>
+        <input type="date" id="mStart" />
+      </div>
+
+      <div class="field">
+        <label for="mEnd">Date fin *</label>
+        <input type="date" id="mEnd" />
+      </div>
+
+      <div class="field">
+        <label for="mJoursDem">Jours demandés (CDP) *</label>
+        <input type="number" id="mJoursDem" min="0" step="0.5" placeholder="Ex. 15 (0 = vérifié non sollicité)" />
+        <div class="hint">Saisis <b>0</b> pour acter « pôle vérifié, non concerné ».</div>
+      </div>
+
+      <div class="field">
+        <label for="mStatut">Statut d'arbitrage DNSI</label>
+        <select id="mStatut">
+          <option value="brouillon">📝 Brouillon (CDP)</option>
+          <option value="demande">📤 Demandé (soumis au pôle)</option>
+          <option value="accorde">✅ Accordé / Arbitré</option>
+          <option value="refuse">⛔ Refusé / Reporté</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="mJoursAcc">Jours accordés (DNSI)</label>
+        <input type="number" id="mJoursAcc" min="0" step="0.5" placeholder="Laisser vide si non arbitré" />
+        <div class="hint">Si renseigné, ce chiffre prime dans le total consolidé <span class="mono">chargesProjet</span>.</div>
+      </div>
+
+      <div class="field">
+        <label for="mActor">Acteur DNSI pressenti (optionnel)</label>
+        <select id="mActor"></select>
+        <div class="hint">Issu de la liste <span class="mono">actors[]</span> du JSON pivot.</div>
+      </div>
+
+      <div class="field" style="grid-column:1/-1;">
+        <label for="mCompetence">Compétence / profil attendu (optionnel)</label>
+        <input type="text" id="mCompetence" placeholder="Ex. Interfaces SFTP/API, Audit ISP, DBA Oracle, Serveurs Windows…" />
+      </div>
+
+      <div class="field" style="grid-column:1/-1;">
+        <label for="mComment">Commentaire / hypothèse</label>
+        <textarea id="mComment" placeholder="Précisions de cadrage, contraintes de créneau ou justification d'arbitrage…"></textarea>
+      </div>
+    </div>
+
+    <div class="modal-foot">
+      <div>
+        <button type="button" class="btn small outline" id="btnModalDelete" style="color:var(--bad); border-color:#fecaca; display:none;">🗑️ Supprimer cette ligne</button>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button type="button" class="btn secondary" id="btnModalCancel">Annuler</button>
+        <button type="button" class="btn" id="btnModalSave">✅ Enregistrer</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const APP_VERSION = "V1.0";
+const STORAGE_KEY = "currentProjectJson";
+const SYNC_CHANNEL = "gold-project-sync";
+
+const POLES = [
+  { code: "ETUDES", label: "Études / Pilotage",           short: "ETUDES", icon: "📐", color: "#2563eb", cls: "p-etudes", bCls: "b-etudes" },
+  { code: "PIIA",   label: "PIIA / Données / Interfaces", short: "PIIA",   icon: "🔗", color: "#7c3aed", cls: "p-piia",   bCls: "b-piia"   },
+  { code: "TIRS",   label: "TIRS / Infra / Réseau",       short: "TIRS",   icon: "🖥️", color: "#0891b2", cls: "p-tirs",   bCls: "b-tirs"   },
+  { code: "SSI",    label: "SSI",                         short: "SSI",    icon: "🛡️", color: "#dc2626", cls: "p-ssi",    bCls: "b-ssi"    }
+];
+
+const STATUT_META = {
+  brouillon: { label: "📝 Brouillon", cls: "b-brouillon", cellCls: "st-brouillon" },
+  demande:   { label: "📤 Demandé",   cls: "b-demande",   cellCls: "st-demande"   },
+  accorde:   { label: "✅ Accordé",   cls: "b-accorde",   cellCls: "st-accorde"   },
+  refuse:    { label: "⛔ Refusé",    cls: "b-refuse",    cellCls: "st-refuse"    }
+};
+
+let pivotModel = null;
+let activeView = "matrix"; // "matrix" | "list"
+let activeStatutFilter = "all";
+let assistantDismissed = false;
+let editingDemandId = null;
+let currentCellContext = null; // { scopeKey, pole }
+
+const $ = id => document.getElementById(id);
+
+function escapeHtml(s){
+  return String(s ?? "").replace(/[&<>"']/g, m => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+  }[m]));
+}
+
+function safeNum(v, fallback=0){
+  const n = Number(v);
+  return Number.isFinite(n) ? n : fallback;
+}
+
+function round1(n){
+  return Math.round(safeNum(n, 0) * 10) / 10;
+}
+
+function fmtJ(n){
+  const v = round1(n);
+  return v.toLocaleString("fr-FR", { maximumFractionDigits: 1 }) + " j";
+}
+
+function toFR(iso){
+  const m = String(iso || "").match(/^(\d{4})-(\d{2})-(\d{2})/);
+  return m ? `${m[3]}/${m[2]}/${m[1]}` : (iso || "—");
+}
+
+function normalizeStr(s){
+  return String(s || "").trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+}
+
+function toast(msg, bg="#111827"){
+  const prev = document.querySelector(".toast");
+  if(prev) prev.remove();
+  const d = document.createElement("div");
+  d.className = "toast";
+  d.style.background = bg;
+  d.textContent = msg;
+  document.body.appendChild(d);
+  setTimeout(() => d.remove(), 2500);
+}
+
+/* =========================================================
+   Couche d'accès aux données isolée (prête pour API future)
+========================================================= */
+function loadProjectPivot(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(!raw) return null;
+    const parsed = JSON.parse(raw);
+    if(parsed && typeof parsed === "object" && parsed.project) return parsed;
+  }catch(e){
+    console.warn("Erreur lecture localStorage:", e);
+  }
+  return null;
+}
+
+function saveProjectPivot(model, { broadcast=true } = {}){
+  if(!model || !model.project) return;
+  model.project.updatedAt = new Date().toISOString();
+  try{
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(model));
+  }catch(e){
+    console.warn("Erreur écriture localStorage:", e);
+  }
+  if(broadcast){
+    try{
+      const bc = new BroadcastChannel(SYNC_CHANNEL);
+      bc.postMessage({ type: "PROJECT_UPDATED", source: "ressources", payload: model });
+      bc.close();
+    }catch(e){}
+  }
+}
+
+/* =========================================================
+   Extraction des chantiers depuis la Feuille de route
+========================================================= */
+function getProjectDateBounds(model){
+  const p = model?.project || {};
+  let start = (p.start || "").slice(0, 10);
+  let end   = (p.end || "").slice(0, 10);
+
+  const phasesSrc = getFdrPhases(model);
+  const allDates = [];
+  phasesSrc.forEach(ph => {
+    (ph.tasks || []).forEach(t => {
+      if(t.start) allDates.push(String(t.start).slice(0, 10));
+      if(t.end)   allDates.push(String(t.end).slice(0, 10));
+    });
+  });
+  allDates.sort();
+  if(!start && allDates.length) start = allDates[0];
+  if(!end && allDates.length)   end   = allDates[allDates.length - 1];
+  if(!start) start = new Date().toISOString().slice(0, 10);
+  if(!end)   end   = start;
+  return { start, end };
+}
+
+function getFdrPhases(model){
+  if(model?.feuilleDeRoute && Array.isArray(model.feuilleDeRoute.phases) && model.feuilleDeRoute.phases.length){
+    return model.feuilleDeRoute.phases;
+  }
+  if(Array.isArray(model?.phases) && model.phases.length){
+    return model.phases;
+  }
+  if(model?.feuilleDeRoute && Array.isArray(model.feuilleDeRoute.actions) && model.feuilleDeRoute.actions.length){
+    return [{
+      phase: "Feuille de route",
+      color: "#E2E8F0",
+      accent: "#94A3B8",
+      tasks: model.feuilleDeRoute.actions.map(a => ({
+        title: a.label || a.title || "",
+        start: a.start ? (a.start.length === 7 ? a.start + "-01" : a.start) : "",
+        end:   a.end   ? (a.end.length === 7   ? a.end + "-28"   : a.end)   : "",
+        isKey: !!a.isKey
+      }))
+    }];
+  }
+  return [];
+}
+
+function makeChantierKey(phase, title){
+  return `chantier::${normalizeStr(phase)}::${normalizeStr(title)}`;
+}
+
+function getChantierCatalog(model){
+  const bounds = getProjectDateBounds(model);
+  const catalog = [{
+    key: "transverse",
+    scope: "transverse",
+    phase: "Pilotage & Transverse",
+    phaseColor: "#fee2e2",
+    phaseAccent: "#C00000",
+    title: "Direction & pilotage continu du projet",
+    start: bounds.start,
+    end: bounds.end,
+    isKey: false
+  }];
+
+  const phases = getFdrPhases(model);
+  const seen = new Set(["transverse"]);
+  phases.forEach(ph => {
+    const phName = ph.phase || ph.name || "Phase";
+    const phColor = ph.color || "#e2e8f0";
+    const phAccent = ph.accent || "#94a3b8";
+    (ph.tasks || []).forEach(t => {
+      const title = String(t.title || t.label || "").trim();
+      if(!title) return;
+      let key = makeChantierKey(phName, title);
+      if(seen.has(key)) return;
+      seen.add(key);
+      catalog.push({
+        key,
+        scope: "chantier",
+        phase: phName,
+        phaseColor: phColor,
+        phaseAccent: phAccent,
+        title,
+        start: String(t.start || "").slice(0, 10),
+        end: String(t.end || t.start || "").slice(0, 10),
+        isKey: !!t.isKey
+      });
+    });
+  });
+
+  // Inclure aussi les éventuels chantiers présents dans demandes[] mais renommés/retirés de la FDR
+  const demandes = Array.isArray(model?.chargesProjet?.demandes) ? model.chargesProjet.demandes : [];
+  demandes.forEach(d => {
+    const k = d.scope === "transverse" ? "transverse" : makeChantierKey(d.phase, d.chantierTitle);
+    if(!seen.has(k)){
+      seen.add(k);
+      catalog.push({
+        key: k,
+        scope: "chantier",
+        phase: d.phase || "Chantier hors FDR",
+        phaseColor: "#f3f4f6",
+        phaseAccent: "#9ca3af",
+        title: d.chantierTitle || "(Sans titre)",
+        start: String(d.start || "").slice(0, 10),
+        end: String(d.end || d.start || "").slice(0, 10),
+        isKey: false,
+        orphanedFromFdr: true
+      });
+    }
+  });
+
+  return catalog;
+}
+
+/* =========================================================
+   Normalisation & Règle de calcul chargesProjet
+========================================================= */
+function ensureChargesProjetStructure(model){
+  if(!model.chargesProjet || typeof model.chargesProjet !== "object"){
+    model.chargesProjet = { unit: "jours", assumption: "", teams: [], totalEstimated: 0, demandes: [] };
+  }
+  const cp = model.chargesProjet;
+  cp.unit = cp.unit || "jours";
+  cp.assumption = cp.assumption || "";
+  cp.teams = Array.isArray(cp.teams) ? cp.teams : [];
+
+  POLES.forEach(p => {
+    if(!cp.teams.find(t => String(t.code || "").toUpperCase() === p.code)){
+      cp.teams.push({ code: p.code, label: p.label, estimated: 0 });
+    }
+  });
+
+  // Mémoriser une fois l'enveloppe initiale avant saisie de demandes[] (utile pour l'assistant de ventilation)
+  if(!cp.initialEnvelope){
+    const hasInitial = cp.teams.some(t => safeNum(t.estimated, 0) > 0);
+    if(hasInitial && (!Array.isArray(cp.demandes) || cp.demandes.length === 0)){
+      const env = {};
+      POLES.forEach(p => {
+        const found = cp.teams.find(t => String(t.code || "").toUpperCase() === p.code);
+        env[p.code] = round1(found ? found.estimated : 0);
+      });
+      cp.initialEnvelope = env;
+    }
+  }
+
+  if(!Array.isArray(cp.demandes)) cp.demandes = [];
+
+  cp.demandes = cp.demandes.map((d, idx) => ({
+    id: d.id || `DEM-${String(idx + 1).padStart(3, "0")}`,
+    scope: d.scope === "transverse" ? "transverse" : "chantier",
+    phase: String(d.phase || (d.scope === "transverse" ? "Pilotage & Transverse" : "Phase")),
+    chantierTitle: String(d.chantierTitle || (d.scope === "transverse" ? "Direction & pilotage continu du projet" : "")),
+    start: String(d.start || "").slice(0, 10),
+    end: String(d.end || d.start || "").slice(0, 10),
+    pole: POLES.some(p => p.code === String(d.pole || "").toUpperCase()) ? String(d.pole).toUpperCase() : "ETUDES",
+    actorId: String(d.actorId || ""),
+    competence: String(d.competence || ""),
+    joursDemandes: Math.max(0, round1(d.joursDemandes ?? 0)),
+    joursAccordes: (d.joursAccordes === null || d.joursAccordes === undefined || d.joursAccordes === "")
+      ? null
+      : Math.max(0, round1(d.joursAccordes)),
+    statut: STATUT_META[d.statut] ? d.statut : "brouillon",
+    comment: String(d.comment || "")
+  }));
+}
+
+/* Règle validée : joursAccordes si renseigné, 0 si refusé, sinon joursDemandes */
+function getEffectiveDays(d){
+  if(!d) return 0;
+  if(d.statut === "refuse") return 0;
+  if(d.joursAccordes !== null && d.joursAccordes !== undefined && d.joursAccordes !== "" && Number.isFinite(Number(d.joursAccordes))){
+    return Math.max(0, round1(d.joursAccordes));
+  }
+  return Math.max(0, round1(d.joursDemandes));
+}
+
+function recalcTeamsFromDemandes(model){
+  ensureChargesProjetStructure(model);
+  const cp = model.chargesProjet;
+  if(cp.demandes.length === 0){
+    cp.totalEstimated = round1(cp.teams.reduce((s, t) => s + safeNum(t.estimated, 0), 0));
+    return;
+  }
+  const sums = { ETUDES: 0, PIIA: 0, TIRS: 0, SSI: 0 };
+  cp.demandes.forEach(d => {
+    sums[d.pole] = round1((sums[d.pole] || 0) + getEffectiveDays(d));
+  });
+  POLES.forEach(p => {
+    let team = cp.teams.find(t => String(t.code || "").toUpperCase() === p.code);
+    if(!team){
+      team = { code: p.code, label: p.label, estimated: 0 };
+      cp.teams.push(team);
+    }
+    team.estimated = sums[p.code];
+  });
+  cp.totalEstimated = round1(POLES.reduce((acc, p) => acc + sums[p.code], 0));
+}
+
+function nextDemandId(demandes){
+  let maxN = 0;
+  (demandes || []).forEach(d => {
+    const m = String(d.id || "").match(/DEM-(\d+)/i);
+    if(m) maxN = Math.max(maxN, parseInt(m[1], 10));
+  });
+  return `DEM-${String(maxN + 1).padStart(3, "0")}`;
+}
+
+/* =========================================================
+   Prorata temporel (jours ouvrés Lun-Ven par mois & année)
+========================================================= */
+function parseIsoDate(iso){
+  const m = String(iso || "").match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if(!m) return null;
+  return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+}
+
+function distributeDemandByMonth(d){
+  const eff = getEffectiveDays(d);
+  if(eff <= 0) return {};
+  const s = parseIsoDate(d.start);
+  const e = parseIsoDate(d.end || d.start);
+  if(!s || !e || e < s) return {};
+
+  const workdaysByMonth = {};
+  let totalWorkdays = 0;
+  const cur = new Date(s.getTime());
+  while(cur <= e){
+    const dow = cur.getDay();
+    const ym = `${cur.getFullYear()}-${String(cur.getMonth() + 1).padStart(2, "0")}`;
+    if(dow !== 0 && dow !== 6){
+      workdaysByMonth[ym] = (workdaysByMonth[ym] || 0) + 1;
+      totalWorkdays++;
+    }
+    cur.setDate(cur.getDate() + 1);
+  }
+
+  // Cas jalon tombant un week-end : 100 % sur le mois de la date de début
+  if(totalWorkdays === 0){
+    const ym = `${s.getFullYear()}-${String(s.getMonth() + 1).padStart(2, "0")}`;
+    return { [ym]: eff };
+  }
+
+  const out = {};
+  for(const [ym, wd] of Object.entries(workdaysByMonth)){
+    out[ym] = eff * (wd / totalWorkdays);
+  }
+  return out;
+}
+
+function computeTemporalMetrics(model){
+  const demandes = model?.chargesProjet?.demandes || [];
+  const byPole = {};
+  POLES.forEach(p => {
+    byPole[p.code] = {
+      demanded: 0,
+      accorded: 0,
+      effective: 0,
+      count: 0,
+      accordedCount: 0,
+      byYear: {},
+      byMonth: {},
+      monthDetails: {}
+    };
+  });
+
+  const allMonthsSet = new Set();
+  const allYearsSet = new Set();
+
+  demandes.forEach(d => {
+    const bp = byPole[d.pole];
+    if(!bp) return;
+    bp.count++;
+    bp.demanded = round1(bp.demanded + safeNum(d.joursDemandes, 0));
+    if(d.statut === "accorde" || (d.joursAccordes !== null && d.joursAccordes !== "")){
+      bp.accorded = round1(bp.accorded + (d.statut === "refuse" ? 0 : safeNum(d.joursAccordes ?? d.joursDemandes, 0)));
+      bp.accordedCount++;
+    }
+    const eff = getEffectiveDays(d);
+    bp.effective = round1(bp.effective + eff);
+
+    const dist = distributeDemandByMonth(d);
+    for(const [ym, val] of Object.entries(dist)){
+      const yr = ym.slice(0, 4);
+      allMonthsSet.add(ym);
+      allYearsSet.add(yr);
+      bp.byMonth[ym] = (bp.byMonth[ym] || 0) + val;
+      bp.byYear[yr] = (bp.byYear[yr] || 0) + val;
+      if(!bp.monthDetails[ym]) bp.monthDetails[ym] = [];
+      bp.monthDetails[ym].push({
+        title: d.chantierTitle,
+        competence: d.competence,
+        days: val
+      });
+    }
+  });
+
+  // Compléter les mois continus entre le 1er et le dernier mois
+  const sortedMonthsRaw = Array.from(allMonthsSet).sort();
+  const months = [];
+  if(sortedMonthsRaw.length){
+    const [sy, sm] = sortedMonthsRaw[0].split("-").map(Number);
+    const [ey, em] = sortedMonthsRaw[sortedMonthsRaw.length - 1].split("-").map(Number);
+    let y = sy, m = sm;
+    while(y < ey || (y === ey && m <= em)){
+      months.push(`${y}-${String(m).padStart(2, "0")}`);
+      m++;
+      if(m > 12){ m = 1; y++; }
+    }
+  }
+
+  return { byPole, months, years: Array.from(allYearsSet).sort() };
+}
+
+/* =========================================================
+   Détection des pôles DNSI dans le RACI (esprit Vigie)
+========================================================= */
+function inferPoleFromActor(actor){
+  if(!actor) return null;
+  const hay = normalizeStr(`${actor.name || ""} ${actor.shortName || ""} ${actor.role || ""}`);
+  if(hay.includes("rssi") || hay.includes("ssi") || hay.includes("securite") || hay.includes("rso")) return "SSI";
+  if(hay.includes("piia") || hay.includes("pita") || hay.includes("interface") || hay.includes("donnee") || hay.includes("esb")) return "PIIA";
+  if(hay.includes("tirs") || hay.includes("infra") || hay.includes("reseau") || hay.includes("dba") || hay.includes("serveur")) return "TIRS";
+  if(hay.includes("etude") || hay.includes("chef de projet dnsi") || actor.type === "MOE") return "ETUDES";
+  return null;
+}
+
+function computeVigieAlerts(model, catalog){
+  const alerts = [];
+  const demandes = model?.chargesProjet?.demandes || [];
+
+  // 1. Aucune demande encore ventilée
+  if(demandes.length === 0){
+    const envTot = round1((model?.chargesProjet?.teams || []).reduce((s, t) => s + safeNum(t.estimated, 0), 0));
+    alerts.push({
+      lvl: "warn",
+      text: envTot > 0
+        ? `Aucune sollicitation datée saisie : le projet s'appuie encore sur une enveloppe macro non datée de ${fmtJ(envTot)}.`
+        : "Aucune sollicitation DNSI saisie pour le moment. Cliquez sur une case Chantier × Pôle pour démarrer le cadrage."
+    });
+    return alerts;
+  }
+
+  // 2. Demandes chiffrées sans dates valides
+  const undated = demandes.filter(d => getEffectiveDays(d) > 0 && (!parseIsoDate(d.start) || !parseIsoDate(d.end) || parseIsoDate(d.end) < parseIsoDate(d.start)));
+  if(undated.length){
+    alerts.push({
+      lvl: "bad",
+      text: `${undated.length} sollicitation(s) chiffrée(s) ont des dates manquantes ou inversées (impossible de les projeter dans le PPM) : ${undated.map(d => d.chantierTitle + " [" + d.pole + "]").join(", ")}.`
+    });
+  }
+
+  // 3. Désynchronisation dates avec la Feuille de route
+  const catMap = new Map(catalog.map(c => [c.key, c]));
+  const desync = demandes.filter(d => {
+    if(d.scope !== "chantier") return false;
+    const c = catMap.get(makeChantierKey(d.phase, d.chantierTitle));
+    return c && !c.orphanedFromFdr && c.start && c.end && (c.start !== d.start || c.end !== d.end);
+  });
+  if(desync.length){
+    alerts.push({
+      lvl: "warn",
+      text: `${desync.length} sollicitation(s) ont des dates décalées par rapport à la Feuille de route actuelle.`,
+      actionLabel: "📅 Resynchroniser",
+      actionFn: "resyncDatesFromFdr"
+    });
+  }
+
+  // 4. Écart Demandé vs Accordé / Refusé
+  const gaps = demandes.filter(d => d.statut === "refuse" || (d.joursAccordes !== null && d.joursAccordes < d.joursDemandes));
+  if(gaps.length){
+    const lost = round1(gaps.reduce((s, d) => s + Math.max(0, safeNum(d.joursDemandes) - getEffectiveDays(d)), 0));
+    alerts.push({
+      lvl: "bad",
+      text: `Arbitrage partiel ou refus sur ${gaps.length} ligne(s) : écart non couvert de ${fmtJ(lost)} à arbitrer en COPIL / CODIR.`
+    });
+  }
+
+  // 5. Demandes en attente de validation
+  const pending = demandes.filter(d => (d.statut === "brouillon" || d.statut === "demande") && safeNum(d.joursDemandes) > 0);
+  if(pending.length){
+    const pendingJ = round1(pending.reduce((s, d) => s + safeNum(d.joursDemandes), 0));
+    alerts.push({
+      lvl: "warn",
+      text: `${pending.length} sollicitation(s) (${fmtJ(pendingJ)}) encore en Brouillon ou en attente d'accord DNSI.`
+    });
+  }
+
+  // 6. Contrôle croisé RACI (pôles DNSI en R sans jours prévus)
+  const actors = Array.isArray(model?.actors) ? model.actors : [];
+  const actorById = new Map(actors.map(a => [String(a.id), a]));
+  const raciMatrix = Array.isArray(model?.raci?.matrix) ? model.raci.matrix : [];
+  const raciPolesInR = new Set();
+  raciMatrix.forEach(row => {
+    (row.r || []).forEach(aid => {
+      const pole = inferPoleFromActor(actorById.get(String(aid)));
+      if(pole) raciPolesInR.add(pole);
+    });
+  });
+
+  const plannedByPole = { ETUDES: 0, PIIA: 0, TIRS: 0, SSI: 0 };
+  const verifiedZeroByPole = { ETUDES: false, PIIA: false, TIRS: false, SSI: false };
+  demandes.forEach(d => {
+    const eff = getEffectiveDays(d);
+    plannedByPole[d.pole] += eff;
+    if(safeNum(d.joursDemandes) === 0) verifiedZeroByPole[d.pole] = true;
+  });
+
+  raciPolesInR.forEach(pole => {
+    if(plannedByPole[pole] <= 0 && !verifiedZeroByPole[pole]){
+      alerts.push({
+        lvl: "warn",
+        text: `Cohérence RACI : le pôle ${pole} est positionné en Responsable (R) dans le RACI mais aucune charge n'est prévue (saisis des jours ou confirme 0 j).`
+      });
+    }
+  });
+
+  // 7. Pôles DNSI non encore évalués (ni jours, ni 0 j confirmé)
+  const unevaluated = POLES.filter(p => !demandes.some(d => d.pole === p.code)).map(p => p.code);
+  if(unevaluated.length){
+    alerts.push({
+      lvl: "warn",
+      text: `Revue 4 pôles incomplète : aucune ligne évaluée sur ${unevaluated.join(", ")} (pense à vérifier et saisir 0 j si non concerné).`
+    });
+  }
+
+  if(alerts.length === 0){
+    alerts.push({
+      lvl: "ok",
+      text: "✅ Plan de sollicitation cohérent : 4 pôles revus, dates alignées sur la Feuille de route et demandes arbitrées."
+    });
+  }
+  return alerts;
+}
+
+/* =========================================================
+   Rendus UI
+========================================================= */
+function getActorLabel(model, actorId){
+  if(!actorId) return "";
+  const actors = Array.isArray(model?.actors) ? model.actors : [];
+  const a = actors.find(x => String(x.id) === String(actorId));
+  if(!a) return actorId;
+  return a.shortName || a.name || actorId;
+}
+
+function renderAll(){
+  const emptyEl = $("emptyState");
+  const mainEl = $("mainContent");
+
+  if(!pivotModel || !pivotModel.project){
+    emptyEl.style.display = "block";
+    mainEl.style.display = "none";
+    $("hdrProjectTitle").textContent = "<Aucun projet chargé>";
+    $("hdrMeta").textContent = "Importez un JSON pivot projet ou ouvrez depuis la Fiche projet";
+    $("hdrDate").textContent = toFR(new Date().toISOString().slice(0, 10));
+    $("syncStatus").textContent = "Aucun projet en mémoire";
+    $("sentinellePill").style.display = "none";
+    return;
+  }
+
+  ensureChargesProjetStructure(pivotModel);
+  emptyEl.style.display = "none";
+  mainEl.style.display = "block";
+
+  const proj = pivotModel.project || {};
+  const updIso = (proj.updatedAt || new Date().toISOString()).slice(0, 10);
+  $("hdrDate").textContent = toFR(updIso);
+  $("hdrProjectTitle").textContent = proj.title || proj.id || "Projet sans titre";
+  const metaParts = [
+    proj.id || "",
+    proj.domain || proj.directionPorteuse || "",
+    proj.actors?.moe || proj.owner || "",
+    proj.phaseCourante || ""
+  ].filter(Boolean);
+  $("hdrMeta").textContent = metaParts.join(" · ") || "Projet GOLD";
+
+  const updTime = proj.updatedAt ? new Date(proj.updatedAt).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }) : "";
+  $("syncStatus").textContent = updTime ? `Synchronisé · ${updTime}` : "Pivot chargé";
+  $("sentinellePill").style.display = pivotModel?.config?.sentinelleActive ? "inline-flex" : "none";
+
+  const catalog = getChantierCatalog(pivotModel);
+  const metrics = computeTemporalMetrics(pivotModel);
+
+  renderKpis(metrics);
+  renderAssistantBanner(metrics);
+  renderVigie(catalog);
+  renderMatrix(catalog);
+  renderList(catalog);
+  renderHeatmap(metrics);
+}
+
+function renderKpis(metrics){
+  const cp = pivotModel.chargesProjet || {};
+  const demandes = cp.demandes || [];
+  const totDem = round1(POLES.reduce((s, p) => s + metrics.byPole[p.code].demanded, 0));
+  const totAcc = round1(POLES.reduce((s, p) => s + metrics.byPole[p.code].accorded, 0));
+  const totEff = demandes.length > 0
+    ? round1(POLES.reduce((s, p) => s + metrics.byPole[p.code].effective, 0))
+    : round1(cp.totalEstimated || 0);
+
+  const totYears = {};
+  POLES.forEach(p => {
+    for(const [yr, v] of Object.entries(metrics.byPole[p.code].byYear)){
+      totYears[yr] = (totYears[yr] || 0) + v;
+    }
+  });
+  const totYearHtml = Object.keys(totYears).sort().map(yr =>
+    `<span class="year-tag mono">${yr} : ${fmtJ(totYears[yr])}</span>`
+  ).join("");
+
+  const totalCard = `
+    <div class="kpi-card">
+      <div class="kpi-label"><span>📦 Total Projet</span><span class="mono">${demandes.length} lig.</span></div>
+      <div class="kpi-val mono">${fmtJ(totEff)}</div>
+      <div class="kpi-sub">${demandes.length > 0 ? `Demandé : <b>${fmtJ(totDem)}</b> · Accordé : <b style="color:var(--ok)">${fmtJ(totAcc)}</b>` : "Enveloppe macro (non ventilée)"}</div>
+      <div class="kpi-years">${totYearHtml || `<span class="year-tag">Non daté</span>`}</div>
+    </div>
+  `;
+
+  const poleCards = POLES.map(p => {
+    const bp = metrics.byPole[p.code];
+    const teamEst = safeNum((cp.teams || []).find(t => String(t.code).toUpperCase() === p.code)?.estimated, 0);
+    const val = demandes.length > 0 ? bp.effective : teamEst;
+    const yrsHtml = Object.keys(bp.byYear).sort().map(yr =>
+      `<span class="year-tag mono">${yr} : ${fmtJ(bp.byYear[yr])}</span>`
+    ).join("");
+
+    return `
+      <div class="kpi-card ${p.cls}">
+        <div class="kpi-label"><span>${p.icon} ${p.code}</span><span class="mono">${bp.count} lig.</span></div>
+        <div class="kpi-val mono">${fmtJ(val)}</div>
+        <div class="kpi-sub">${demandes.length > 0 ? `Dem. ${fmtJ(bp.demanded)} · Acc. ${fmtJ(bp.accorded)}` : "Enveloppe initiale"}</div>
+        <div class="kpi-years">${yrsHtml || `<span class="year-tag">0 j daté</span>`}</div>
+      </div>
+    `;
+  }).join("");
+
+  $("kpiGrid").innerHTML = totalCard + poleCards;
+}
+
+function renderAssistantBanner(metrics){
+  const banner = $("assistantBanner");
+  const env = pivotModel?.chargesProjet?.initialEnvelope;
+  const demandes = pivotModel?.chargesProjet?.demandes || [];
+
+  if(!env || assistantDismissed){
+    banner.classList.remove("visible");
+    return;
+  }
+
+  const initTotal = round1(POLES.reduce((s, p) => s + safeNum(env[p.code], 0), 0));
+  if(initTotal <= 0){
+    banner.classList.remove("visible");
+    return;
+  }
+
+  banner.classList.add("visible");
+  $("assistTotalInit").textContent = initTotal.toLocaleString("fr-FR");
+  $("btnBootstrapTransverse").style.display = demandes.length === 0 ? "inline-flex" : "none";
+
+  $("assistantGrid").innerHTML = POLES.map(p => {
+    const target = round1(env[p.code] || 0);
+    const current = round1(metrics.byPole[p.code].effective);
+    const diff = round1(current - target);
+    const diffCls = Math.abs(diff) < 0.1 ? "diff-ok" : (diff < 0 ? "diff-warn" : "diff-bad");
+    const diffTxt = Math.abs(diff) < 0.1
+      ? "✅ Enveloppe répartie"
+      : (diff < 0 ? `Reste à ventiler : ${fmtJ(Math.abs(diff))}` : `Dépassement : +${fmtJ(diff)}`);
+
+    return `
+      <div class="assist-pill">
+        <div class="ap-top">
+          <span>${p.icon} ${p.code}</span>
+          <span class="mono">${fmtJ(current)} / ${fmtJ(target)}</span>
+        </div>
+        <div class="ap-diff ${diffCls}">${diffTxt}</div>
+      </div>
+    `;
+  }).join("");
+}
+
+function renderVigie(catalog){
+  const alerts = computeVigieAlerts(pivotModel, catalog);
+  const badCount = alerts.filter(a => a.lvl === "bad").length;
+  const warnCount = alerts.filter(a => a.lvl === "warn").length;
+  $("vigieSummary").textContent = badCount
+    ? `🔴 ${badCount} critique(s) · 🟠 ${warnCount} vigilance(s)`
+    : warnCount
+      ? `🟠 ${warnCount} point(s) de vigilance`
+      : "🟢 Tout est aligné";
+
+  $("vigieList").innerHTML = alerts.map(a => `
+    <div class="vigie-item ${a.lvl}">
+      <span>${a.lvl === "bad" ? "🔴" : a.lvl === "warn" ? "🟠" : "🟢"} ${escapeHtml(a.text)}</span>
+      ${a.actionLabel ? `<button type="button" class="btn small outline no-print" onclick="${a.actionFn}()">${a.actionLabel}</button>` : ""}
+    </div>
+  `).join("");
+}
+
+function getDemandesForCell(scopeKey, poleCode){
+  const demandes = pivotModel?.chargesProjet?.demandes || [];
+  return demandes.filter(d => {
+    if(d.pole !== poleCode) return false;
+    if(activeStatutFilter !== "all" && d.statut !== activeStatutFilter) return false;
+    const k = d.scope === "transverse" ? "transverse" : makeChantierKey(d.phase, d.chantierTitle);
+    return k === scopeKey;
+  });
+}
+
+function renderMatrix(catalog){
+  const poleTotals = { ETUDES: 0, PIIA: 0, TIRS: 0, SSI: 0 };
+  let grandTotal = 0;
+
+  let bodyHtml = "";
+  let lastPhase = null;
+
+  catalog.forEach(item => {
+    if(item.phase !== lastPhase){
+      lastPhase = item.phase;
+      bodyHtml += `
+        <tr class="phase-row">
+          <td colspan="6">
+            <span class="phase-dot" style="background:${escapeHtml(item.phaseColor)}; border-color:${escapeHtml(item.phaseAccent)};"></span>
+            ${escapeHtml(item.phase)}
+            ${item.orphanedFromFdr ? `<span class="date-warn-badge">Hors Feuille de route</span>` : ""}
+          </td>
+        </tr>
+      `;
+    }
+
+    let rowTotal = 0;
+    const poleCells = POLES.map(p => {
+      const list = getDemandesForCell(item.key, p.code);
+      if(list.length === 0){
+        return `
+          <td class="pole-col">
+            <button type="button" class="cell-btn" data-cell-key="${escapeHtml(item.key)}" data-cell-pole="${p.code}">
+              <span>+ Saisir</span>
+            </button>
+          </td>
+        `;
+      }
+
+      const sumEff = round1(list.reduce((s, d) => s + getEffectiveDays(d), 0));
+      const sumDem = round1(list.reduce((s, d) => s + safeNum(d.joursDemandes), 0));
+      rowTotal = round1(rowTotal + sumEff);
+      poleTotals[p.code] = round1(poleTotals[p.code] + sumEff);
+
+      const isZeroVerified = list.every(d => safeNum(d.joursDemandes) === 0);
+      const allAccorde = !isZeroVerified && list.every(d => d.statut === "accorde");
+      const anyRefuse = list.some(d => d.statut === "refuse");
+      const anyDemande = list.some(d => d.statut === "demande");
+
+      let cellCls = "has-val ";
+      if(isZeroVerified) cellCls += "st-zero";
+      else if(anyRefuse) cellCls += "st-refuse";
+      else if(allAccorde) cellCls += "st-accorde";
+      else if(anyDemande) cellCls += "st-demande";
+      else cellCls += "st-brouillon";
+
+      const mainTxt = isZeroVerified
+        ? "0 j (vérifié)"
+        : (sumEff !== sumDem ? `${fmtJ(sumEff)} / ${fmtJ(sumDem)}` : fmtJ(sumEff));
+
+      const compPreview = list.map(d => d.competence || getActorLabel(pivotModel, d.actorId)).filter(Boolean).join(", ");
+      const stIcon = isZeroVerified ? "✓" : (anyRefuse ? "⛔" : allAccorde ? "✅" : anyDemande ? "📤" : "📝");
+      const subTxt = compPreview || (list.length > 1 ? `${list.length} lignes` : STATUT_META[list[0].statut].label);
+
+      return `
+        <td class="pole-col">
+          <button type="button" class="cell-btn ${cellCls}" data-cell-key="${escapeHtml(item.key)}" data-cell-pole="${p.code}" title="${escapeHtml(subTxt)}">
+            <span class="cell-main mono">${stIcon} ${mainTxt}</span>
+            <span class="cell-sub">${escapeHtml(subTxt)}</span>
+          </button>
+        </td>
+      `;
+    }).join("");
+
+    grandTotal = round1(grandTotal + rowTotal);
+
+    const hasValidDates = parseIsoDate(item.start) && parseIsoDate(item.end);
+    const datesHtml = hasValidDates
+      ? (item.start === item.end ? `Jalon le ${toFR(item.start)}` : `${toFR(item.start)} ➔ ${toFR(item.end)}`)
+      : `<span class="date-warn-badge">⚠️ Sans dates</span>`;
+
+    bodyHtml += `
+      <tr class="${item.scope === "transverse" ? "transverse-row" : ""}">
+        <td>
+          <div class="chantier-title">
+            ${item.scope === "transverse" ? "🧭 " : ""}${escapeHtml(item.title)}
+            ${item.isKey ? `<span class="key-star" title="Chantier clé Feuille de route">★</span>` : ""}
+          </div>
+          <div class="chantier-dates mono">${datesHtml}</div>
+        </td>
+        ${poleCells}
+        <td class="mono" style="text-align:right; font-weight:900; white-space:nowrap;">${fmtJ(rowTotal)}</td>
+      </tr>
+    `;
+  });
+
+  $("matrixContainer").innerHTML = `
+    <table class="matrix-table">
+      <thead>
+        <tr>
+          <th style="min-width:260px;">Chantier / Période</th>
+          ${POLES.map(p => `<th class="pole-col">${p.icon} ${p.code}</th>`).join("")}
+          <th style="text-align:right; min-width:85px;">Total</th>
+        </tr>
+      </thead>
+      <tbody>${bodyHtml}</tbody>
+      <tfoot>
+        <tr>
+          <td>Σ TOTAL CONSOLIDÉ (retenu)</td>
+          ${POLES.map(p => `<td class="pole-col mono">${fmtJ(poleTotals[p.code])}</td>`).join("")}
+          <td class="mono" style="text-align:right;">${fmtJ(grandTotal)}</td>
+        </tr>
+      </tfoot>
+    </table>
+  `;
+
+  $("matrixContainer").querySelectorAll(".cell-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      openCellModal(btn.getAttribute("data-cell-key"), btn.getAttribute("data-cell-pole"));
+    });
+  });
+}
+
+function renderList(catalog){
+  const demandes = (pivotModel?.chargesProjet?.demandes || []).filter(d =>
+    activeStatutFilter === "all" || d.statut === activeStatutFilter
+  );
+
+  if(demandes.length === 0){
+    $("listContainer").innerHTML = `<div style="padding:20px; text-align:center; color:var(--muted);">Aucune sollicitation ne correspond au filtre actuel.</div>`;
+    return;
+  }
+
+  const rows = demandes.map(d => {
+    const pMeta = POLES.find(p => p.code === d.pole) || POLES[0];
+    const st = STATUT_META[d.statut] || STATUT_META.brouillon;
+    const eff = getEffectiveDays(d);
+    const actorLbl = getActorLabel(pivotModel, d.actorId);
+    const accTxt = (d.joursAccordes !== null && d.joursAccordes !== "") ? fmtJ(d.joursAccordes) : "—";
+
+    return `
+      <tr>
+        <td class="mono" style="font-weight:800;">${escapeHtml(d.id)}</td>
+        <td>
+          <div style="font-weight:800;">${escapeHtml(d.chantierTitle)}</div>
+          <div style="font-size:11px; color:var(--muted);">${escapeHtml(d.phase)}</div>
+        </td>
+        <td class="mono" style="white-space:nowrap; font-size:11px;">${toFR(d.start)}<br/>➔ ${toFR(d.end)}</td>
+        <td><span class="badge ${pMeta.bCls}">${pMeta.icon} ${pMeta.code}</span></td>
+        <td>
+          <div>${escapeHtml(d.competence || "—")}</div>
+          ${actorLbl ? `<div style="font-size:11px; color:var(--muted);">👤 ${escapeHtml(actorLbl)}</div>` : ""}
+        </td>
+        <td class="mono" style="text-align:right; font-weight:800;">${fmtJ(d.joursDemandes)}</td>
+        <td class="mono" style="text-align:right; font-weight:900; color:${d.statut === "refuse" ? "var(--bad)" : "var(--ok)"};">${accTxt}</td>
+        <td class="mono" style="text-align:right; font-weight:900;">${fmtJ(eff)}</td>
+        <td><span class="badge ${st.cls}">${st.label}</span></td>
+        <td class="no-print" style="text-align:right; white-space:nowrap;">
+          <button type="button" class="btn small outline" data-edit-id="${escapeHtml(d.id)}">✏️ Éditer</button>
+        </td>
+      </tr>
+    `;
+  }).join("");
+
+  $("listContainer").innerHTML = `
+    <table class="list-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Chantier / Phase</th>
+          <th>Période</th>
+          <th>Pôle</th>
+          <th>Compétence / Acteur</th>
+          <th style="text-align:right;">Demandé</th>
+          <th style="text-align:right;">Accordé</th>
+          <th style="text-align:right;">Retenu</th>
+          <th>Statut</th>
+          <th class="no-print" style="text-align:right;">Action</th>
+        </tr>
+      </thead>
+      <tbody>${rows}</tbody>
+    </table>
+  `;
+
+  $("listContainer").querySelectorAll("[data-edit-id]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const d = (pivotModel.chargesProjet.demandes || []).find(x => x.id === btn.getAttribute("data-edit-id"));
+      if(d) openEditDemandModal(d);
+    });
+  });
+}
+
+function renderHeatmap(metrics){
+  const months = metrics.months;
+  if(!months.length){
+    $("heatmapContainer").innerHTML = `<div style="padding:18px; text-align:center; color:var(--muted);">Saisis au moins une sollicitation datée (&gt; 0 j) pour afficher la projection mensuelle par pôle.</div>`;
+    return;
+  }
+
+  // Groupes d'années pour la ligne d'en-tête supérieure
+  const yearGroups = [];
+  months.forEach(ym => {
+    const yr = ym.slice(0, 4);
+    const last = yearGroups[yearGroups.length - 1];
+    if(last && last.year === yr) last.count++;
+    else yearGroups.push({ year: yr, count: 1 });
+  });
+
+  // Calcul du max pour l'intensité de couleur
+  let maxCell = 0;
+  POLES.forEach(p => {
+    months.forEach(ym => {
+      maxCell = Math.max(maxCell, metrics.byPole[p.code].byMonth[ym] || 0);
+    });
+  });
+
+  const monthTotals = {};
+  months.forEach(ym => { monthTotals[ym] = 0; });
+  let grandTotal = 0;
+
+  const poleRows = POLES.map(p => {
+    const bp = metrics.byPole[p.code];
+    let rowSum = 0;
+    const cells = months.map(ym => {
+      const val = bp.byMonth[ym] || 0;
+      rowSum += val;
+      monthTotals[ym] += val;
+      if(val < 0.05) return `<td class="muted">—</td>`;
+
+      const ratio = maxCell > 0 ? Math.min(1, val / maxCell) : 0;
+      const alpha = (0.12 + ratio * 0.45).toFixed(2);
+      const det = (bp.monthDetails[ym] || [])
+        .map(x => `${x.title}${x.competence ? " (" + x.competence + ")" : ""} : ${round1(x.days)} j`)
+        .join("\n");
+
+      return `<td class="heat-cell mono" style="background:${p.color}${Math.round(Number(alpha)*255).toString(16).padStart(2,'0')}; color:#0f172a;" title="${escapeHtml(det)}">${round1(val).toLocaleString("fr-FR", { maximumFractionDigits: 1 })}</td>`;
+    }).join("");
+    grandTotal += rowSum;
+
+    return `
+      <tr>
+        <td class="heat-pole">${p.icon} ${p.code}</td>
+        ${cells}
+        <td class="heat-total-col mono">${fmtJ(rowSum)}</td>
+      </tr>
+    `;
+  }).join("");
+
+  const monthLabels = months.map(ym => {
+    const [y, m] = ym.split("-").map(Number);
+    const d = new Date(y, m - 1, 1);
+    return d.toLocaleDateString("fr-FR", { month: "short" });
+  });
+
+  $("heatmapContainer").innerHTML = `
+    <table class="heat-table">
+      <thead>
+        <tr>
+          <th rowspan="2" style="text-align:left; padding-left:10px;">Pôle DNSI</th>
+          ${yearGroups.map(g => `<th class="year-hdr" colspan="${g.count}">${g.year}</th>`).join("")}
+          <th rowspan="2">Total</th>
+        </tr>
+        <tr>
+          ${monthLabels.map(lbl => `<th>${escapeHtml(lbl)}</th>`).join("")}
+        </tr>
+      </thead>
+      <tbody>
+        ${poleRows}
+        <tr class="heat-total-row">
+          <td class="heat-pole">Σ TOTAL MOIS</td>
+          ${months.map(ym => `<td class="mono">${monthTotals[ym] >= 0.05 ? round1(monthTotals[ym]).toLocaleString("fr-FR", { maximumFractionDigits: 1 }) : "—"}</td>`).join("")}
+          <td class="mono">${fmtJ(grandTotal)}</td>
+        </tr>
+      </tbody>
+    </table>
+  `;
+}
+
+/* =========================================================
+   Modale d'édition d'une sollicitation
+========================================================= */
+function populateModalSelects(catalog){
+  const targetSel = $("mScopeTarget");
+  targetSel.innerHTML = catalog.map(c => {
+    const dStr = (c.start && c.end) ? ` (${toFR(c.start)} → ${toFR(c.end)})` : " (sans dates)";
+    return `<option value="${escapeHtml(c.key)}">[${escapeHtml(c.phase)}] ${escapeHtml(c.title)}${dStr}</option>`;
+  }).join("");
+
+  const actorSel = $("mActor");
+  const actors = Array.isArray(pivotModel?.actors) ? pivotModel.actors : [];
+  const dnsi = actors.filter(a => ["DSI", "MOE", "SUPPORT"].includes(String(a.type || "").toUpperCase()));
+  const others = actors.filter(a => !["DSI", "MOE", "SUPPORT"].includes(String(a.type || "").toUpperCase()));
+
+  let html = `<option value="">— Non nominatif (pôle seul) —</option>`;
+  if(dnsi.length){
+    html += `<optgroup label="Acteurs DNSI / Support">`;
+    html += dnsi.map(a => `<option value="${escapeHtml(a.id)}">${escapeHtml(a.name)}${a.role ? " — " + escapeHtml(a.role) : ""}</option>`).join("");
+    html += `</optgroup>`;
+  }
+  if(others.length){
+    html += `<optgroup label="Autres acteurs projet">`;
+    html += others.map(a => `<option value="${escapeHtml(a.id)}">${escapeHtml(a.name)}${a.role ? " — " + escapeHtml(a.role) : ""}</option>`).join("");
+    html += `</optgroup>`;
+  }
+  actorSel.innerHTML = html;
+}
+
+function loadDemandIntoForm(d, catalog){
+  editingDemandId = d ? d.id : null;
+  const scopeKey = d
+    ? (d.scope === "transverse" ? "transverse" : makeChantierKey(d.phase, d.chantierTitle))
+    : (currentCellContext?.scopeKey || "transverse");
+
+  $("mPole").value = d ? d.pole : (currentCellContext?.pole || "ETUDES");
+  $("mScopeTarget").value = scopeKey;
+
+  const catItem = catalog.find(c => c.key === scopeKey) || catalog[0];
+  $("mStart").value = d ? (d.start || catItem?.start || "") : (catItem?.start || "");
+  $("mEnd").value = d ? (d.end || catItem?.end || "") : (catItem?.end || "");
+  $("mJoursDem").value = d ? d.joursDemandes : "";
+  $("mStatut").value = d ? d.statut : "brouillon";
+  $("mJoursAcc").value = (d && d.joursAccordes !== null && d.joursAccordes !== "") ? d.joursAccordes : "";
+  $("mActor").value = d ? (d.actorId || "") : "";
+  $("mCompetence").value = d ? (d.competence || "") : "";
+  $("mComment").value = d ? (d.comment || "") : "";
+
+  $("btnModalDelete").style.display = d ? "inline-flex" : "none";
+  $("modalTitle").textContent = d ? `Modifier la sollicitation (${d.id})` : "Nouvelle sollicitation DNSI";
+}
+
+function renderExistingInCell(scopeKey, poleCode, catalog){
+  const list = (pivotModel?.chargesProjet?.demandes || []).filter(d => {
+    const k = d.scope === "transverse" ? "transverse" : makeChantierKey(d.phase, d.chantierTitle);
+    return k === scopeKey && d.pole === poleCode;
+  });
+
+  const wrap = $("existingInCellWrap");
+  if(list.length === 0){
+    wrap.style.display = "none";
+    return;
+  }
+
+  wrap.style.display = "block";
+  $("existingInCellList").innerHTML = list.map(d => {
+    const st = STATUT_META[d.statut] || STATUT_META.brouillon;
+    const isSel = d.id === editingDemandId;
+    return `
+      <div class="existing-chip ${isSel ? "selected" : ""}" data-pick-id="${escapeHtml(d.id)}">
+        <span><b>${escapeHtml(d.id)}</b> · ${escapeHtml(d.competence || "Sollicitation générale")} (${fmtJ(getEffectiveDays(d))})</span>
+        <span class="badge ${st.cls}">${st.label}</span>
+      </div>
+    `;
+  }).join("");
+
+  $("existingInCellList").querySelectorAll("[data-pick-id]").forEach(el => {
+    el.addEventListener("click", () => {
+      const picked = list.find(x => x.id === el.getAttribute("data-pick-id"));
+      if(picked){
+        loadDemandIntoForm(picked, catalog);
+        renderExistingInCell(scopeKey, poleCode, catalog);
+      }
+    });
+  });
+}
+
+function openCellModal(scopeKey, poleCode){
+  const catalog = getChantierCatalog(pivotModel);
+  populateModalSelects(catalog);
+  currentCellContext = { scopeKey, pole: poleCode };
+
+  const existing = (pivotModel.chargesProjet.demandes || []).filter(d => {
+    const k = d.scope === "transverse" ? "transverse" : makeChantierKey(d.phase, d.chantierTitle);
+    return k === scopeKey && d.pole === poleCode;
+  });
+
+  loadDemandIntoForm(existing[0] || null, catalog);
+  renderExistingInCell(scopeKey, poleCode, catalog);
+  $("demandModal").classList.add("open");
+  setTimeout(() => $("mJoursDem")?.focus(), 40);
+}
+
+function openEditDemandModal(d){
+  const scopeKey = d.scope === "transverse" ? "transverse" : makeChantierKey(d.phase, d.chantierTitle);
+  const catalog = getChantierCatalog(pivotModel);
+  populateModalSelects(catalog);
+  currentCellContext = { scopeKey, pole: d.pole };
+  loadDemandIntoForm(d, catalog);
+  renderExistingInCell(scopeKey, d.pole, catalog);
+  $("demandModal").classList.add("open");
+}
+
+function openNewDemandModal(){
+  const catalog = getChantierCatalog(pivotModel);
+  populateModalSelects(catalog);
+  currentCellContext = { scopeKey: catalog[0]?.key || "transverse", pole: "ETUDES" };
+  loadDemandIntoForm(null, catalog);
+  $("existingInCellWrap").style.display = "none";
+  $("demandModal").classList.add("open");
+  setTimeout(() => $("mJoursDem")?.focus(), 40);
+}
+
+function closeModal(){
+  $("demandModal").classList.remove("open");
+  editingDemandId = null;
+  currentCellContext = null;
+}
+
+function saveModalDemand(){
+  const catalog = getChantierCatalog(pivotModel);
+  const scopeKey = $("mScopeTarget").value;
+  const catItem = catalog.find(c => c.key === scopeKey) || catalog[0];
+
+  const pole = $("mPole").value;
+  const start = $("mStart").value;
+  const end = $("mEnd").value || start;
+  const rawDem = $("mJoursDem").value;
+  const statut = $("mStatut").value;
+  const rawAcc = $("mJoursAcc").value;
+
+  if(rawDem === "" || Number(rawDem) < 0 || !Number.isFinite(Number(rawDem))){
+    alert("Merci de saisir un nombre de jours demandés valide (0 ou plus).");
+    return;
+  }
+  if(start && end && end < start){
+    alert("La date de fin ne peut pas être antérieure à la date de début.");
+    return;
+  }
+
+  let joursAccordes = (rawAcc === "" ? null : Math.max(0, round1(rawAcc)));
+  if(statut === "accorde" && joursAccordes === null){
+    joursAccordes = Math.max(0, round1(rawDem));
+  }
+
+  const record = {
+    id: editingDemandId || nextDemandId(pivotModel.chargesProjet.demandes),
+    scope: catItem.scope,
+    phase: catItem.phase,
+    chantierTitle: catItem.title,
+    start,
+    end,
+    pole,
+    actorId: $("mActor").value || "",
+    competence: ($("mCompetence").value || "").trim(),
+    joursDemandes: Math.max(0, round1(rawDem)),
+    joursAccordes,
+    statut,
+    comment: ($("mComment").value || "").trim()
+  };
+
+  const list = pivotModel.chargesProjet.demandes;
+  const idx = list.findIndex(x => x.id === record.id);
+  if(idx >= 0) list[idx] = record;
+  else list.push(record);
+
+  recalcTeamsFromDemandes(pivotModel);
+  saveProjectPivot(pivotModel);
+  closeModal();
+  renderAll();
+  toast("Sollicitation enregistrée et synchronisée ✅", "#1BAE70");
+}
+
+function deleteModalDemand(){
+  if(!editingDemandId) return;
+  if(!confirm(`Supprimer la sollicitation ${editingDemandId} ?`)) return;
+  pivotModel.chargesProjet.demandes = pivotModel.chargesProjet.demandes.filter(x => x.id !== editingDemandId);
+  recalcTeamsFromDemandes(pivotModel);
+  saveProjectPivot(pivotModel);
+  closeModal();
+  renderAll();
+  toast("Sollicitation supprimée 🗑️");
+}
+
+/* =========================================================
+   Actions globales (Resync FDR, Bootstrap, Import/Export)
+========================================================= */
+function resyncDatesFromFdr(){
+  if(!pivotModel) return;
+  const catalog = getChantierCatalog(pivotModel);
+  const catMap = new Map(catalog.map(c => [c.key, c]));
+  const bounds = getProjectDateBounds(pivotModel);
+  let updated = 0;
+
+  (pivotModel.chargesProjet.demandes || []).forEach(d => {
+    if(d.scope === "transverse"){
+      if(d.start !== bounds.start || d.end !== bounds.end){
+        d.start = bounds.start;
+        d.end = bounds.end;
+        updated++;
+      }
+      return;
+    }
+    const c = catMap.get(makeChantierKey(d.phase, d.chantierTitle));
+    if(c && !c.orphanedFromFdr && c.start && c.end){
+      if(d.start !== c.start || d.end !== c.end){
+        d.start = c.start;
+        d.end = c.end;
+        updated++;
+      }
+    }
+  });
+
+  if(updated > 0){
+    saveProjectPivot(pivotModel);
+    renderAll();
+    toast(`${updated} ligne(s) resynchronisée(s) avec la Feuille de route 📅`, "#1BAE70");
+  } else {
+    toast("Toutes les dates sont déjà alignées sur la Feuille de route ✅");
+  }
+}
+
+function bootstrapTransverseFromEnvelope(){
+  if(!pivotModel) return;
+  ensureChargesProjetStructure(pivotModel);
+  const env = pivotModel.chargesProjet.initialEnvelope;
+  if(!env) return;
+  const bounds = getProjectDateBounds(pivotModel);
+
+  POLES.forEach(p => {
+    const val = round1(env[p.code] || 0);
+    if(val > 0){
+      pivotModel.chargesProjet.demandes.push({
+        id: nextDemandId(pivotModel.chargesProjet.demandes),
+        scope: "transverse",
+        phase: "Pilotage & Transverse",
+        chantierTitle: "Direction & pilotage continu du projet",
+        start: bounds.start,
+        end: bounds.end,
+        pole: p.code,
+        actorId: "",
+        competence: "Enveloppe initiale à affiner par chantier",
+        joursDemandes: val,
+        joursAccordes: null,
+        statut: "brouillon",
+        comment: "Initialisé depuis l'enveloppe macro chargesProjet.teams"
+      });
+    }
+  });
+
+  recalcTeamsFromDemandes(pivotModel);
+  saveProjectPivot(pivotModel);
+  renderAll();
+  toast("Enveloppe initialisée sur la ligne Transverse ⚡", "#2563eb");
+}
+
+function downloadPivotJson(){
+  if(!pivotModel){ alert("Aucun projet chargé à sauvegarder."); return; }
+  recalcTeamsFromDemandes(pivotModel);
+  saveProjectPivot(pivotModel, { broadcast: true });
+  const json = JSON.stringify(pivotModel, null, 2);
+  const blob = new Blob([json], { type: "application/json" });
+  const a = document.createElement("a");
+  const slug = (pivotModel.project?.title || pivotModel.project?.id || "projet").replace(/[^\w\-]+/g, "-");
+  const d = new Date().toISOString().slice(0, 10);
+  a.href = URL.createObjectURL(blob);
+  a.download = `GOLD_Pivot_${slug}_${d}.json`;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 0);
+  toast("JSON pivot complet sauvegardé 💾", "#1BAE70");
+}
+
+async function importPivotFile(file){
+  if(!file) return;
+  try{
+    const parsed = JSON.parse(await file.text());
+    if(!parsed || typeof parsed !== "object" || !parsed.project){
+      alert("Ce fichier ne correspond pas à un JSON pivot projet GOLD valide.");
+      return;
+    }
+    pivotModel = parsed;
+    assistantDismissed = false;
+    ensureChargesProjetStructure(pivotModel);
+    saveProjectPivot(pivotModel, { broadcast: true });
+    renderAll();
+    toast("JSON pivot importé ✅", "#1BAE70");
+  }catch(e){
+    alert("Erreur de lecture du fichier JSON.");
+  }
+}
+
+function openSupport(url){
+  if(pivotModel){
+    saveProjectPivot(pivotModel, { broadcast: false });
+  }
+  window.open(url + "?from=portal", "_blank");
+}
+
+/* =========================================================
+   Synchronisation temps réel (BroadcastChannel + storage)
+========================================================= */
+function handleIncomingSync(payload, source){
+  if(source === "ressources") return;
+  if(payload && payload.project){
+    pivotModel = payload;
+    ensureChargesProjetStructure(pivotModel);
+    renderAll();
+    toast(`Synchronisé depuis ${source} 🔄`, "#1BAE70");
+  }
+}
+
+try{
+  const bc = new BroadcastChannel(SYNC_CHANNEL);
+  bc.onmessage = ev => {
+    if(ev?.data?.type === "PROJECT_UPDATED"){
+      handleIncomingSync(ev.data.payload, ev.data.source || "autre support");
+    }
+  };
+}catch(e){}
+
+window.addEventListener("storage", ev => {
+  if(ev.key === STORAGE_KEY && ev.newValue){
+    try{
+      const parsed = JSON.parse(ev.newValue);
+      handleIncomingSync(parsed, "storage");
+    }catch(e){}
+  }
+});
+
+/* =========================================================
+   Initialisation & Événements
+========================================================= */
+document.addEventListener("DOMContentLoaded", () => {
+  pivotModel = loadProjectPivot();
+  renderAll();
+
+  $("btnAddDemand").addEventListener("click", openNewDemandModal);
+  $("btnResyncDates").addEventListener("click", resyncDatesFromFdr);
+  $("btnSaveJson").addEventListener("click", downloadPivotJson);
+  $("btnPdf").addEventListener("click", () => window.print());
+  $("btnRefresh").addEventListener("click", () => {
+    pivotModel = loadProjectPivot();
+    renderAll();
+    toast("Données rechargées depuis la mémoire locale 🔄");
+  });
+
+  const openPicker = () => { $("importInput").value = ""; $("importInput").click(); };
+  $("btnImportJson").addEventListener("click", openPicker);
+  $("btnEmptyImport").addEventListener("click", openPicker);
+  $("importInput").addEventListener("change", e => importPivotFile(e.target.files?.[0]));
+
+  $("btnBootstrapTransverse").addEventListener("click", bootstrapTransverseFromEnvelope);
+  $("btnDismissAssist").addEventListener("click", () => {
+    assistantDismissed = true;
+    $("assistantBanner").classList.remove("visible");
+  });
+
+  // Onglets Matrice / Liste
+  $("tabMatrix").addEventListener("click", () => {
+    activeView = "matrix";
+    $("tabMatrix").classList.add("active");
+    $("tabList").classList.remove("active");
+    $("viewMatrix").style.display = "block";
+    $("viewList").style.display = "none";
+  });
+  $("tabList").addEventListener("click", () => {
+    activeView = "list";
+    $("tabList").classList.add("active");
+    $("tabMatrix").classList.remove("active");
+    $("viewMatrix").style.display = "none";
+    $("viewList").style.display = "block";
+  });
+  $("filterStatut").addEventListener("change", e => {
+    activeStatutFilter = e.target.value;
+    if(pivotModel){
+      const cat = getChantierCatalog(pivotModel);
+      renderMatrix(cat);
+      renderList(cat);
+    }
+  });
+
+  // Modale : changement de chantier => pré-remplit les dates automatiquement
+  $("mScopeTarget").addEventListener("change", () => {
+    const cat = getChantierCatalog(pivotModel);
+    const item = cat.find(c => c.key === $("mScopeTarget").value);
+    if(item){
+      $("mStart").value = item.start || "";
+      $("mEnd").value = item.end || item.start || "";
+    }
+  });
+  // Modale : passage à "Accordé" => pré-remplit joursAccordes avec joursDemandes si vide
+  $("mStatut").addEventListener("change", () => {
+    if($("mStatut").value === "accorde" && $("mJoursAcc").value === "" && $("mJoursDem").value !== ""){
+      $("mJoursAcc").value = $("mJoursDem").value;
+    }
+  });
+
+  $("btnAddAnotherInCell").addEventListener("click", () => {
+    const cat = getChantierCatalog(pivotModel);
+    loadDemandIntoForm(null, cat);
+    renderExistingInCell(currentCellContext.scopeKey, currentCellContext.pole, cat);
+    $("mJoursDem")?.focus();
+  });
+
+  $("btnModalClose").addEventListener("click", closeModal);
+  $("btnModalCancel").addEventListener("click", closeModal);
+  $("btnModalSave").addEventListener("click", saveModalDemand);
+  $("btnModalDelete").addEventListener("click", deleteModalDemand);
+  $("demandModal").addEventListener("click", e => {
+    if(e.target === $("demandModal")) closeModal();
+  });
+  document.addEventListener("keydown", e => {
+    if(e.key === "Escape" && $("demandModal").classList.contains("open")) closeModal();
+  });
+});
+</script>
+</body>
+</html>
