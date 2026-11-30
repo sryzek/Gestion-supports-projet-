@@ -827,7 +827,7 @@ input:checked + .slider:before { transform: translateX(18px); }
     </div>
     
     <div class="help">
-      Workflow recommandé : <b>1) Présentation du projet (ici)</b> → <b>2) Feuille de route</b> (chantiers) → <b>3) Ressources DNSI</b> (sollicitations datées) → <b>4) Fiche météo</b> (tendance & actions).
+      Workflow recommandé : <b>1) Présentation du projet (ici)</b> → <b>2) Feuille de route</b> (chantiers) → <b>3) RACI</b> (qui fait quoi) → <b>4) Ressources DNSI</b> (sollicitations datées) → <b>5) Fiche météo</b> (tendance & actions).
     </div>
 
     <div class="section support-section">
@@ -838,12 +838,12 @@ input:checked + .slider:before { transform: translateX(18px); }
             📅 Feuille de route
           </button>
           <span class="support-arrow">➜</span>
-          <button class="support-chip" onclick="openRessources()">
-            👥 Ressources DNSI
-          </button>
-          <span class="support-arrow">➜</span>
           <button class="support-chip" onclick="openRaci()">
             🧩 RACI
+          </button>
+          <span class="support-arrow">➜</span>
+          <button class="support-chip" onclick="openRessources()">
+            👥 Ressources DNSI
           </button>
           <span class="support-arrow">➜</span>
           <button class="support-chip" onclick="openPlanningDetaille()">
