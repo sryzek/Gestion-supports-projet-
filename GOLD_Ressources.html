@@ -4,7 +4,7 @@
 <link rel="icon" type="image/png" href="./icon.png" />
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Demande de Ressources DNSI — V1.0 (GOLD)</title>
+<title>Demande de Ressources DNSI — V1.3 (GOLD)</title>
 <link rel="manifest" href="./manifest.json" />
 <link rel="apple-touch-icon" href="./icon.png" />
 <meta name="theme-color" content="#C00000" />
@@ -757,6 +757,340 @@ table.heat-table tr.heat-total-row td{
   color:#999;
 }
 
+/* Pastilles d'aide interactives ⓘ + Popover flottant (V1.1) */
+.help-tip{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:17px;
+  height:17px;
+  border-radius:999px;
+  border:1px solid #cbd5e1;
+  background:#f8fafc;
+  color:#475569;
+  font-size:11px;
+  font-weight:900;
+  font-style:normal;
+  font-family:system-ui, -apple-system, Segoe UI, Arial, sans-serif;
+  cursor:help;
+  padding:0;
+  margin-left:4px;
+  line-height:1;
+  vertical-align:middle;
+  flex-shrink:0;
+  transition:all .15s ease;
+}
+.help-tip:hover, .help-tip:focus, .help-tip.open{
+  background:#111827;
+  color:#fff;
+  border-color:#111827;
+  outline:none;
+}
+.tab-btn .help-tip{
+  width:16px;
+  height:16px;
+  font-size:10px;
+  margin-left:5px;
+  background:rgba(15,23,42,.08);
+  border-color:rgba(15,23,42,.18);
+  color:#334155;
+}
+.tab-btn.active .help-tip{
+  background:rgba(255,255,255,.22);
+  border-color:rgba(255,255,255,.45);
+  color:#fff;
+}
+.tab-btn.active .help-tip:hover, .tab-btn.active .help-tip.open{
+  background:#fff;
+  color:#111827;
+}
+.help-popover{
+  position:fixed;
+  z-index:10050;
+  max-width:330px;
+  background:#0f172a;
+  color:#f8fafc;
+  padding:10px 12px;
+  border-radius:12px;
+  font-size:12px;
+  line-height:1.45;
+  box-shadow:0 14px 34px rgba(15,23,42,.32);
+  border:1px solid rgba(255,255,255,.12);
+  display:none;
+  pointer-events:auto;
+}
+.help-popover.visible{display:block;}
+.help-popover .hp-title{
+  font-weight:800;
+  font-size:12px;
+  color:#fde68a;
+  margin-bottom:4px;
+}
+.help-popover .hp-body{
+  color:#e2e8f0;
+  font-weight:400;
+}
+
+/* Tiroir Guide rapide (replié par défaut) */
+.guide-drawer{
+  background:#fff;
+  border:1px solid #cbd5e1;
+  border-left:5px solid var(--brand);
+  border-radius:14px;
+  padding:12px 14px;
+  box-shadow:0 6px 18px rgba(15,23,42,.06);
+}
+.guide-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-bottom:10px;
+}
+.guide-steps{
+  display:grid;
+  grid-template-columns:repeat(3, 1fr);
+  gap:10px;
+}
+@media (max-width: 860px){ .guide-steps{grid-template-columns:1fr;} }
+.guide-step{
+  background:#f8fafc;
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:10px 12px;
+  font-size:12px;
+  line-height:1.45;
+}
+.guide-step-num{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:20px; height:20px;
+  border-radius:999px;
+  background:var(--brand);
+  color:#fff;
+  font-size:11px;
+  font-weight:900;
+  margin-right:6px;
+}
+.guide-step b{color:#111827;}
+.kpi-sect-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  margin-bottom:6px;
+}
+
+/* Styles V1.2 : Sélecteur d'année, actions en masse, statut en ligne, scission annuelle */
+.year-filter-wrap{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  flex-wrap:wrap;
+}
+.filter-select{
+  border:1px solid #cbd5e1;
+  border-radius:999px;
+  padding:5px 11px;
+  font-size:11.5px;
+  font-weight:700;
+  background:#fff;
+  color:var(--text);
+  font-family:inherit;
+  cursor:pointer;
+}
+.filter-select.year-select{
+  border-color:#93c5fd;
+  background:#eff6ff;
+  color:#1e3a8a;
+  font-weight:800;
+}
+.year-tag.active-year{
+  background:#1e3a8a;
+  color:#fff;
+  border-color:#1e3a8a;
+}
+.kpi-card.year-filtered{
+  background:linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+}
+.btn-submit-drafts{
+  background:#fffbeb;
+  color:#b45309;
+  border:1px solid #fcd34d;
+  border-radius:999px;
+  padding:5px 11px;
+  font-size:11.5px;
+  font-weight:800;
+  cursor:pointer;
+  display:none;
+  align-items:center;
+  gap:5px;
+  font-family:inherit;
+  transition:filter .15s ease;
+}
+.btn-submit-drafts:hover{filter:brightness(0.97);}
+
+/* Barre d'actions groupées dans la Liste détaillée */
+.bulk-bar{
+  display:none;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+  background:#0f172a;
+  color:#fff;
+  border-radius:12px;
+  padding:8px 12px;
+  margin-bottom:8px;
+  font-size:12px;
+}
+.bulk-bar.visible{display:flex;}
+.bulk-actions{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  flex-wrap:wrap;
+}
+.bulk-btn{
+  border:1px solid rgba(255,255,255,.22);
+  border-radius:999px;
+  padding:4px 10px;
+  font-size:11.5px;
+  font-weight:800;
+  cursor:pointer;
+  font-family:inherit;
+  background:rgba(255,255,255,.12);
+  color:#fff;
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+}
+.bulk-btn:hover{background:rgba(255,255,255,.22);}
+.bulk-btn.bb-demande{background:#f59e0b; border-color:#f59e0b; color:#111827;}
+.bulk-btn.bb-accorde{background:#16a34a; border-color:#16a34a; color:#fff;}
+.bulk-btn.bb-refuse{background:#dc2626; border-color:#dc2626; color:#fff;}
+
+/* Menu déroulant statut en ligne dans la Liste détaillée */
+.inline-status-select{
+  border-radius:999px;
+  padding:3px 8px;
+  font-size:11px;
+  font-weight:800;
+  font-family:inherit;
+  cursor:pointer;
+  border:1px solid #cbd5e1;
+  background:#f8fafc;
+  color:#334155;
+}
+.inline-status-select.st-brouillon{background:#f1f5f9; border-color:#cbd5e1; color:#475569;}
+.inline-status-select.st-demande{background:#fffbeb; border-color:#fcd34d; color:#b45309;}
+.inline-status-select.st-accorde{background:#ecfdf5; border-color:#86efac; color:#166534;}
+.inline-status-select.st-refuse{background:#fef2f2; border-color:#fca5a5; color:#991b1b;}
+
+.chk-col{width:30px; text-align:center !important;}
+.chk-col input[type="checkbox"]{width:15px; height:15px; cursor:pointer; accent-color:var(--brand);}
+.print-only{display:none;}
+.prorata-sub{font-size:10px; color:#1d4ed8; font-weight:700; display:block; margin-top:1px;}
+
+/* Bandeau Scinder par année dans la modale */
+.split-year-banner{
+  display:none;
+  grid-column:1/-1;
+  background:#eff6ff;
+  border:1px solid #bfdbfe;
+  border-left:4px solid #2563eb;
+  border-radius:10px;
+  padding:8px 10px;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+  font-size:11.5px;
+  color:#1e3a8a;
+}
+.split-year-banner.visible{display:flex;}
+
+/* Styles V1.3 : Jalons ponctuels, badge Clé, barre sous-matrice et compteur d'onglet */
+.matrix-subbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-bottom:8px;
+}
+.milestone-toggle{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:4px 11px;
+  border-radius:999px;
+  background:#fff5f6;
+  border:1px solid #fecdd3;
+  color:#9f1239;
+  font-size:11.5px;
+  font-weight:800;
+  cursor:pointer;
+  user-select:none;
+}
+.milestone-toggle input[type="checkbox"]{
+  width:14px;
+  height:14px;
+  margin:0;
+  cursor:pointer;
+  accent-color:#9f1239;
+}
+tr.jalon-row td{
+  background:#fff8f9;
+}
+.jalon-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:3px;
+  padding:1px 6px;
+  border-radius:999px;
+  font-size:9.5px;
+  font-weight:900;
+  letter-spacing:.3px;
+  background:#ffe4e6;
+  color:#9f1239;
+  border:1px solid #fda4af;
+  margin-right:5px;
+  vertical-align:middle;
+}
+.key-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:2px;
+  padding:1px 6px;
+  border-radius:999px;
+  font-size:9.5px;
+  font-weight:900;
+  background:#fef3c7;
+  color:#b45309;
+  border:1px solid #fcd34d;
+  margin-left:5px;
+  vertical-align:middle;
+}
+.tab-count{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:1px 6px;
+  border-radius:999px;
+  font-size:10.5px;
+  font-weight:900;
+  margin-left:4px;
+  background:rgba(15,23,42,.10);
+  color:#111827;
+}
+.tab-btn.active .tab-count{
+  background:rgba(255,255,255,.22);
+  color:#fff;
+}
+
 /* Impression PDF A4 Paysage */
 @page{ size: A4 landscape; margin: 9mm; }
 @media print{
@@ -767,9 +1101,10 @@ table.heat-table tr.heat-total-row td{
     padding:0 !important; margin:0 0 8px 0 !important;
     box-shadow:none !important; border:none !important;
   }
-  .toolbar, .support-section, .no-print, .modal-backdrop, .toast, .page-ver, .view-tabs .tab-group{
+  .toolbar, .support-section, .no-print, .modal-backdrop, .toast, .page-ver, .view-tabs .tab-group, .help-tip, .help-popover, #quickGuideSection, .bulk-bar, .chk-col, .inline-status-select, .btn-submit-drafts{
     display:none !important;
   }
+  .print-only{display:inline-flex !important;}
   .wrap{max-width:none !important; padding:0 !important;}
   .bar{box-shadow:none !important; border-radius:10px !important; padding:6px 12px !important; margin-bottom:6px !important;}
   .title .name{font-size:18px !important;}
@@ -798,17 +1133,18 @@ table.heat-table tr.heat-total-row td{
           <div class="name" id="hdrProjectTitle">&lt;Aucun projet chargé&gt;</div>
           <div class="meta-line" id="hdrMeta">Importez un JSON pivot projet ou ouvrez depuis la Fiche projet</div>
         </div>
-        <div class="ver">V1.0 (GOLD)</div>
+        <div class="ver">V1.3 (GOLD)</div>
       </div>
     </div>
 
     <div class="toolbar no-print">
-      <button type="button" class="btn" id="btnAddDemand">➕ Nouvelle sollicitation</button>
-      <button type="button" class="btn secondary" id="btnResyncDates" title="Réaligne les dates des demandes liées sur les dates actuelles de la Feuille de route">📅 Resynchroniser dates FDR</button>
-      <button type="button" class="btn secondary" id="btnSaveJson">💾 Sauvegarder pivot (.json)</button>
-      <button type="button" class="btn secondary" id="btnImportJson">📥 Importer pivot (.json)</button>
-      <button type="button" class="btn secondary" id="btnRefresh">🔄 Réactualiser</button>
-      <button type="button" class="btn dark" id="btnPdf">🖨️ Export PDF (A4)</button>
+      <button type="button" class="btn" id="btnAddDemand" title="Créer directement une demande de jours DNSI (chantier, pôle, compétence, statut) sans chercher sa case dans la matrice">➕ Nouvelle sollicitation</button>
+      <button type="button" class="btn secondary" id="btnResyncDates" title="Réaligne automatiquement les dates de tes demandes si tu as déplacé un chantier dans la Feuille de route">📅 Resynchroniser dates FDR</button>
+      <button type="button" class="btn secondary" id="btnSaveJson" title="Télécharge le JSON pivot complet (avec chargesProjet.demandes[] et totaux recalculés) prêt pour le PPM">💾 Sauvegarder pivot (.json)</button>
+      <button type="button" class="btn secondary" id="btnImportJson" title="Charger un fichier JSON pivot projet (ex. GOLD_Pivot_SIGF.json)">📥 Importer pivot (.json)</button>
+      <button type="button" class="btn secondary" id="btnRefresh" title="Recharger les dernières modifications depuis la mémoire locale partagée">🔄 Réactualiser</button>
+      <button type="button" class="btn dark" id="btnPdf" title="Imprimer ou enregistrer en PDF A4 Paysage (les aides interactives sont masquées automatiquement)">🖨️ Export PDF (A4)</button>
+      <button type="button" class="btn outline" id="btnToggleGuide" aria-expanded="false" aria-controls="quickGuideSection" title="Afficher ou masquer le mode d'emploi rapide en 3 étapes">❓ Guide rapide</button>
       <input type="file" id="importInput" accept=".json,application/json" style="display:none" />
 
       <span id="sentinellePill" class="sentinelle-pill">🛡️ SENTINELLE ACTIVE</span>
@@ -853,8 +1189,50 @@ table.heat-table tr.heat-total-row td{
   <!-- CONTENU PRINCIPAL -->
   <div id="mainContent" style="display:none;">
 
+    <!-- GUIDE RAPIDE (replié par défaut, V1.1) -->
+    <section class="section no-print" id="quickGuideSection" style="display:none;">
+      <div class="guide-drawer">
+        <div class="guide-head">
+          <div style="font-weight:900; font-size:13px; color:#111827;">
+            ❓ Guide rapide — Passer de l'enveloppe macro aux sollicitations datées DNSI (3 étapes)
+          </div>
+          <button type="button" class="btn small outline" id="btnCloseGuide">✕ Fermer le guide</button>
+        </div>
+        <div class="guide-steps">
+          <div class="guide-step">
+            <div style="margin-bottom:4px;"><span class="guide-step-num">1</span><b>Saisir par chantier</b></div>
+            Tes chantiers et jalons viennent automatiquement de la <b>Feuille de route</b>. Dans <b>📝 1. Saisie par chantier</b>, clique sur une case pour saisir des jours par pôle (ou coche <i>Masquer les jalons ponctuels</i> pour te concentrer sur les chantiers), ou clique sur <b>⚡ Initialiser en Transverse</b>.
+          </div>
+          <div class="guide-step">
+            <div style="margin-bottom:4px;"><span class="guide-step-num">2</span><b>Arbitrer en masse &amp; par année</b></div>
+            Passe dans <b>✅ 2. Mes demandes à arbitrer</b> pour voir uniquement les lignes saisies, changer plusieurs statuts d'un coup (cases à cocher ou menus en ligne) ou utilise <b>📤 Soumettre tous les brouillons</b>. Pour une ligne à cheval sur 2 années, clique sur <b>✂️ Scinder par année</b> dans la modale.
+          </div>
+          <div class="guide-step">
+            <div style="margin-bottom:4px;"><span class="guide-step-num">3</span><b>Contrôler &amp; alimenter le PPM</b></div>
+            Utilise le <b>sélecteur d'exercice annuel</b> pour isoler 2026 ou 2027, vérifie la <b>Vigie</b> et la <b>Projection mensuelle</b>, puis clique sur <b>💾 Sauvegarder pivot (.json)</b> : <span class="mono">chargesProjet.teams[]</span> et <span class="mono">chargesProjet.byYear</span> sont recalculés automatiquement pour le PPM.
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- 1. SYNTHÈSE KPI PAR PÔLE & PAR ANNÉE -->
     <section class="section">
+      <div class="kpi-sect-head">
+        <div class="sect" style="margin:0;">
+          <span>📊 Synthèse des sollicitations par pôle DNSI &amp; par année
+            <button type="button" class="help-tip" data-tip-title="Synthèse par pôle &amp; par année" data-tip="Affiche le total retenu par pôle (jours accordés s'ils sont renseignés, sinon jours demandés ; 0 j si refusé) et son découpage automatique par année (ex. 2026 / 2027) au prorata des jours ouvrés. La synthèse annuelle chargesProjet.byYear est enregistrée automatiquement dans le JSON pivot." aria-label="Aide Synthèse par pôle">i</button>
+          </span>
+        </div>
+        <div class="year-filter-wrap">
+          <span class="badge print-only" id="printYearBadge">Exercice : Toutes les années</span>
+          <div class="no-print" style="display:inline-flex; align-items:center; gap:4px;">
+            <select id="filterYear" class="filter-select year-select" title="Filtrer l'affichage (KPI, Matrice, Liste et Projection mensuelle) sur un exercice annuel précis">
+              <option value="all">📅 Toutes les années (Total projet)</option>
+            </select>
+            <button type="button" class="help-tip" data-tip-title="Filtre d'exercice annuel" data-tip="Permet d'isoler la charge qui tombe sur une année précise (ex. 2026 ou 2027) au prorata des jours ouvrés, sans modifier tes données globales. Utile pour vérifier l'atterrissage d'un exercice avant export vers le PPM." aria-label="Aide Filtre exercice annuel">i</button>
+          </div>
+        </div>
+      </div>
       <div class="kpi-grid" id="kpiGrid"></div>
     </section>
 
@@ -864,6 +1242,7 @@ table.heat-table tr.heat-total-row td{
         <div class="assistant-head">
           <div>
             <b>🧭 Assistant de ventilation — Enveloppe initiale détectée (<span id="assistTotalInit">0</span> j)</b>
+            <button type="button" class="help-tip" data-tip-title="Assistant de ventilation" data-tip="Garde en repère ton enveloppe macro déclarée au départ dans la Fiche projet (chargesProjet.teams). Il calcule en direct ce qu'il reste à répartir sur tes chantiers datés pour ne rien perdre." aria-label="Aide Assistant de ventilation">i</button>
             <div style="font-size:11.5px; margin-top:2px;">
               Compare tes sollicitations datées par chantier avec l'enveloppe macro initialement déclarée dans <span class="mono">chargesProjet.teams</span>.
             </div>
@@ -881,7 +1260,9 @@ table.heat-table tr.heat-total-row td{
     <section class="section">
       <div class="box">
         <div class="sect">
-          <span>🛡️ Contrôles de cohérence &amp; RACI (Vigie Ressources)</span>
+          <span>🛡️ Contrôles de cohérence &amp; RACI (Vigie Ressources)
+            <button type="button" class="help-tip" data-tip-title="Vigie Ressources" data-tip="Analyse automatiquement tes demandes : repère les dates manquantes ou décalées avec la Feuille de route, les arbitrages partiels ou en attente, les pôles non évalués et les pôles en Responsable (R) dans le RACI sans charge prévue." aria-label="Aide Vigie Ressources">i</button>
+          </span>
           <small id="vigieSummary">Analyse automatique</small>
         </div>
         <div class="vigie-list" id="vigieList"></div>
@@ -893,33 +1274,78 @@ table.heat-table tr.heat-total-row td{
       <div class="box">
         <div class="view-tabs">
           <div class="sect" style="margin:0;">
-            <span>📋 Plan de sollicitation par chantier (ossature Feuille de route)</span>
+            <span>📋 Plan de sollicitation par chantier (ossature Feuille de route)
+              <button type="button" class="help-tip" data-tip-title="Deux vues des mêmes données" data-tip="Les deux onglets affichent exactement les mêmes sollicitations (chargesProjet.demandes[]). L'onglet 1 sert à saisir sur tous tes chantiers ; l'onglet 2 regroupe uniquement les demandes déjà saisies pour les valider ou les arbitrer." aria-label="Aide Plan de sollicitation">i</button>
+            </span>
           </div>
           <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn-submit-drafts no-print" id="btnSubmitAllDrafts" title="Bascule en 1 clic toutes les sollicitations actuellement en Brouillon vers le statut Demandé">
+              📤 Soumettre tous les brouillons (<span id="draftsCount">0</span>)
+            </button>
             <div class="tab-group no-print" role="tablist">
-              <button type="button" class="tab-btn active" id="tabMatrix" role="tab" aria-selected="true">🧱 Matrice Chantiers × 4 Pôles</button>
-              <button type="button" class="tab-btn" id="tabList" role="tab" aria-selected="false">📑 Liste détaillée &amp; Arbitrage</button>
+              <button type="button" class="tab-btn active" id="tabMatrix" role="tab" aria-selected="true">
+                📝 1. Saisie par chantier
+                <span class="help-tip" role="button" tabindex="0" data-tip-title="1. Saisie par chantier (Plan complet)" data-tip="Affiche tous les chantiers de ta Feuille de route en lignes (même encore vides) et les 4 pôles DNSI en colonnes. Idéal au cadrage pour cliquer sur une case et répartir tes jours ou acter 0 j (pôle vérifié, non concerné)." aria-label="Aide Saisie par chantier">i</span>
+              </button>
+              <button type="button" class="tab-btn" id="tabList" role="tab" aria-selected="false">
+                ✅ 2. Mes demandes à arbitrer <span class="tab-count mono" id="demandsTabCount">0</span>
+                <span class="help-tip" role="button" tabindex="0" data-tip-title="2. Mes demandes à arbitrer (Panier de validation)" data-tip="N'affiche que les lignes que tu as saisies, les unes sous les autres, avec les cases à cocher pour changer plusieurs statuts d'un coup, le statut modifiable en ligne et les 3 colonnes Demandé / Accordé / Retenu." aria-label="Aide Mes demandes à arbitrer">i</span>
+              </button>
             </div>
-            <select id="filterStatut" class="no-print" style="border:1px solid #cbd5e1; border-radius:999px; padding:5px 10px; font-size:11.5px; font-weight:700; background:#fff;">
-              <option value="all">Tous statuts</option>
-              <option value="brouillon">📝 Brouillon</option>
-              <option value="demande">📤 Demandé</option>
-              <option value="accorde">✅ Accordé</option>
-              <option value="refuse">⛔ Refusé</option>
-            </select>
+            <div class="no-print" style="display:inline-flex; align-items:center; gap:4px;">
+              <select id="filterPole" class="filter-select" title="Filtrer les deux vues sur un seul pôle DNSI">
+                <option value="all">Tous pôles</option>
+                <option value="ETUDES">📐 ETUDES</option>
+                <option value="PIIA">🔗 PIIA</option>
+                <option value="TIRS">🖥️ TIRS</option>
+                <option value="SSI">🛡️ SSI</option>
+              </select>
+              <button type="button" class="help-tip" data-tip-title="Filtre par pôle DNSI" data-tip="Isole un seul pôle (ex. PIIA) dans Saisie par chantier et dans Mes demandes à arbitrer. Très pratique en réunion d'arbitrage avec un responsable de pôle pour cocher et accorder tout un bloc d'un coup." aria-label="Aide Filtre pôle">i</button>
+            </div>
+            <div class="no-print" style="display:inline-flex; align-items:center; gap:4px;">
+              <select id="filterStatut" class="filter-select" title="Filtrer les deux vues par statut d'arbitrage">
+                <option value="all">Tous statuts</option>
+                <option value="brouillon">📝 Brouillon</option>
+                <option value="demande">📤 Demandé</option>
+                <option value="accorde">✅ Accordé</option>
+                <option value="refuse">⛔ Refusé</option>
+              </select>
+              <button type="button" class="help-tip" data-tip-title="Cycle des statuts d'arbitrage" data-tip="Filtre simultanément les deux onglets. Cycle recommandé : 📝 Brouillon (préparation CDP) ➔ 📤 Demandé (soumis au pôle) ➔ ✅ Accordé (validé DNSI : les jours accordés priment dans le total) ou ⛔ Refusé (0 j retenu)." aria-label="Aide Filtre statuts">i</button>
+            </div>
           </div>
         </div>
 
-        <!-- VUE MATRICE -->
+        <!-- VUE 1 : SAISIE PAR CHANTIER -->
         <div id="viewMatrix">
-          <div style="font-size:11.5px; color:var(--muted); margin-bottom:8px;" class="no-print">
-            💡 Clique sur une case <b>Chantier × Pôle</b> pour saisir les jours demandés, le statut (<i>Brouillon ➔ Demandé ➔ Accordé</i>), la compétence et l'acteur DNSI. Saisir <b>0 j</b> permet de confirmer que le pôle a bien été vérifié et n'est pas sollicité.
+          <div class="matrix-subbar no-print">
+            <div style="font-size:11.5px; color:var(--muted);">
+              💡 Clique sur une case <b>Chantier × Pôle</b> pour saisir les jours, le statut (<i>Brouillon ➔ Demandé ➔ Accordé</i>) ou <b>0 j</b> (pôle vérifié, non concerné).
+            </div>
+            <div style="display:inline-flex; align-items:center; gap:4px;">
+              <label class="milestone-toggle" id="milestoneToggleWrap" title="Masque les dates ponctuelles d'un jour (jalons) qui ne portent aucune charge pour se concentrer sur les chantiers">
+                <input type="checkbox" id="chkHideMilestones" />
+                <span>◆ Masquer les jalons ponctuels (<span id="milestonesCount">0</span>)</span>
+              </label>
+              <button type="button" class="help-tip" data-tip-title="Jalons ponctuels (1 jour)" data-tip="Les jalons (début = fin, ex. Lancement ou Démarrage) proviennent de ta Feuille de route. Coche cette case pour alléger la grille et n'afficher que tes vrais chantiers. Garde-fou : si un jalon porte déjà des jours saisis, il reste toujours affiché." aria-label="Aide Jalons ponctuels">i</button>
+            </div>
           </div>
           <div class="table-wrap" id="matrixContainer"></div>
         </div>
 
         <!-- VUE LISTE DÉTAILLÉE -->
         <div id="viewList" style="display:none;">
+          <div class="bulk-bar no-print" id="bulkActionBar">
+            <div>
+              <b>✅ <span id="bulkSelectedCount">0</span> ligne(s) sélectionnée(s)</b> — Passer la sélection à :
+            </div>
+            <div class="bulk-actions">
+              <button type="button" class="bulk-btn bb-demande" data-bulk-status="demande">📤 Demandé</button>
+              <button type="button" class="bulk-btn bb-accorde" data-bulk-status="accorde" title="Passe en Accordé et recopie Jours demandés dans Jours accordés si vide">✅ Accordé</button>
+              <button type="button" class="bulk-btn" data-bulk-status="brouillon">📝 Brouillon</button>
+              <button type="button" class="bulk-btn bb-refuse" data-bulk-status="refuse">⛔ Refusé</button>
+              <button type="button" class="bulk-btn" id="btnBulkClear">✖ Désélectionner</button>
+            </div>
+          </div>
           <div class="table-wrap" id="listContainer"></div>
         </div>
       </div>
@@ -929,7 +1355,9 @@ table.heat-table tr.heat-total-row td{
     <section class="section">
       <div class="box">
         <div class="sect">
-          <span>📆 Projection mensuelle des sollicitations DNSI (jours ouvrés au prorata)</span>
+          <span>📆 Projection mensuelle des sollicitations DNSI (jours ouvrés au prorata)
+            <button type="button" class="help-tip" data-tip-title="Projection mensuelle (Heatmap)" data-tip="Répartit automatiquement chaque sollicitation sur les jours ouvrés (lundi à vendredi) entre sa date de début et sa date de fin. Survole une cellule colorée pour voir les chantiers qui créent la charge sur ce mois." aria-label="Aide Projection mensuelle">i</button>
+          </span>
           <small id="heatLegend">Survol d'une cellule = détail des chantiers contributeurs • Prêt pour consolidation PPM</small>
         </div>
         <div class="table-wrap" id="heatmapContainer"></div>
@@ -939,7 +1367,7 @@ table.heat-table tr.heat-total-row td{
   </div>
 </div>
 
-<div class="page-ver">GOLD_Ressources V1.0</div>
+<div class="page-ver">GOLD_Ressources V1.3</div>
 
 <!-- MODAL ÉDITION D'UNE SOLLICITATION -->
 <div class="modal-backdrop no-print" id="demandModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
@@ -956,7 +1384,7 @@ table.heat-table tr.heat-total-row td{
     <div id="existingInCellWrap" style="display:none;">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-top:10px;">
         <span style="font-size:11.5px; font-weight:800; color:var(--muted);">Sollicitations sur ce chantier / pôle :</span>
-        <button type="button" class="btn small outline" id="btnAddAnotherInCell">➕ Ajouter une autre compétence</button>
+        <button type="button" class="btn small outline" id="btnAddAnotherInCell">➕ Ajouter une ligne / période</button>
       </div>
       <div class="existing-demands" id="existingInCellList"></div>
     </div>
@@ -986,6 +1414,12 @@ table.heat-table tr.heat-total-row td{
       <div class="field">
         <label for="mEnd">Date fin *</label>
         <input type="date" id="mEnd" />
+      </div>
+
+      <!-- Bandeau Scinder par année (apparaît automatiquement si la période couvre 2+ années civiles) -->
+      <div class="split-year-banner" id="splitYearBanner">
+        <div id="splitYearText">✂️ Cette sollicitation est à cheval sur plusieurs années.</div>
+        <button type="button" class="btn small" id="btnModalSplitYear" title="Découpe cette sollicitation en 1 ligne par année civile avec pré-répartition au prorata des jours ouvrés, librement ajustable ensuite">✂️ Scinder par année</button>
       </div>
 
       <div class="field">
@@ -1039,8 +1473,15 @@ table.heat-table tr.heat-total-row td{
   </div>
 </div>
 
+
+<!-- POPOVER D'AIDE INTERACTIF FLOTTANT (PC survol + Mobile/Tablette clic) -->
+<div class="help-popover no-print" id="helpPopover" role="tooltip" aria-hidden="true">
+  <div class="hp-title" id="hpTitle"></div>
+  <div class="hp-body" id="hpBody"></div>
+</div>
+
 <script>
-const APP_VERSION = "V1.0";
+const APP_VERSION = "V1.3";
 const STORAGE_KEY = "currentProjectJson";
 const SYNC_CHANNEL = "gold-project-sync";
 
@@ -1061,6 +1502,10 @@ const STATUT_META = {
 let pivotModel = null;
 let activeView = "matrix"; // "matrix" | "list"
 let activeStatutFilter = "all";
+let activePoleFilter = "all";
+let activeYearFilter = "all";
+let hideMilestones = false;
+let selectedDemandIds = new Set();
 let assistantDismissed = false;
 let editingDemandId = null;
 let currentCellContext = null; // { scopeKey, pole }
@@ -1304,6 +1749,7 @@ function ensureChargesProjetStructure(model){
     statut: STATUT_META[d.statut] ? d.statut : "brouillon",
     comment: String(d.comment || "")
   }));
+  cp.byYear = cp.demandes.length > 0 ? computeByYearSummary(cp.demandes) : {};
 }
 
 /* Règle validée : joursAccordes si renseigné, 0 si refusé, sinon joursDemandes */
@@ -1316,11 +1762,41 @@ function getEffectiveDays(d){
   return Math.max(0, round1(d.joursDemandes));
 }
 
+function computeByYearSummary(demandes){
+  const rawByYear = {};
+  (demandes || []).forEach(d => {
+    const dist = distributeDemandByMonth(d);
+    for(const [ym, val] of Object.entries(dist)){
+      const yr = ym.slice(0, 4);
+      if(!rawByYear[yr]) rawByYear[yr] = { ETUDES: 0, PIIA: 0, TIRS: 0, SSI: 0 };
+      if(Object.prototype.hasOwnProperty.call(rawByYear[yr], d.pole)){
+        rawByYear[yr][d.pole] += val;
+      }
+    }
+  });
+  const byYear = {};
+  Object.keys(rawByYear).sort().forEach(yr => {
+    const et = round1(rawByYear[yr].ETUDES);
+    const pi = round1(rawByYear[yr].PIIA);
+    const ti = round1(rawByYear[yr].TIRS);
+    const ss = round1(rawByYear[yr].SSI);
+    byYear[yr] = {
+      total: round1(et + pi + ti + ss),
+      ETUDES: et,
+      PIIA: pi,
+      TIRS: ti,
+      SSI: ss
+    };
+  });
+  return byYear;
+}
+
 function recalcTeamsFromDemandes(model){
   ensureChargesProjetStructure(model);
   const cp = model.chargesProjet;
   if(cp.demandes.length === 0){
     cp.totalEstimated = round1(cp.teams.reduce((s, t) => s + safeNum(t.estimated, 0), 0));
+    cp.byYear = {};
     return;
   }
   const sums = { ETUDES: 0, PIIA: 0, TIRS: 0, SSI: 0 };
@@ -1336,6 +1812,91 @@ function recalcTeamsFromDemandes(model){
     team.estimated = sums[p.code];
   });
   cp.totalEstimated = round1(POLES.reduce((acc, p) => acc + sums[p.code], 0));
+  cp.byYear = computeByYearSummary(cp.demandes);
+}
+
+/* Helpers année : chevauchement, ratio prorata jours ouvrés et découpage multi-années */
+function demandTouchesYear(d, yearStr){
+  if(!yearStr || yearStr === "all") return true;
+  const s = parseIsoDate(d?.start);
+  const e = parseIsoDate(d?.end || d?.start);
+  if(!s || !e || e < s) return false;
+  const y = Number(yearStr);
+  return s.getFullYear() <= y && e.getFullYear() >= y;
+}
+
+function getDateRangeWorkdaysByYear(startIso, endIso){
+  const s = parseIsoDate(startIso);
+  const e = parseIsoDate(endIso || startIso);
+  if(!s || !e || e < s) return { total: 0, byYear: {} };
+  const byYear = {};
+  let total = 0;
+  const cur = new Date(s.getTime());
+  while(cur <= e){
+    const dow = cur.getDay();
+    const yr = String(cur.getFullYear());
+    if(dow !== 0 && dow !== 6){
+      byYear[yr] = (byYear[yr] || 0) + 1;
+      total++;
+    }
+    cur.setDate(cur.getDate() + 1);
+  }
+  if(total === 0){
+    const yr = String(s.getFullYear());
+    return { total: 1, byYear: { [yr]: 1 } };
+  }
+  return { total, byYear };
+}
+
+function getDemandYearRatio(d, yearStr){
+  if(!yearStr || yearStr === "all") return 1;
+  const wd = getDateRangeWorkdaysByYear(d?.start, d?.end || d?.start);
+  if(wd.total <= 0) return 0;
+  return (wd.byYear[String(yearStr)] || 0) / wd.total;
+}
+
+function getEffectiveDaysForYear(d, yearStr){
+  const eff = getEffectiveDays(d);
+  if(!yearStr || yearStr === "all") return eff;
+  return round1(eff * getDemandYearRatio(d, yearStr));
+}
+
+function getDemandedDaysForYear(d, yearStr){
+  const dem = Math.max(0, round1(d?.joursDemandes ?? 0));
+  if(!yearStr || yearStr === "all") return dem;
+  return round1(dem * getDemandYearRatio(d, yearStr));
+}
+
+function getSpanningYears(startIso, endIso){
+  const s = parseIsoDate(startIso);
+  const e = parseIsoDate(endIso || startIso);
+  if(!s || !e || e < s) return [];
+  const years = [];
+  for(let y = s.getFullYear(); y <= e.getFullYear(); y++){
+    years.push(y);
+  }
+  return years;
+}
+
+/* Répartit un montant total sur plusieurs parts proportionnelles en conservant la somme exacte à 0,1 j près */
+function splitAmountProportionally(total, weights){
+  const tot = Math.max(0, round1(total));
+  const wSum = weights.reduce((a, b) => a + b, 0);
+  if(weights.length === 0) return [];
+  if(tot === 0) return weights.map(() => 0);
+  const norm = wSum > 0 ? weights.map(w => w / wSum) : weights.map(() => 1 / weights.length);
+  const raw = norm.map(w => round1(tot * w));
+  const sumRaw = round1(raw.reduce((a, b) => a + b, 0));
+  const diff = round1(tot - sumRaw);
+  if(Math.abs(diff) >= 0.05){
+    // Ajuste sur la part ayant le poids le plus fort
+    let maxIdx = 0;
+    for(let i = 1; i < norm.length; i++){
+      if(norm[i] > norm[maxIdx]) maxIdx = i;
+    }
+    raw[maxIdx] = Math.max(0, round1(raw[maxIdx] + diff));
+  }
+  return raw;
 }
 
 function nextDemandId(demandes){
@@ -1623,6 +2184,8 @@ function renderAll(){
   const catalog = getChantierCatalog(pivotModel);
   const metrics = computeTemporalMetrics(pivotModel);
 
+  renderYearFilterOptions(metrics);
+  updateDraftsShortcut();
   renderKpis(metrics);
   renderAssistantBanner(metrics);
   renderVigie(catalog);
@@ -1631,30 +2194,108 @@ function renderAll(){
   renderHeatmap(metrics);
 }
 
+function renderYearFilterOptions(metrics){
+  const sel = $("filterYear");
+  if(!sel) return;
+  const yearsSet = new Set(metrics.years || []);
+  const bounds = getProjectDateBounds(pivotModel);
+  getSpanningYears(bounds.start, bounds.end).forEach(y => yearsSet.add(String(y)));
+  const years = Array.from(yearsSet).sort();
+
+  if(activeYearFilter !== "all" && !years.includes(activeYearFilter)){
+    activeYearFilter = "all";
+  }
+
+  sel.innerHTML = `<option value="all">📅 Toutes les années (Total projet)</option>` +
+    years.map(yr => `<option value="${yr}">📅 Exercice ${yr}</option>`).join("");
+  sel.value = activeYearFilter;
+
+  const printBadge = $("printYearBadge");
+  if(printBadge){
+    printBadge.textContent = activeYearFilter === "all"
+      ? "Exercice : Toutes les années"
+      : `Exercice filtré : ${activeYearFilter}`;
+  }
+}
+
+function isMilestoneItem(item){
+  if(!item || item.scope === "transverse") return false;
+  if(!parseIsoDate(item.start) || !parseIsoDate(item.end)) return false;
+  return item.start === item.end;
+}
+
+function updateDraftsShortcut(){
+  const btn = $("btnSubmitAllDrafts");
+  const demandes = pivotModel?.chargesProjet?.demandes || [];
+  if(btn){
+    const draftCount = demandes.filter(d => d.statut === "brouillon").length;
+    $("draftsCount").textContent = String(draftCount);
+    btn.style.display = draftCount > 0 ? "inline-flex" : "none";
+  }
+  updateDemandsTabCount();
+}
+
+function updateDemandsTabCount(){
+  const el = $("demandsTabCount");
+  if(!el) return;
+  const all = pivotModel?.chargesProjet?.demandes || [];
+  const isFiltered = activeStatutFilter !== "all" || activePoleFilter !== "all" || activeYearFilter !== "all";
+  if(!isFiltered){
+    el.textContent = String(all.length);
+    return;
+  }
+  const matched = all.filter(d => {
+    if(activeStatutFilter !== "all" && d.statut !== activeStatutFilter) return false;
+    if(activePoleFilter !== "all" && d.pole !== activePoleFilter) return false;
+    if(activeYearFilter !== "all" && !demandTouchesYear(d, activeYearFilter)) return false;
+    return true;
+  }).length;
+  el.textContent = `${matched}/${all.length}`;
+}
+
 function renderKpis(metrics){
   const cp = pivotModel.chargesProjet || {};
   const demandes = cp.demandes || [];
-  const totDem = round1(POLES.reduce((s, p) => s + metrics.byPole[p.code].demanded, 0));
-  const totAcc = round1(POLES.reduce((s, p) => s + metrics.byPole[p.code].accorded, 0));
-  const totEff = demandes.length > 0
+  const isYear = activeYearFilter !== "all";
+  const yr = activeYearFilter;
+
+  const yearDemandes = isYear ? demandes.filter(d => demandTouchesYear(d, yr)) : demandes;
+
+  const totDemAll = round1(POLES.reduce((s, p) => s + metrics.byPole[p.code].demanded, 0));
+  const totAccAll = round1(POLES.reduce((s, p) => s + metrics.byPole[p.code].accorded, 0));
+  const totEffAll = demandes.length > 0
     ? round1(POLES.reduce((s, p) => s + metrics.byPole[p.code].effective, 0))
     : round1(cp.totalEstimated || 0);
 
   const totYears = {};
   POLES.forEach(p => {
-    for(const [yr, v] of Object.entries(metrics.byPole[p.code].byYear)){
-      totYears[yr] = (totYears[yr] || 0) + v;
+    for(const [yKey, v] of Object.entries(metrics.byPole[p.code].byYear)){
+      totYears[yKey] = (totYears[yKey] || 0) + v;
     }
   });
-  const totYearHtml = Object.keys(totYears).sort().map(yr =>
-    `<span class="year-tag mono">${yr} : ${fmtJ(totYears[yr])}</span>`
+  const totYearHtml = Object.keys(totYears).sort().map(yKey =>
+    `<span class="year-tag mono ${isYear && yKey === yr ? "active-year" : ""}">${yKey} : ${fmtJ(totYears[yKey])}</span>`
   ).join("");
 
+  const totEffDisplay = isYear ? round1(totYears[yr] || 0) : totEffAll;
+  const totDemDisplay = isYear ? round1(yearDemandes.reduce((s, d) => s + getDemandedDaysForYear(d, yr), 0)) : totDemAll;
+  const totAccDisplay = isYear
+    ? round1(yearDemandes.reduce((s, d) => {
+        if(d.statut === "refuse") return s;
+        if(d.statut === "accorde" || (d.joursAccordes !== null && d.joursAccordes !== "")){
+          return s + round1(safeNum(d.joursAccordes ?? d.joursDemandes, 0) * getDemandYearRatio(d, yr));
+        }
+        return s;
+      }, 0))
+    : totAccAll;
+
   const totalCard = `
-    <div class="kpi-card">
-      <div class="kpi-label"><span>📦 Total Projet</span><span class="mono">${demandes.length} lig.</span></div>
-      <div class="kpi-val mono">${fmtJ(totEff)}</div>
-      <div class="kpi-sub">${demandes.length > 0 ? `Demandé : <b>${fmtJ(totDem)}</b> · Accordé : <b style="color:var(--ok)">${fmtJ(totAcc)}</b>` : "Enveloppe macro (non ventilée)"}</div>
+    <div class="kpi-card ${isYear ? "year-filtered" : ""}">
+      <div class="kpi-label"><span>📦 ${isYear ? "Total " + yr : "Total Projet"}</span><span class="mono">${yearDemandes.length} lig.</span></div>
+      <div class="kpi-val mono">${fmtJ(totEffDisplay)}</div>
+      <div class="kpi-sub">${demandes.length > 0
+        ? `Dem. <b>${fmtJ(totDemDisplay)}</b> · Acc. <b style="color:var(--ok)">${fmtJ(totAccDisplay)}</b>${isYear ? ` <span class="muted">(projet : ${fmtJ(totEffAll)})</span>` : ""}`
+        : (isYear ? "Enveloppe macro non datée" : "Enveloppe macro (non ventilée)")}</div>
       <div class="kpi-years">${totYearHtml || `<span class="year-tag">Non daté</span>`}</div>
     </div>
   `;
@@ -1662,16 +2303,32 @@ function renderKpis(metrics){
   const poleCards = POLES.map(p => {
     const bp = metrics.byPole[p.code];
     const teamEst = safeNum((cp.teams || []).find(t => String(t.code).toUpperCase() === p.code)?.estimated, 0);
-    const val = demandes.length > 0 ? bp.effective : teamEst;
-    const yrsHtml = Object.keys(bp.byYear).sort().map(yr =>
-      `<span class="year-tag mono">${yr} : ${fmtJ(bp.byYear[yr])}</span>`
+    const poleYearDems = yearDemandes.filter(d => d.pole === p.code);
+
+    const val = demandes.length > 0
+      ? (isYear ? round1(bp.byYear[yr] || 0) : bp.effective)
+      : (isYear ? 0 : teamEst);
+
+    const pDem = isYear ? round1(poleYearDems.reduce((s, d) => s + getDemandedDaysForYear(d, yr), 0)) : bp.demanded;
+    const pAcc = isYear
+      ? round1(poleYearDems.reduce((s, d) => {
+          if(d.statut === "refuse") return s;
+          if(d.statut === "accorde" || (d.joursAccordes !== null && d.joursAccordes !== "")){
+            return s + round1(safeNum(d.joursAccordes ?? d.joursDemandes, 0) * getDemandYearRatio(d, yr));
+          }
+          return s;
+        }, 0))
+      : bp.accorded;
+
+    const yrsHtml = Object.keys(bp.byYear).sort().map(yKey =>
+      `<span class="year-tag mono ${isYear && yKey === yr ? "active-year" : ""}">${yKey} : ${fmtJ(bp.byYear[yKey])}</span>`
     ).join("");
 
     return `
-      <div class="kpi-card ${p.cls}">
-        <div class="kpi-label"><span>${p.icon} ${p.code}</span><span class="mono">${bp.count} lig.</span></div>
+      <div class="kpi-card ${p.cls} ${isYear ? "year-filtered" : ""}">
+        <div class="kpi-label"><span>${p.icon} ${p.code}</span><span class="mono">${poleYearDems.length} lig.</span></div>
         <div class="kpi-val mono">${fmtJ(val)}</div>
-        <div class="kpi-sub">${demandes.length > 0 ? `Dem. ${fmtJ(bp.demanded)} · Acc. ${fmtJ(bp.accorded)}` : "Enveloppe initiale"}</div>
+        <div class="kpi-sub">${demandes.length > 0 ? `Dem. ${fmtJ(pDem)} · Acc. ${fmtJ(pAcc)}` : "Enveloppe initiale"}</div>
         <div class="kpi-years">${yrsHtml || `<span class="year-tag">0 j daté</span>`}</div>
       </div>
     `;
@@ -1744,24 +2401,52 @@ function getDemandesForCell(scopeKey, poleCode){
   return demandes.filter(d => {
     if(d.pole !== poleCode) return false;
     if(activeStatutFilter !== "all" && d.statut !== activeStatutFilter) return false;
+    if(activeYearFilter !== "all" && !demandTouchesYear(d, activeYearFilter)) return false;
     const k = d.scope === "transverse" ? "transverse" : makeChantierKey(d.phase, d.chantierTitle);
     return k === scopeKey;
   });
 }
 
 function renderMatrix(catalog){
+  const visiblePoles = activePoleFilter === "all" ? POLES : POLES.filter(p => p.code === activePoleFilter);
+  const isYear = activeYearFilter !== "all";
   const poleTotals = { ETUDES: 0, PIIA: 0, TIRS: 0, SSI: 0 };
   let grandTotal = 0;
+
+  // Filtrer les chantiers qui touchent l'année choisie (ou ont au moins une demande sur cette année)
+  const yearCatalog = isYear
+    ? catalog.filter(item => {
+        if(demandTouchesYear(item, activeYearFilter)) return true;
+        return visiblePoles.some(p => getDemandesForCell(item.key, p.code).length > 0);
+      })
+    : catalog;
+
+  const allDemandes = pivotModel?.chargesProjet?.demandes || [];
+  const itemHasAnyDemand = (item) => allDemandes.some(d => {
+    const k = d.scope === "transverse" ? "transverse" : makeChantierKey(d.phase, d.chantierTitle);
+    return k === item.key;
+  });
+
+  const milestonesInCatalog = yearCatalog.filter(isMilestoneItem);
+  const msCountEl = $("milestonesCount");
+  if(msCountEl) msCountEl.textContent = String(milestonesInCatalog.length);
+  const msWrap = $("milestoneToggleWrap");
+  if(msWrap) msWrap.style.display = milestonesInCatalog.length > 0 ? "inline-flex" : "none";
+
+  // Garde-fou : si un jalon porte déjà des sollicitations saisies, il reste visible même si la case est cochée
+  const visibleCatalog = hideMilestones
+    ? yearCatalog.filter(item => !isMilestoneItem(item) || itemHasAnyDemand(item))
+    : yearCatalog;
 
   let bodyHtml = "";
   let lastPhase = null;
 
-  catalog.forEach(item => {
+  visibleCatalog.forEach(item => {
     if(item.phase !== lastPhase){
       lastPhase = item.phase;
       bodyHtml += `
         <tr class="phase-row">
-          <td colspan="6">
+          <td colspan="${visiblePoles.length + 2}">
             <span class="phase-dot" style="background:${escapeHtml(item.phaseColor)}; border-color:${escapeHtml(item.phaseAccent)};"></span>
             ${escapeHtml(item.phase)}
             ${item.orphanedFromFdr ? `<span class="date-warn-badge">Hors Feuille de route</span>` : ""}
@@ -1771,7 +2456,7 @@ function renderMatrix(catalog){
     }
 
     let rowTotal = 0;
-    const poleCells = POLES.map(p => {
+    const poleCells = visiblePoles.map(p => {
       const list = getDemandesForCell(item.key, p.code);
       if(list.length === 0){
         return `
@@ -1783,8 +2468,9 @@ function renderMatrix(catalog){
         `;
       }
 
-      const sumEff = round1(list.reduce((s, d) => s + getEffectiveDays(d), 0));
-      const sumDem = round1(list.reduce((s, d) => s + safeNum(d.joursDemandes), 0));
+      const sumEff = round1(list.reduce((s, d) => s + getEffectiveDaysForYear(d, activeYearFilter), 0));
+      const sumDem = round1(list.reduce((s, d) => s + getDemandedDaysForYear(d, activeYearFilter), 0));
+      const isProratedCell = isYear && list.some(d => getSpanningYears(d.start, d.end).length > 1);
       rowTotal = round1(rowTotal + sumEff);
       poleTotals[p.code] = round1(poleTotals[p.code] + sumEff);
 
@@ -1806,7 +2492,8 @@ function renderMatrix(catalog){
 
       const compPreview = list.map(d => d.competence || getActorLabel(pivotModel, d.actorId)).filter(Boolean).join(", ");
       const stIcon = isZeroVerified ? "✓" : (anyRefuse ? "⛔" : allAccorde ? "✅" : anyDemande ? "📤" : "📝");
-      const subTxt = compPreview || (list.length > 1 ? `${list.length} lignes` : STATUT_META[list[0].statut].label);
+      const baseSub = compPreview || (list.length > 1 ? `${list.length} lignes` : STATUT_META[list[0].statut].label);
+      const subTxt = isProratedCell ? `Part ${activeYearFilter} · ${baseSub}` : baseSub;
 
       return `
         <td class="pole-col">
@@ -1820,17 +2507,18 @@ function renderMatrix(catalog){
 
     grandTotal = round1(grandTotal + rowTotal);
 
+    const isJalon = isMilestoneItem(item);
     const hasValidDates = parseIsoDate(item.start) && parseIsoDate(item.end);
     const datesHtml = hasValidDates
-      ? (item.start === item.end ? `Jalon le ${toFR(item.start)}` : `${toFR(item.start)} ➔ ${toFR(item.end)}`)
+      ? (isJalon ? `Date jalon : ${toFR(item.start)}` : `${toFR(item.start)} ➔ ${toFR(item.end)}`)
       : `<span class="date-warn-badge">⚠️ Sans dates</span>`;
+    const rowCls = item.scope === "transverse" ? "transverse-row" : (isJalon ? "jalon-row" : "");
 
     bodyHtml += `
-      <tr class="${item.scope === "transverse" ? "transverse-row" : ""}">
+      <tr class="${rowCls}">
         <td>
           <div class="chantier-title">
-            ${item.scope === "transverse" ? "🧭 " : ""}${escapeHtml(item.title)}
-            ${item.isKey ? `<span class="key-star" title="Chantier clé Feuille de route">★</span>` : ""}
+            ${item.scope === "transverse" ? "🧭 " : ""}${isJalon ? `<span class="jalon-badge" title="Jalon ponctuel (1 jour) issu de la Feuille de route">◆ JALON</span>` : ""}${escapeHtml(item.title)}${item.isKey ? `<span class="key-badge" title="Élément clé dans la Feuille de route">★ Clé</span>` : ""}
           </div>
           <div class="chantier-dates mono">${datesHtml}</div>
         </td>
@@ -1840,20 +2528,25 @@ function renderMatrix(catalog){
     `;
   });
 
+  if(visibleCatalog.length === 0){
+    $("matrixContainer").innerHTML = `<div style="padding:20px; text-align:center; color:var(--muted);">Aucun chantier ne couvre l'exercice ${escapeHtml(activeYearFilter)}.</div>`;
+    return;
+  }
+
   $("matrixContainer").innerHTML = `
     <table class="matrix-table">
       <thead>
         <tr>
           <th style="min-width:260px;">Chantier / Période</th>
-          ${POLES.map(p => `<th class="pole-col">${p.icon} ${p.code}</th>`).join("")}
-          <th style="text-align:right; min-width:85px;">Total</th>
+          ${visiblePoles.map(p => `<th class="pole-col">${p.icon} ${p.code}</th>`).join("")}
+          <th style="text-align:right; min-width:85px;">${isYear ? "Total " + escapeHtml(activeYearFilter) : "Total"}</th>
         </tr>
       </thead>
       <tbody>${bodyHtml}</tbody>
       <tfoot>
         <tr>
-          <td>Σ TOTAL CONSOLIDÉ (retenu)</td>
-          ${POLES.map(p => `<td class="pole-col mono">${fmtJ(poleTotals[p.code])}</td>`).join("")}
+          <td>Σ TOTAL CONSOLIDÉ ${isYear ? "(" + escapeHtml(activeYearFilter) + ")" : "(retenu)"}</td>
+          ${visiblePoles.map(p => `<td class="pole-col mono">${fmtJ(poleTotals[p.code])}</td>`).join("")}
           <td class="mono" style="text-align:right;">${fmtJ(grandTotal)}</td>
         </tr>
       </tfoot>
@@ -1867,25 +2560,112 @@ function renderMatrix(catalog){
   });
 }
 
+function updateBulkBar(visibleIds){
+  const visibleSet = new Set(visibleIds || []);
+  // Nettoyer la sélection des lignes qui ne sont plus visibles/existantes
+  Array.from(selectedDemandIds).forEach(id => {
+    if(!visibleSet.has(id)) selectedDemandIds.delete(id);
+  });
+
+  const bar = $("bulkActionBar");
+  const count = selectedDemandIds.size;
+  if(bar){
+    bar.classList.toggle("visible", count > 0);
+    $("bulkSelectedCount").textContent = String(count);
+  }
+  const chkAll = $("chkAllList");
+  if(chkAll){
+    chkAll.checked = visibleIds.length > 0 && count === visibleIds.length;
+    chkAll.indeterminate = count > 0 && count < visibleIds.length;
+  }
+}
+
+function applyBulkStatus(targetStatus){
+  if(!pivotModel || selectedDemandIds.size === 0) return;
+  const list = pivotModel.chargesProjet.demandes || [];
+  let changed = 0;
+  list.forEach(d => {
+    if(!selectedDemandIds.has(d.id)) return;
+    d.statut = targetStatus;
+    if(targetStatus === "accorde" && (d.joursAccordes === null || d.joursAccordes === "")){
+      d.joursAccordes = d.joursDemandes;
+    }
+    changed++;
+  });
+  if(changed > 0){
+    selectedDemandIds.clear();
+    recalcTeamsFromDemandes(pivotModel);
+    saveProjectPivot(pivotModel);
+    renderAll();
+    const stLbl = STATUT_META[targetStatus]?.label || targetStatus;
+    toast(`${changed} sollicitation(s) passée(s) à ${stLbl} ✅`, "#1BAE70");
+  }
+}
+
+function submitAllDrafts(){
+  if(!pivotModel) return;
+  const drafts = (pivotModel.chargesProjet.demandes || []).filter(d => d.statut === "brouillon");
+  if(drafts.length === 0) return;
+  if(!confirm(`Passer les ${drafts.length} sollicitation(s) en Brouillon vers le statut "📤 Demandé" ?`)) return;
+  drafts.forEach(d => { d.statut = "demande"; });
+  recalcTeamsFromDemandes(pivotModel);
+  saveProjectPivot(pivotModel);
+  renderAll();
+  toast(`${drafts.length} brouillon(s) soumis aux pôles DNSI 📤`, "#1BAE70");
+}
+
+function updateInlineStatus(demandId, newStatus){
+  if(!pivotModel) return;
+  const d = (pivotModel.chargesProjet.demandes || []).find(x => x.id === demandId);
+  if(!d || !STATUT_META[newStatus]) return;
+  d.statut = newStatus;
+  if(newStatus === "accorde" && (d.joursAccordes === null || d.joursAccordes === "")){
+    d.joursAccordes = d.joursDemandes;
+  }
+  recalcTeamsFromDemandes(pivotModel);
+  saveProjectPivot(pivotModel);
+  renderAll();
+  toast(`${d.id} ➔ ${STATUT_META[newStatus].label}`, "#1BAE70");
+}
+
 function renderList(catalog){
-  const demandes = (pivotModel?.chargesProjet?.demandes || []).filter(d =>
-    activeStatutFilter === "all" || d.statut === activeStatutFilter
-  );
+  const isYear = activeYearFilter !== "all";
+  const demandes = (pivotModel?.chargesProjet?.demandes || []).filter(d => {
+    if(activeStatutFilter !== "all" && d.statut !== activeStatutFilter) return false;
+    if(activePoleFilter !== "all" && d.pole !== activePoleFilter) return false;
+    if(isYear && !demandTouchesYear(d, activeYearFilter)) return false;
+    return true;
+  });
+
+  const visibleIds = demandes.map(d => d.id);
 
   if(demandes.length === 0){
-    $("listContainer").innerHTML = `<div style="padding:20px; text-align:center; color:var(--muted);">Aucune sollicitation ne correspond au filtre actuel.</div>`;
+    updateBulkBar([]);
+    $("listContainer").innerHTML = `<div style="padding:20px; text-align:center; color:var(--muted);">Aucune sollicitation ne correspond aux filtres actuels.</div>`;
     return;
   }
 
   const rows = demandes.map(d => {
     const pMeta = POLES.find(p => p.code === d.pole) || POLES[0];
     const st = STATUT_META[d.statut] || STATUT_META.brouillon;
-    const eff = getEffectiveDays(d);
+    const isMultiYear = getSpanningYears(d.start, d.end).length > 1;
+    const ratio = getDemandYearRatio(d, activeYearFilter);
+
+    const demVal = isYear ? round1(safeNum(d.joursDemandes) * ratio) : safeNum(d.joursDemandes);
+    const hasAcc = d.joursAccordes !== null && d.joursAccordes !== "";
+    const accVal = hasAcc ? (isYear ? round1(safeNum(d.joursAccordes) * ratio) : safeNum(d.joursAccordes)) : null;
+    const effVal = getEffectiveDaysForYear(d, activeYearFilter);
+
     const actorLbl = getActorLabel(pivotModel, d.actorId);
-    const accTxt = (d.joursAccordes !== null && d.joursAccordes !== "") ? fmtJ(d.joursAccordes) : "—";
+    const accTxt = accVal !== null ? fmtJ(accVal) : "—";
+    const checked = selectedDemandIds.has(d.id) ? "checked" : "";
+    const prorataHint = (isYear && isMultiYear) ? `<span class="prorata-sub">sur ${fmtJ(getEffectiveDays(d))} tot.</span>` : "";
 
     return `
       <tr>
+        <td class="chk-col no-print">
+          <input type="checkbox" class="row-chk" data-select-id="${escapeHtml(d.id)}" ${checked} aria-label="Sélectionner ${escapeHtml(d.id)}" />
+        </td>
         <td class="mono" style="font-weight:800;">${escapeHtml(d.id)}</td>
         <td>
           <div style="font-weight:800;">${escapeHtml(d.chantierTitle)}</div>
@@ -1897,10 +2677,18 @@ function renderList(catalog){
           <div>${escapeHtml(d.competence || "—")}</div>
           ${actorLbl ? `<div style="font-size:11px; color:var(--muted);">👤 ${escapeHtml(actorLbl)}</div>` : ""}
         </td>
-        <td class="mono" style="text-align:right; font-weight:800;">${fmtJ(d.joursDemandes)}</td>
+        <td class="mono" style="text-align:right; font-weight:800;">${fmtJ(demVal)}</td>
         <td class="mono" style="text-align:right; font-weight:900; color:${d.statut === "refuse" ? "var(--bad)" : "var(--ok)"};">${accTxt}</td>
-        <td class="mono" style="text-align:right; font-weight:900;">${fmtJ(eff)}</td>
-        <td><span class="badge ${st.cls}">${st.label}</span></td>
+        <td class="mono" style="text-align:right; font-weight:900;">${fmtJ(effVal)}${prorataHint}</td>
+        <td>
+          <select class="inline-status-select ${st.cellCls} no-print" data-inline-statut-id="${escapeHtml(d.id)}" aria-label="Changer le statut de ${escapeHtml(d.id)}">
+            <option value="brouillon" ${d.statut === "brouillon" ? "selected" : ""}>📝 Brouillon</option>
+            <option value="demande"   ${d.statut === "demande"   ? "selected" : ""}>📤 Demandé</option>
+            <option value="accorde"   ${d.statut === "accorde"   ? "selected" : ""}>✅ Accordé</option>
+            <option value="refuse"    ${d.statut === "refuse"    ? "selected" : ""}>⛔ Refusé</option>
+          </select>
+          <span class="badge ${st.cls} print-only">${st.label}</span>
+        </td>
         <td class="no-print" style="text-align:right; white-space:nowrap;">
           <button type="button" class="btn small outline" data-edit-id="${escapeHtml(d.id)}">✏️ Éditer</button>
         </td>
@@ -1912,14 +2700,17 @@ function renderList(catalog){
     <table class="list-table">
       <thead>
         <tr>
+          <th class="chk-col no-print">
+            <input type="checkbox" id="chkAllList" title="Tout sélectionner / désélectionner" aria-label="Tout sélectionner" />
+          </th>
           <th>ID</th>
           <th>Chantier / Phase</th>
           <th>Période</th>
           <th>Pôle</th>
           <th>Compétence / Acteur</th>
-          <th style="text-align:right;">Demandé</th>
-          <th style="text-align:right;">Accordé</th>
-          <th style="text-align:right;">Retenu</th>
+          <th style="text-align:right;">${isYear ? "Dem. " + escapeHtml(activeYearFilter) : "Demandé"}</th>
+          <th style="text-align:right;">${isYear ? "Acc. " + escapeHtml(activeYearFilter) : "Accordé"}</th>
+          <th style="text-align:right;">${isYear ? "Ret. " + escapeHtml(activeYearFilter) : "Retenu"}</th>
           <th>Statut</th>
           <th class="no-print" style="text-align:right;">Action</th>
         </tr>
@@ -1927,6 +2718,35 @@ function renderList(catalog){
       <tbody>${rows}</tbody>
     </table>
   `;
+
+  updateBulkBar(visibleIds);
+
+  const chkAll = $("chkAllList");
+  if(chkAll){
+    chkAll.addEventListener("change", () => {
+      if(chkAll.checked) visibleIds.forEach(id => selectedDemandIds.add(id));
+      else visibleIds.forEach(id => selectedDemandIds.delete(id));
+      $("listContainer").querySelectorAll(".row-chk").forEach(cb => {
+        cb.checked = chkAll.checked;
+      });
+      updateBulkBar(visibleIds);
+    });
+  }
+
+  $("listContainer").querySelectorAll(".row-chk").forEach(cb => {
+    cb.addEventListener("change", () => {
+      const id = cb.getAttribute("data-select-id");
+      if(cb.checked) selectedDemandIds.add(id);
+      else selectedDemandIds.delete(id);
+      updateBulkBar(visibleIds);
+    });
+  });
+
+  $("listContainer").querySelectorAll("[data-inline-statut-id]").forEach(sel => {
+    sel.addEventListener("change", () => {
+      updateInlineStatus(sel.getAttribute("data-inline-statut-id"), sel.value);
+    });
+  });
 
   $("listContainer").querySelectorAll("[data-edit-id]").forEach(btn => {
     btn.addEventListener("click", () => {
@@ -1937,9 +2757,15 @@ function renderList(catalog){
 }
 
 function renderHeatmap(metrics){
-  const months = metrics.months;
+  const isYear = activeYearFilter !== "all";
+  const months = isYear
+    ? (metrics.months || []).filter(ym => ym.startsWith(activeYearFilter + "-"))
+    : (metrics.months || []);
+
   if(!months.length){
-    $("heatmapContainer").innerHTML = `<div style="padding:18px; text-align:center; color:var(--muted);">Saisis au moins une sollicitation datée (&gt; 0 j) pour afficher la projection mensuelle par pôle.</div>`;
+    $("heatmapContainer").innerHTML = isYear
+      ? `<div style="padding:18px; text-align:center; color:var(--muted);">Aucune sollicitation datée sur l'exercice ${escapeHtml(activeYearFilter)}.</div>`
+      : `<div style="padding:18px; text-align:center; color:var(--muted);">Saisis au moins une sollicitation datée (&gt; 0 j) pour afficher la projection mensuelle par pôle.</div>`;
     return;
   }
 
@@ -2072,6 +2898,106 @@ function loadDemandIntoForm(d, catalog){
 
   $("btnModalDelete").style.display = d ? "inline-flex" : "none";
   $("modalTitle").textContent = d ? `Modifier la sollicitation (${d.id})` : "Nouvelle sollicitation DNSI";
+  updateSplitYearBanner();
+}
+
+function updateSplitYearBanner(){
+  const banner = $("splitYearBanner");
+  if(!banner) return;
+  const start = $("mStart").value;
+  const end = $("mEnd").value || start;
+  const years = getSpanningYears(start, end);
+  if(years.length < 2){
+    banner.classList.remove("visible");
+    return;
+  }
+  const wd = getDateRangeWorkdaysByYear(start, end);
+  const weights = years.map(y => wd.byYear[String(y)] || 0);
+  const rawDem = $("mJoursDem").value;
+  let preview = "";
+  if(rawDem !== "" && Number(rawDem) > 0){
+    const parts = splitAmountProportionally(Number(rawDem), weights);
+    preview = " (" + years.map((y, i) => `${y} : ~${fmtJ(parts[i])}`).join(" · ") + ")";
+  }
+  $("splitYearText").innerHTML = `✂️ Cette ligne couvre <b>${years.join(" et ")}</b>${preview}. Tu peux la scinder en ${years.length} lignes annuelles pour ajuster chaque exercice librement.`;
+  banner.classList.add("visible");
+}
+
+function splitModalDemandByYear(){
+  if(!pivotModel) return;
+  const catalog = getChantierCatalog(pivotModel);
+  const scopeKey = $("mScopeTarget").value;
+  const catItem = catalog.find(c => c.key === scopeKey) || catalog[0];
+
+  const pole = $("mPole").value;
+  const start = $("mStart").value;
+  const end = $("mEnd").value || start;
+  const years = getSpanningYears(start, end);
+  if(years.length < 2){
+    alert("Cette sollicitation ne couvre qu'une seule année.");
+    return;
+  }
+
+  const rawDem = $("mJoursDem").value;
+  const statut = $("mStatut").value;
+  const rawAcc = $("mJoursAcc").value;
+  if(rawDem === "" || Number(rawDem) < 0 || !Number.isFinite(Number(rawDem))){
+    alert("Merci de saisir un nombre de jours demandés valide (0 ou plus) avant de scinder.");
+    return;
+  }
+
+  const wd = getDateRangeWorkdaysByYear(start, end);
+  const weights = years.map(y => wd.byYear[String(y)] || 0);
+  const demParts = splitAmountProportionally(Number(rawDem), weights);
+
+  const hasAcc = rawAcc !== "" && Number.isFinite(Number(rawAcc));
+  const accParts = hasAcc
+    ? splitAmountProportionally(Number(rawAcc), weights)
+    : (statut === "accorde" ? demParts.slice() : years.map(() => null));
+
+  const actorId = $("mActor").value || "";
+  const competence = ($("mCompetence").value || "").trim();
+  const comment = ($("mComment").value || "").trim();
+
+  const list = pivotModel.chargesProjet.demandes;
+  const editIdx = editingDemandId ? list.findIndex(x => x.id === editingDemandId) : -1;
+  if(editIdx >= 0){
+    list.splice(editIdx, 1);
+  }
+
+  const created = [];
+  years.forEach((y, i) => {
+    const sliceStart = (i === 0) ? start : `${y}-01-01`;
+    const sliceEnd   = (i === years.length - 1) ? end : `${y}-12-31`;
+    const newId = (i === 0 && editingDemandId) ? editingDemandId : nextDemandId(list);
+    const rec = {
+      id: newId,
+      scope: catItem.scope,
+      phase: catItem.phase,
+      chantierTitle: catItem.title,
+      start: sliceStart,
+      end: sliceEnd,
+      pole,
+      actorId,
+      competence,
+      joursDemandes: demParts[i],
+      joursAccordes: accParts[i],
+      statut,
+      comment
+    };
+    list.push(rec);
+    created.push(rec);
+  });
+
+  recalcTeamsFromDemandes(pivotModel);
+  saveProjectPivot(pivotModel);
+  renderAll();
+
+  // Garde la modale ouverte sur la 1re tranche annuelle avec toutes les tranches visibles au-dessus
+  currentCellContext = { scopeKey, pole };
+  loadDemandIntoForm(created[0], catalog);
+  renderExistingInCell(scopeKey, pole, catalog);
+  toast(`Ligne scindée en ${created.length} périodes annuelles (${years.join(" / ")}) ✂️`, "#2563eb");
 }
 
 function renderExistingInCell(scopeKey, poleCode, catalog){
@@ -2092,7 +3018,7 @@ function renderExistingInCell(scopeKey, poleCode, catalog){
     const isSel = d.id === editingDemandId;
     return `
       <div class="existing-chip ${isSel ? "selected" : ""}" data-pick-id="${escapeHtml(d.id)}">
-        <span><b>${escapeHtml(d.id)}</b> · ${escapeHtml(d.competence || "Sollicitation générale")} (${fmtJ(getEffectiveDays(d))})</span>
+        <span><b>${escapeHtml(d.id)}</b> · <span class="mono" style="font-size:11px; color:var(--muted);">${toFR(d.start)} ➔ ${toFR(d.end)}</span> · ${escapeHtml(d.competence || "Sollicitation générale")} (<b>${fmtJ(getEffectiveDays(d))}</b>)</span>
         <span class="badge ${st.cls}">${st.label}</span>
       </div>
     `;
@@ -2246,6 +3172,7 @@ function resyncDatesFromFdr(){
   });
 
   if(updated > 0){
+    recalcTeamsFromDemandes(pivotModel);
     saveProjectPivot(pivotModel);
     renderAll();
     toast(`${updated} ligne(s) resynchronisée(s) avec la Feuille de route 📅`, "#1BAE70");
@@ -2394,35 +3321,74 @@ document.addEventListener("DOMContentLoaded", () => {
   $("tabMatrix").addEventListener("click", () => {
     activeView = "matrix";
     $("tabMatrix").classList.add("active");
+    $("tabMatrix").setAttribute("aria-selected", "true");
     $("tabList").classList.remove("active");
+    $("tabList").setAttribute("aria-selected", "false");
     $("viewMatrix").style.display = "block";
     $("viewList").style.display = "none";
   });
   $("tabList").addEventListener("click", () => {
     activeView = "list";
     $("tabList").classList.add("active");
+    $("tabList").setAttribute("aria-selected", "true");
     $("tabMatrix").classList.remove("active");
+    $("tabMatrix").setAttribute("aria-selected", "false");
     $("viewMatrix").style.display = "none";
     $("viewList").style.display = "block";
   });
-  $("filterStatut").addEventListener("change", e => {
-    activeStatutFilter = e.target.value;
+  $("filterYear").addEventListener("change", e => {
+    activeYearFilter = e.target.value;
+    if(pivotModel) renderAll();
+  });
+  $("filterPole").addEventListener("change", e => {
+    activePoleFilter = e.target.value;
     if(pivotModel){
+      updateDemandsTabCount();
       const cat = getChantierCatalog(pivotModel);
       renderMatrix(cat);
       renderList(cat);
     }
   });
+  $("filterStatut").addEventListener("change", e => {
+    activeStatutFilter = e.target.value;
+    if(pivotModel){
+      updateDemandsTabCount();
+      const cat = getChantierCatalog(pivotModel);
+      renderMatrix(cat);
+      renderList(cat);
+    }
+  });
+  $("chkHideMilestones").addEventListener("change", e => {
+    hideMilestones = !!e.target.checked;
+    if(pivotModel){
+      renderMatrix(getChantierCatalog(pivotModel));
+    }
+  });
 
-  // Modale : changement de chantier => pré-remplit les dates automatiquement
+  // Raccourci 1 clic : soumettre tous les brouillons + actions groupées
+  $("btnSubmitAllDrafts").addEventListener("click", submitAllDrafts);
+  document.querySelectorAll("[data-bulk-status]").forEach(btn => {
+    btn.addEventListener("click", () => applyBulkStatus(btn.getAttribute("data-bulk-status")));
+  });
+  $("btnBulkClear").addEventListener("click", () => {
+    selectedDemandIds.clear();
+    if(pivotModel) renderList(getChantierCatalog(pivotModel));
+  });
+
+  // Modale : changement de chantier / dates / jours => maj bandeau Scinder par année
   $("mScopeTarget").addEventListener("change", () => {
     const cat = getChantierCatalog(pivotModel);
     const item = cat.find(c => c.key === $("mScopeTarget").value);
     if(item){
       $("mStart").value = item.start || "";
       $("mEnd").value = item.end || item.start || "";
+      updateSplitYearBanner();
     }
   });
+  ["mStart", "mEnd", "mJoursDem"].forEach(id => {
+    $(id).addEventListener("input", updateSplitYearBanner);
+  });
+  $("btnModalSplitYear").addEventListener("click", splitModalDemandByYear);
   // Modale : passage à "Accordé" => pré-remplit joursAccordes avec joursDemandes si vide
   $("mStatut").addEventListener("change", () => {
     if($("mStatut").value === "accorde" && $("mJoursAcc").value === "" && $("mJoursDem").value !== ""){
@@ -2444,8 +3410,96 @@ document.addEventListener("DOMContentLoaded", () => {
   $("demandModal").addEventListener("click", e => {
     if(e.target === $("demandModal")) closeModal();
   });
+  // Tiroir Guide rapide (replié par défaut)
+  const toggleGuide = (forceState) => {
+    const sec = $("quickGuideSection");
+    const btn = $("btnToggleGuide");
+    if(!sec || !btn) return;
+    const isOpen = (typeof forceState === "boolean") ? forceState : (sec.style.display === "none");
+    sec.style.display = isOpen ? "block" : "none";
+    btn.setAttribute("aria-expanded", String(isOpen));
+    btn.textContent = isOpen ? "❓ Masquer le guide" : "❓ Guide rapide";
+  };
+  $("btnToggleGuide").addEventListener("click", () => toggleGuide());
+  $("btnCloseGuide").addEventListener("click", () => toggleGuide(false));
+
+  // Popover d'aide interactif ⓘ (survol PC + clic/tap tactile, anti-débordement écran)
+  let activeTipBtn = null;
+  let tipPinned = false;
+  const pop = $("helpPopover");
+
+  function hideHelpPopover(){
+    if(activeTipBtn) activeTipBtn.classList.remove("open");
+    activeTipBtn = null;
+    tipPinned = false;
+    pop.classList.remove("visible");
+    pop.setAttribute("aria-hidden", "true");
+  }
+
+  function showHelpPopover(btn, pinned=false){
+    const title = btn.getAttribute("data-tip-title") || "Aide";
+    const body  = btn.getAttribute("data-tip") || "";
+    if(!body) return;
+    if(activeTipBtn && activeTipBtn !== btn) activeTipBtn.classList.remove("open");
+    activeTipBtn = btn;
+    tipPinned = pinned;
+    btn.classList.add("open");
+
+    $("hpTitle").textContent = title;
+    $("hpBody").textContent  = body;
+    pop.classList.add("visible");
+    pop.setAttribute("aria-hidden", "false");
+
+    // Positionnement sûr dans les limites du viewport
+    const rect = btn.getBoundingClientRect();
+    const popRect = pop.getBoundingClientRect();
+    const pad = 10;
+    let left = rect.left + (rect.width / 2) - (popRect.width / 2);
+    left = Math.max(pad, Math.min(window.innerWidth - popRect.width - pad, left));
+    let top = rect.bottom + 8;
+    if(top + popRect.height > window.innerHeight - pad){
+      top = Math.max(pad, rect.top - popRect.height - 8);
+    }
+    pop.style.left = `${Math.round(left)}px`;
+    pop.style.top  = `${Math.round(top)}px`;
+  }
+
+  document.querySelectorAll(".help-tip").forEach(btn => {
+    btn.addEventListener("mouseenter", () => {
+      if(!tipPinned) showHelpPopover(btn, false);
+    });
+    btn.addEventListener("mouseleave", () => {
+      if(!tipPinned) hideHelpPopover();
+    });
+    btn.addEventListener("click", e => {
+      e.preventDefault();
+      e.stopPropagation();
+      if(activeTipBtn === btn && tipPinned) hideHelpPopover();
+      else showHelpPopover(btn, true);
+    });
+    btn.addEventListener("keydown", e => {
+      if(e.key === "Enter" || e.key === " "){
+        e.preventDefault();
+        e.stopPropagation();
+        if(activeTipBtn === btn && tipPinned) hideHelpPopover();
+        else showHelpPopover(btn, true);
+      }
+    });
+  });
+
+  document.addEventListener("click", e => {
+    if(activeTipBtn && !pop.contains(e.target) && !activeTipBtn.contains(e.target)){
+      hideHelpPopover();
+    }
+  });
+  window.addEventListener("scroll", () => { if(activeTipBtn) hideHelpPopover(); }, { passive: true });
+  window.addEventListener("resize", () => { if(activeTipBtn) hideHelpPopover(); });
+
   document.addEventListener("keydown", e => {
-    if(e.key === "Escape" && $("demandModal").classList.contains("open")) closeModal();
+    if(e.key === "Escape"){
+      if(activeTipBtn) hideHelpPopover();
+      if($("demandModal").classList.contains("open")) closeModal();
+    }
   });
 });
 </script>
