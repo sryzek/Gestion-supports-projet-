@@ -4,7 +4,7 @@
 <link rel="icon" type="image/png" href="./icon.png" />
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Fiche projet — V1.16 (SENTINELLE)</title>
+<title>Fiche projet — V1.19 (SENTINELLE)</title>
 <link rel="manifest" href="./manifest.json" />
 <link rel="icon" type="image/png" href="./icon.png" />
 <link rel="apple-touch-icon" href="./icon.png" />
@@ -430,6 +430,60 @@ ul li{margin-bottom:1px;}
   padding:5px;
   background:#fff;
 }
+/* Bandeau Jalons & dates clés au-dessus du Gantt (V1.19) */
+.milestones-strip{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:5px 7px;
+  padding:6px 8px;
+  margin-bottom:6px;
+  background:#fff8f8;
+  border:1px solid #fecdd3;
+  border-left:4px solid #B30000;
+  border-radius:10px;
+}
+.ms-strip-title{
+  font-size:10.5px;
+  font-weight:900;
+  text-transform:uppercase;
+  letter-spacing:.4px;
+  color:#9f1239;
+  margin-right:4px;
+  white-space:nowrap;
+}
+.ms-chip{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  padding:2px 8px;
+  border-radius:999px;
+  font-size:11px;
+  background:#fff;
+  border:1px solid #e2e8f0;
+  color:#111827;
+  box-shadow:0 1px 2px rgba(15,23,42,.06);
+}
+.ms-chip.ms-jalon{
+  border-color:#fda4af;
+  background:#fff1f2;
+  color:#881337;
+}
+.ms-chip.ms-key{
+  border-color:#fcd34d;
+  background:#fffbeb;
+  color:#92400e;
+}
+.ms-chip .ms-date{
+  font-weight:800;
+  font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size:10.5px;
+}
+.ms-chip .ms-star{
+  color:#d97706;
+  font-weight:900;
+}
+
 .gantt-wrap{
   overflow:auto;
   border-radius:14px;
@@ -739,7 +793,11 @@ canvas#projectGantt{
   .timeline-card { padding: 6px !important; border: 1px solid var(--border) !important; }
   .gantt-wrap { padding: 0 !important; border: none !important; background: #fff !important; overflow: hidden !important; }
   
-  canvas#projectGantt { width: 100% !important; max-height: 125mm !important; object-fit: contain !important; }
+  .milestones-strip { padding: 4px 7px !important; margin-bottom: 4px !important; gap: 3px 5px !important; border-radius: 7px !important; }
+  .ms-strip-title { font-size: 9.5px !important; }
+  .ms-chip { padding: 1px 6px !important; font-size: 9.5px !important; box-shadow: none !important; }
+  .ms-chip .ms-date { font-size: 9px !important; }
+  canvas#projectGantt { width: 100% !important; max-height: 112mm !important; object-fit: contain !important; }
 
   .legend { font-size: 11px !important; margin-top: 6px !important; gap: 8px !important; justify-content: center !important; }
   .legend-color { width: 12px !important; height: 8px !important; border: 1px solid #ccc !important; }
@@ -804,7 +862,7 @@ input:checked + .slider:before { transform: translateX(18px); }
             <span data-text="Phase_projet" data-ph="&lt;Phase du projet&gt;" class="ghost"></span>
           </div>
         </div>
-        <div class="ver">V1.16 (SENTINELLE)</div>
+        <div class="ver">V1.19 (SENTINELLE)</div>
       </div>
     </div>
 
@@ -827,7 +885,7 @@ input:checked + .slider:before { transform: translateX(18px); }
     </div>
     
     <div class="help">
-      Workflow recommandé : <b>1) Présentation du projet (ici)</b> → <b>2) Feuille de route</b> (chantiers) → <b>3) Ressources DNSI</b> (sollicitations datées) → <b>4) Fiche météo</b> (tendance & actions).
+      Workflow recommandé : <b>1) Présentation du projet (ici)</b> → <b>2) Feuille de route</b> (chantiers) → <b>3) RACI</b> (qui fait quoi) → <b>4) Ressources DNSI</b> (sollicitations datées) → <b>5) Fiche météo</b> (tendance & actions).
     </div>
 
     <div class="section support-section">
@@ -838,12 +896,12 @@ input:checked + .slider:before { transform: translateX(18px); }
             📅 Feuille de route
           </button>
           <span class="support-arrow">➜</span>
-          <button class="support-chip" onclick="openRessources()">
-            👥 Ressources DNSI
-          </button>
-          <span class="support-arrow">➜</span>
           <button class="support-chip" onclick="openRaci()">
             🧩 RACI
+          </button>
+          <span class="support-arrow">➜</span>
+          <button class="support-chip" onclick="openRessources()">
+            👥 Ressources DNSI
           </button>
           <span class="support-arrow">➜</span>
           <button class="support-chip" onclick="openPlanningDetaille()">
@@ -862,7 +920,7 @@ input:checked + .slider:before { transform: translateX(18px); }
     </div>
   </div> 
 
-  <div class="page-ver">V1.16</div>
+  <div class="page-ver">V1.19</div>
 
   <div class="section">
     <div class="box">
@@ -1034,6 +1092,7 @@ input:checked + .slider:before { transform: translateX(18px); }
     <div class="box">
       <div class="sect">PLANNING</div>
       <div class="timeline-card">
+        <div id="milestonesStrip" class="milestones-strip" style="display:none;"></div>
         <div id="ganttContainer"></div>
       </div>
       <div class="info">
@@ -1216,7 +1275,7 @@ input:checked + .slider:before { transform: translateX(18px); }
 </div>
 
 <script>
-const APP_VERSION = "V1.16";
+const APP_VERSION = "V1.19";
 
 /* Modèle interne */
 let data = {
@@ -1468,16 +1527,20 @@ function syncDataIntoPivot(p){
     p.project.progress.label = data.progress.label || "";
   }
 
-  // Préservation stricte de chargesProjet.demandes[] et initialEnvelope (V1.16)
+  // Préservation stricte de chargesProjet.demandes[], initialEnvelope et byYear (V1.18)
   ensureBudgetChargesProjet();
   const prevDemandes = Array.isArray(p.chargesProjet?.demandes) ? p.chargesProjet.demandes : [];
   const prevEnvelope = p.chargesProjet?.initialEnvelope || null;
+  const prevByYear   = (p.chargesProjet?.byYear && typeof p.chargesProjet.byYear === "object") ? p.chargesProjet.byYear : null;
   p.chargesProjet = JSON.parse(JSON.stringify(data.chargesProjet || {}));
   if((!Array.isArray(p.chargesProjet.demandes) || p.chargesProjet.demandes.length === 0) && prevDemandes.length > 0){
     p.chargesProjet.demandes = prevDemandes;
   }
   if(!p.chargesProjet.initialEnvelope && prevEnvelope){
     p.chargesProjet.initialEnvelope = prevEnvelope;
+  }
+  if((!p.chargesProjet.byYear || Object.keys(p.chargesProjet.byYear).length === 0) && prevByYear && Object.keys(prevByYear).length > 0){
+    p.chargesProjet.byYear = prevByYear;
   }
   p.budget = JSON.parse(JSON.stringify(data.budget || {}));
 
@@ -1860,11 +1923,86 @@ function renderGanttFromPivot(pivot){
   container.appendChild(legend);
 }
 
+function renderMilestonesStrip(pivot){
+  const strip = document.getElementById("milestonesStrip");
+  if(!strip) return;
+  strip.innerHTML = "";
+  strip.style.display = "none";
+  if(!pivot) return;
+
+  const phasesSrc =
+    (pivot.feuilleDeRoute && Array.isArray(pivot.feuilleDeRoute.phases) && pivot.feuilleDeRoute.phases.length)
+      ? pivot.feuilleDeRoute.phases
+      : (Array.isArray(pivot.phases) && pivot.phases.length)
+        ? pivot.phases
+        : [];
+
+  const items = [];
+  const seen = new Set();
+  phasesSrc.forEach(ph => {
+    (ph.tasks || []).forEach(t => {
+      const title = String(t.title || t.label || "").trim();
+      const start = String(t.start || "").slice(0, 10);
+      const end   = String(t.end || t.start || "").slice(0, 10);
+      if(!title || !start) return;
+      const isJalon = (start === end);
+      const isKey   = !!t.isKey;
+      if(!isJalon && !isKey) return;
+      const key = `${title.toLowerCase()}|${start}|${end}`;
+      if(seen.has(key)) return;
+      seen.add(key);
+      items.push({ title, start, end, isJalon, isKey });
+    });
+  });
+
+  if(items.length === 0) return;
+
+  items.sort((a, b) => a.start.localeCompare(b.start) || a.title.localeCompare(b.title));
+
+  const titleEl = document.createElement("span");
+  titleEl.className = "ms-strip-title";
+  titleEl.textContent = "◆ Jalons & dates clés :";
+  strip.appendChild(titleEl);
+
+  items.forEach(it => {
+    const chip = document.createElement("span");
+    chip.className = "ms-chip " + (it.isJalon ? "ms-jalon" : "ms-key");
+
+    const icon = document.createElement("span");
+    icon.textContent = it.isJalon ? "◆" : "★";
+    chip.appendChild(icon);
+
+    const dateSpan = document.createElement("span");
+    dateSpan.className = "ms-date";
+    dateSpan.textContent = it.isJalon ? toFR(it.start) : `${toFR(it.start)} → ${toFR(it.end)}`;
+    chip.appendChild(dateSpan);
+
+    const txt = document.createElement("span");
+    txt.textContent = `· ${it.title}`;
+    chip.appendChild(txt);
+
+    if(it.isJalon && it.isKey){
+      const star = document.createElement("span");
+      star.className = "ms-star";
+      star.textContent = "★";
+      star.title = "Jalon clé";
+      chip.appendChild(star);
+    }
+
+    strip.appendChild(chip);
+  });
+
+  strip.style.display = "flex";
+}
+
 function renderTimeline(){
   const hasOldPhases = pivotModel && Array.isArray(pivotModel.phases) && pivotModel.phases.length > 0;
+  const hasNewPhases = pivotModel && pivotModel.feuilleDeRoute && Array.isArray(pivotModel.feuilleDeRoute.phases) && pivotModel.feuilleDeRoute.phases.length > 0;
   const hasNewActions = pivotModel && pivotModel.feuilleDeRoute && Array.isArray(pivotModel.feuilleDeRoute.actions) && pivotModel.feuilleDeRoute.actions.length > 0;
 
-  if(hasOldPhases || hasNewActions){
+  renderMilestonesStrip(pivotModel);
+
+  if(hasOldPhases || hasNewPhases || hasNewActions){
     renderGanttFromPivot(pivotModel);
   }else{
     const container = document.getElementById("ganttContainer");
@@ -2229,12 +2367,17 @@ function applyPivotToMeteo(pivot){
       }));
     }
     data.chargesProjet.totalEstimated = (pc.totalEstimated != null) ? pc.totalEstimated : (data.chargesProjet.teams||[]).reduce((s,t)=>s+(+t.estimated||0),0);
-    // Préservation des sollicitations datées et de l'enveloppe initiale (V1.16)
+    // Préservation des sollicitations datées, de l'enveloppe initiale et de byYear (V1.18)
     data.chargesProjet.demandes = Array.isArray(pc.demandes) ? JSON.parse(JSON.stringify(pc.demandes)) : [];
     if(pc.initialEnvelope && typeof pc.initialEnvelope === "object"){
       data.chargesProjet.initialEnvelope = JSON.parse(JSON.stringify(pc.initialEnvelope));
     } else if(data.chargesProjet.initialEnvelope){
       delete data.chargesProjet.initialEnvelope;
+    }
+    if(pc.byYear && typeof pc.byYear === "object"){
+      data.chargesProjet.byYear = JSON.parse(JSON.stringify(pc.byYear));
+    } else if(data.chargesProjet.byYear){
+      delete data.chargesProjet.byYear;
     }
   }
 
@@ -2253,9 +2396,10 @@ function saveJson(){
 
     let out;
     if(pivotModel){
-      // Sauvegarder demandes[]/initialEnvelope présents sur le dernier pivot en mémoire avant sync
+      // Sauvegarder demandes[]/initialEnvelope/byYear présents sur le dernier pivot en mémoire avant sync
       const storedDemandes = Array.isArray(pivotModel.chargesProjet?.demandes) ? JSON.parse(JSON.stringify(pivotModel.chargesProjet.demandes)) : [];
       const storedEnvelope = pivotModel.chargesProjet?.initialEnvelope ? JSON.parse(JSON.stringify(pivotModel.chargesProjet.initialEnvelope)) : null;
+      const storedByYear   = (pivotModel.chargesProjet?.byYear && typeof pivotModel.chargesProjet.byYear === "object") ? JSON.parse(JSON.stringify(pivotModel.chargesProjet.byYear)) : null;
 
       syncDataIntoPivot(pivotModel);
       out = JSON.parse(JSON.stringify(pivotModel));
@@ -2312,6 +2456,9 @@ function saveJson(){
       }
       if(!out.chargesProjet.initialEnvelope && storedEnvelope){
         out.chargesProjet.initialEnvelope = storedEnvelope;
+      }
+      if((!out.chargesProjet.byYear || Object.keys(out.chargesProjet.byYear).length === 0) && storedByYear && Object.keys(storedByYear).length > 0){
+        out.chargesProjet.byYear = storedByYear;
       }
 
     }else{
