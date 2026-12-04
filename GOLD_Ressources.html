@@ -4,7 +4,7 @@
 <link rel="icon" type="image/png" href="./icon.png" />
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Demande de Ressources DNSI — V1.5 (GOLD)</title>
+<title>Demande de Ressources DNSI — V1.6 (GOLD)</title>
 <link rel="manifest" href="./manifest.json" />
 <link rel="apple-touch-icon" href="./icon.png" />
 <meta name="theme-color" content="#C00000" />
@@ -539,13 +539,11 @@ table.matrix-table tfoot td{
 }
 .cell-btn.has-val{
   border-style:solid;
-  background:#fff;
+  border-color:#93c5fd;
+  background:#f8fbff;
   color:#0f172a;
 }
-.cell-btn.st-brouillon{border-color:#94a3b8; background:#f8fafc;}
-.cell-btn.st-demande{border-color:#f59e0b; background:#fffbeb;}
-.cell-btn.st-accorde{border-color:#16a34a; background:#f0fdf4;}
-.cell-btn.st-refuse{border-color:#ef4444; background:#fef2f2; color:#991b1b;}
+.cell-btn.st-multi{border-color:#818cf8; background:#eef2ff; color:#1e1b4b;}
 .cell-btn.st-zero{border-style:solid; border-color:#cbd5e1; background:#f8fafc; color:#475569;}
 
 .cell-main{
@@ -575,10 +573,7 @@ table.matrix-table tfoot td{
   background:#fff;
   white-space:nowrap;
 }
-.b-brouillon{background:#f1f5f9; border-color:#cbd5e1; color:#475569;}
-.b-demande{background:#fffbeb; border-color:#fcd34d; color:#b45309;}
-.b-accorde{background:#ecfdf5; border-color:#86efac; color:#166534;}
-.b-refuse{background:#fef2f2; border-color:#fca5a5; color:#991b1b;}
+
 
 .b-etudes{background:rgba(37,99,235,.10); border-color:rgba(37,99,235,.32); color:#1d4ed8;}
 .b-piia{background:rgba(124,58,237,.10); border-color:rgba(124,58,237,.32); color:#6d28d9;}
@@ -915,82 +910,9 @@ table.heat-table tr.heat-total-row td{
 .kpi-card.year-filtered{
   background:linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
 }
-.btn-submit-drafts{
-  background:#fffbeb;
-  color:#b45309;
-  border:1px solid #fcd34d;
-  border-radius:999px;
-  padding:5px 11px;
-  font-size:11.5px;
-  font-weight:800;
-  cursor:pointer;
-  display:none;
-  align-items:center;
-  gap:5px;
-  font-family:inherit;
-  transition:filter .15s ease;
-}
-.btn-submit-drafts:hover{filter:brightness(0.97);}
 
-/* Barre d'actions groupées dans la Liste détaillée */
-.bulk-bar{
-  display:none;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
-  flex-wrap:wrap;
-  background:#0f172a;
-  color:#fff;
-  border-radius:12px;
-  padding:8px 12px;
-  margin-bottom:8px;
-  font-size:12px;
-}
-.bulk-bar.visible{display:flex;}
-.bulk-actions{
-  display:flex;
-  align-items:center;
-  gap:6px;
-  flex-wrap:wrap;
-}
-.bulk-btn{
-  border:1px solid rgba(255,255,255,.22);
-  border-radius:999px;
-  padding:4px 10px;
-  font-size:11.5px;
-  font-weight:800;
-  cursor:pointer;
-  font-family:inherit;
-  background:rgba(255,255,255,.12);
-  color:#fff;
-  display:inline-flex;
-  align-items:center;
-  gap:4px;
-}
-.bulk-btn:hover{background:rgba(255,255,255,.22);}
-.bulk-btn.bb-demande{background:#f59e0b; border-color:#f59e0b; color:#111827;}
-.bulk-btn.bb-accorde{background:#16a34a; border-color:#16a34a; color:#fff;}
-.bulk-btn.bb-refuse{background:#dc2626; border-color:#dc2626; color:#fff;}
 
-/* Menu déroulant statut en ligne dans la Liste détaillée */
-.inline-status-select{
-  border-radius:999px;
-  padding:3px 8px;
-  font-size:11px;
-  font-weight:800;
-  font-family:inherit;
-  cursor:pointer;
-  border:1px solid #cbd5e1;
-  background:#f8fafc;
-  color:#334155;
-}
-.inline-status-select.st-brouillon{background:#f1f5f9; border-color:#cbd5e1; color:#475569;}
-.inline-status-select.st-demande{background:#fffbeb; border-color:#fcd34d; color:#b45309;}
-.inline-status-select.st-accorde{background:#ecfdf5; border-color:#86efac; color:#166534;}
-.inline-status-select.st-refuse{background:#fef2f2; border-color:#fca5a5; color:#991b1b;}
 
-.chk-col{width:30px; text-align:center !important;}
-.chk-col input[type="checkbox"]{width:15px; height:15px; cursor:pointer; accent-color:var(--brand);}
 .print-only{display:none;}
 .prorata-sub{font-size:10px; color:#1d4ed8; font-weight:700; display:block; margin-top:1px;}
 
@@ -1368,10 +1290,7 @@ table.matrix-table thead th{
   box-shadow:0 0 0 3px rgba(37,99,235,.16);
   background:#fff !important;
 }
-.quick-cell.has-val{border-style:solid; background:#fff;}
-.quick-cell.st-brouillon{border-color:#94a3b8; background:#f8fafc;}
-.quick-cell.st-demande{border-color:#f59e0b; background:#fffbeb;}
-.quick-cell.st-accorde{border-color:#16a34a; background:#f0fdf4;}
+.quick-cell.has-val{border-style:solid; border-color:#93c5fd; background:#f8fbff;}
 .quick-cell.st-zero{border-style:solid; border-color:#cbd5e1; background:#f8fafc;}
 
 .qc-input-row{
@@ -1505,12 +1424,12 @@ table.matrix-table thead th{
           <div class="name" id="hdrProjectTitle">&lt;Aucun projet chargé&gt;</div>
           <div class="meta-line" id="hdrMeta">Importez un JSON pivot projet ou ouvrez depuis la Fiche projet</div>
         </div>
-        <div class="ver">V1.5 (GOLD)</div>
+        <div class="ver">V1.6 (GOLD)</div>
       </div>
     </div>
 
     <div class="toolbar no-print">
-      <button type="button" class="btn" id="btnAddDemand" title="Créer directement une demande de jours DNSI (chantier, pôle, compétence, statut) sans chercher sa case dans la matrice">➕ Nouvelle sollicitation</button>
+      <button type="button" class="btn" id="btnAddDemand" title="Créer directement une sollicitation datée (tâche, pôle, compétence, acteur) sans chercher sa case dans la grille">➕ Nouvelle sollicitation</button>
       <button type="button" class="btn secondary" id="btnResyncDates" title="Réaligne automatiquement les dates de tes demandes si tu as déplacé un chantier dans la Feuille de route">📅 Resynchroniser dates FDR</button>
       <button type="button" class="btn secondary" id="btnSaveJson" title="Télécharge le JSON pivot complet (avec chargesProjet.demandes[] et totaux recalculés) prêt pour le PPM">💾 Sauvegarder pivot (.json)</button>
       <button type="button" class="btn secondary" id="btnImportJson" title="Charger un fichier JSON pivot projet (ex. GOLD_Pivot_SIGF.json)">📥 Importer pivot (.json)</button>
@@ -1577,16 +1496,16 @@ table.matrix-table thead th{
         </div>
         <div class="guide-steps">
           <div class="guide-step">
-            <div style="margin-bottom:4px;"><span class="guide-step-num">1</span><b>Saisir vite sur tes tâches Feuille de route</b></div>
-            En mode <b>⚡ Saisie rapide</b>, tape directement tes jours dans chaque case puis appuie sur <b>Tab</b> (ou <b>Entrée</b>) : la <b>barre compte à rebours figée en haut</b> décroît en direct. Clique sur <b>⚙️</b> dans une case pour préciser une compétence, un acteur ou scinder par année.
+            <div style="margin-bottom:4px;"><span class="guide-step-num">1</span><b>Exprimer ton besoin par tâche &amp; pôle</b></div>
+            En mode <b>⚡ Saisie rapide</b>, tape directement tes jours sur les tâches de ta Feuille de route (<b>Tab</b> = pôle suivant, <b>Entrée</b> = ligne suivante, <b>0</b> = pôle vérifié non concerné). La <b>barre compte à rebours figée en haut</b> décroît en direct.
           </div>
           <div class="guide-step">
-            <div style="margin-bottom:4px;"><span class="guide-step-num">2</span><b>Arbitrer en masse &amp; par année</b></div>
-            Passe dans <b>✅ 2. Mes demandes à arbitrer</b> pour voir uniquement les lignes saisies, changer plusieurs statuts d'un coup (cases à cocher ou menus en ligne) ou utilise <b>📤 Soumettre tous les brouillons</b>. Pour une ligne à cheval sur 2 années, clique sur <b>✂️ Scinder par année</b> dans la modale.
+            <div style="margin-bottom:4px;"><span class="guide-step-num">2</span><b>Affiner le détail &amp; scinder par année</b></div>
+            Clique sur <b>⚙️</b> dans une case pour renseigner une compétence, un acteur DNSI pressenti, ajouter une 2<sup>e</sup> ligne ou cliquer sur <b>✂️ Scinder par année</b> si une tâche est à cheval sur deux exercices (ex. 2026 / 2027).
           </div>
           <div class="guide-step">
-            <div style="margin-bottom:4px;"><span class="guide-step-num">3</span><b>Contrôler &amp; alimenter le PPM</b></div>
-            Utilise le <b>sélecteur d'exercice annuel</b> pour isoler 2026 ou 2027, vérifie la <b>Vigie</b> et la <b>Projection mensuelle</b>, puis clique sur <b>💾 Sauvegarder pivot (.json)</b> : <span class="mono">chargesProjet.teams[]</span> et <span class="mono">chargesProjet.byYear</span> sont recalculés automatiquement pour le PPM.
+            <div style="margin-bottom:4px;"><span class="guide-step-num">3</span><b>Alimenter la Gouvernance (PPM)</b></div>
+            Contrôle la répartition annuelle (sélecteur d'exercice, <b>Vigie</b> et <b>Projection mensuelle</b>), puis clique sur <b>💾 Sauvegarder pivot (.json)</b> : ton besoin daté (<span class="mono">teams[]</span> et <span class="mono">byYear</span>) est prêt pour l'arbitrage dans <b>Gouvernance-PMO</b>.
           </div>
         </div>
       </div>
@@ -1597,7 +1516,7 @@ table.matrix-table thead th{
       <div class="kpi-sect-head">
         <div class="sect" style="margin:0;">
           <span>📊 Synthèse des sollicitations par pôle DNSI &amp; par année
-            <button type="button" class="help-tip" data-tip-title="Synthèse par pôle &amp; par année" data-tip="Affiche le total retenu par pôle (jours accordés s'ils sont renseignés, sinon jours demandés ; 0 j si refusé) et son découpage automatique par année (ex. 2026 / 2027) au prorata des jours ouvrés. La synthèse annuelle chargesProjet.byYear est enregistrée automatiquement dans le JSON pivot." aria-label="Aide Synthèse par pôle">i</button>
+            <button type="button" class="help-tip" data-tip-title="Synthèse par pôle &amp; par année" data-tip="Affiche ton besoin total par pôle DNSI et son découpage automatique par année (ex. 2026 / 2027) au prorata des jours ouvrés. La synthèse annuelle chargesProjet.byYear est enregistrée automatiquement dans le JSON pivot pour l'arbitrage dans Gouvernance-PMO." aria-label="Aide Synthèse par pôle">i</button>
           </span>
         </div>
         <div class="year-filter-wrap">
@@ -1639,7 +1558,7 @@ table.matrix-table thead th{
       <div class="box">
         <div class="sect">
           <span>🛡️ Contrôles de cohérence &amp; RACI (Vigie Ressources)
-            <button type="button" class="help-tip" data-tip-title="Vigie Ressources" data-tip="Analyse automatiquement tes demandes : repère les dates manquantes ou décalées avec la Feuille de route, les arbitrages partiels ou en attente, les pôles non évalués et les pôles en Responsable (R) dans le RACI sans charge prévue." aria-label="Aide Vigie Ressources">i</button>
+            <button type="button" class="help-tip" data-tip-title="Vigie Ressources" data-tip="Vérifie automatiquement la qualité de ton chiffrage avant export vers la Gouvernance : dates manquantes ou décalées avec la Feuille de route, pôles non encore évalués et pôles en Responsable (R) dans le RACI sans charge prévue." aria-label="Aide Vigie Ressources">i</button>
           </span>
           <small id="vigieSummary">Analyse automatique</small>
         </div>
@@ -1647,57 +1566,35 @@ table.matrix-table thead th{
       </div>
     </section>
 
-    <!-- 4. SAISIE CHANTIERS × 4 PÔLES (MATRICE + LISTE DÉTAILLÉE) -->
+    <!-- 4. PLAN DE SOLLICITATION UNIQUE (TABLEUR TÂCHES FEUILLE DE ROUTE × 4 PÔLES) -->
     <section class="section">
       <div class="box">
         <div class="view-tabs">
           <div class="sect" style="margin:0;">
             <span>📋 Plan de sollicitation (tâches &amp; jalons issus de la Feuille de route)
-              <button type="button" class="help-tip" data-tip-title="Source des lignes &amp; deux vues" data-tip="Les lignes de ce tableau proviennent directement des phases, tâches et jalons de ta Feuille de route (+ 1 ligne Pilotage &amp; Transverse). Les deux onglets affichent exactement les mêmes sollicitations : l'onglet 1 pour saisir vite, l'onglet 2 pour arbitrer." aria-label="Aide Plan de sollicitation">i</button>
+              <button type="button" class="help-tip" data-tip-title="Plan de sollicitation DNSI" data-tip="Les lignes de ce tableau proviennent directement des phases, tâches et jalons de ta Feuille de route (+ 1 ligne Pilotage &amp; Transverse). Tu y exprimes ton besoin en jours par pôle ; l'arbitrage global se fait ensuite dans Gouvernance-PMO." aria-label="Aide Plan de sollicitation">i</button>
             </span>
           </div>
           <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-            <button type="button" class="btn-submit-drafts no-print" id="btnSubmitAllDrafts" title="Bascule en 1 clic toutes les sollicitations actuellement en Brouillon vers le statut Demandé">
-              📤 Soumettre tous les brouillons (<span id="draftsCount">0</span>)
-            </button>
-            <div class="tab-group no-print" role="tablist">
-              <button type="button" class="tab-btn active" id="tabMatrix" role="tab" aria-selected="true">
-                📝 1. Saisie par chantier
-                <span class="help-tip" role="button" tabindex="0" data-tip-title="1. Saisie par chantier (Plan complet)" data-tip="Affiche tous les chantiers de ta Feuille de route en lignes (même encore vides) et les 4 pôles DNSI en colonnes. Idéal au cadrage pour cliquer sur une case et répartir tes jours ou acter 0 j (pôle vérifié, non concerné)." aria-label="Aide Saisie par chantier">i</span>
-              </button>
-              <button type="button" class="tab-btn" id="tabList" role="tab" aria-selected="false">
-                ✅ 2. Mes demandes à arbitrer <span class="tab-count mono" id="demandsTabCount">0</span>
-                <span class="help-tip" role="button" tabindex="0" data-tip-title="2. Mes demandes à arbitrer (Panier de validation)" data-tip="N'affiche que les lignes que tu as saisies, les unes sous les autres, avec les cases à cocher pour changer plusieurs statuts d'un coup, le statut modifiable en ligne et les 3 colonnes Demandé / Accordé / Retenu." aria-label="Aide Mes demandes à arbitrer">i</span>
-              </button>
-            </div>
+            <span class="badge mono" id="demandsCountBadge" title="Nombre de sollicitations datées enregistrées dans le projet">0 sollicitation</span>
             <div class="no-print" style="display:inline-flex; align-items:center; gap:4px;">
-              <select id="filterPole" class="filter-select" title="Filtrer les deux vues sur un seul pôle DNSI">
+              <select id="filterPole" class="filter-select" title="Filtrer la grille sur un seul pôle DNSI">
                 <option value="all">Tous pôles</option>
                 <option value="ETUDES">📐 ETUDES</option>
                 <option value="PIIA">🔗 PIIA</option>
                 <option value="TIRS">🖥️ TIRS</option>
                 <option value="SSI">🛡️ SSI</option>
               </select>
-              <button type="button" class="help-tip" data-tip-title="Filtre par pôle DNSI" data-tip="Isole un seul pôle (ex. PIIA) dans Saisie par chantier et dans Mes demandes à arbitrer. Très pratique en réunion d'arbitrage avec un responsable de pôle pour cocher et accorder tout un bloc d'un coup." aria-label="Aide Filtre pôle">i</button>
-            </div>
-            <div class="no-print" style="display:inline-flex; align-items:center; gap:4px;">
-              <select id="filterStatut" class="filter-select" title="Filtrer les deux vues par statut d'arbitrage">
-                <option value="all">Tous statuts</option>
-                <option value="brouillon">📝 Brouillon</option>
-                <option value="demande">📤 Demandé</option>
-                <option value="accorde">✅ Accordé</option>
-                <option value="refuse">⛔ Refusé</option>
-              </select>
-              <button type="button" class="help-tip" data-tip-title="Cycle des statuts d'arbitrage" data-tip="Filtre simultanément les deux onglets. Cycle recommandé : 📝 Brouillon (préparation CDP) ➔ 📤 Demandé (soumis au pôle) ➔ ✅ Accordé (validé DNSI : les jours accordés priment dans le total) ou ⛔ Refusé (0 j retenu)." aria-label="Aide Filtre statuts">i</button>
+              <button type="button" class="help-tip" data-tip-title="Filtre par pôle DNSI" data-tip="Isole un seul pôle (ex. PIIA) dans la grille pour relire rapidement toutes tes demandes sur cette équipe." aria-label="Aide Filtre pôle">i</button>
             </div>
           </div>
         </div>
 
-        <!-- VUE 1 : SAISIE PAR CHANTIER -->
+        <!-- VUE UNIQUE TABLEUR -->
         <div id="viewMatrix">
           <div class="matrix-subbar no-print">
             <div style="font-size:11.5px; color:var(--muted);" id="matrixHintText">
-              💡 <b>Mode tableur actif :</b> tape tes jours directement dans les cases (<b>Tab</b> = pôle suivant, <b>Entrée</b> = ligne suivante, <b>0</b> = vérifié non sollicité) et clique sur <b>⚙️</b> pour le détail (compétence, acteur, statut, scission annuelle).
+              💡 <b>Mode tableur actif :</b> tape tes jours directement dans les cases (<b>Tab</b> = pôle suivant, <b>Entrée</b> = ligne suivante, <b>0</b> = vérifié non sollicité) et clique sur <b>⚙️</b> pour le détail (compétence, acteur, dates, scission annuelle).
             </div>
             <div style="display:inline-flex; align-items:center; gap:8px; flex-wrap:wrap;">
               <div style="display:inline-flex; align-items:center; gap:4px;">
@@ -1705,7 +1602,7 @@ table.matrix-table thead th{
                   <input type="checkbox" id="chkFastEntry" checked />
                   <span>⚡ Saisie rapide</span>
                 </label>
-                <button type="button" class="help-tip" data-tip-title="Saisie rapide (façon tableur)" data-tip="Permet de taper tes jours directement dans la grille sans ouvrir de fenêtre à chaque case, tout en voyant la barre compte à rebours décroître en haut. Les cases multi-lignes (ex. scindées 2026/2027) ou arbitrées avec écart restent protégées en ouverture détaillée." aria-label="Aide Saisie rapide">i</button>
+                <button type="button" class="help-tip" data-tip-title="Saisie rapide (façon tableur)" data-tip="Permet de taper tes jours directement dans la grille sans ouvrir de fenêtre à chaque case, tout en voyant la barre compte à rebours décroître en haut. Les cases multi-lignes (ex. scindées 2026/2027) ouvrent la fiche détaillée pour éviter tout écrasement." aria-label="Aide Saisie rapide">i</button>
               </div>
               <div style="display:inline-flex; align-items:center; gap:4px;">
                 <label class="milestone-toggle" id="milestoneToggleWrap" title="Masque les dates ponctuelles d'un jour (jalons) qui ne portent aucune charge pour se concentrer sur les chantiers">
@@ -1717,23 +1614,6 @@ table.matrix-table thead th{
             </div>
           </div>
           <div class="table-wrap matrix-scroll-wrap" id="matrixContainer"></div>
-        </div>
-
-        <!-- VUE LISTE DÉTAILLÉE -->
-        <div id="viewList" style="display:none;">
-          <div class="bulk-bar no-print" id="bulkActionBar">
-            <div>
-              <b>✅ <span id="bulkSelectedCount">0</span> ligne(s) sélectionnée(s)</b> — Passer la sélection à :
-            </div>
-            <div class="bulk-actions">
-              <button type="button" class="bulk-btn bb-demande" data-bulk-status="demande">📤 Demandé</button>
-              <button type="button" class="bulk-btn bb-accorde" data-bulk-status="accorde" title="Passe en Accordé et recopie Jours demandés dans Jours accordés si vide">✅ Accordé</button>
-              <button type="button" class="bulk-btn" data-bulk-status="brouillon">📝 Brouillon</button>
-              <button type="button" class="bulk-btn bb-refuse" data-bulk-status="refuse">⛔ Refusé</button>
-              <button type="button" class="bulk-btn" id="btnBulkClear">✖ Désélectionner</button>
-            </div>
-          </div>
-          <div class="table-wrap" id="listContainer"></div>
         </div>
       </div>
     </section>
@@ -1754,23 +1634,23 @@ table.matrix-table thead th{
   </div>
 </div>
 
-<div class="page-ver">GOLD_Ressources V1.5</div>
+<div class="page-ver">GOLD_Ressources V1.6</div>
 
-<!-- MODAL ÉDITION D'UNE SOLLICITATION -->
+<!-- MODAL ÉDITION DÉTAILLÉE D'UNE SOLLICITATION -->
 <div class="modal-backdrop no-print" id="demandModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
   <div class="modal">
     <div class="modal-head">
       <div>
         <h3 class="modal-title" id="modalTitle">Sollicitation DNSI</h3>
-        <div class="modal-sub" id="modalSub">Saisis le besoin en jours et son statut d'arbitrage.</div>
+        <div class="modal-sub" id="modalSub">Exprime le besoin en jours et précise le contexte (dates, acteur pressenti, compétence).</div>
       </div>
       <button type="button" class="btn small secondary" id="btnModalClose" aria-label="Fermer">✕</button>
     </div>
 
-    <!-- Si plusieurs sollicitations existent déjà sur cette case (ex. 2 compétences TIRS) -->
+    <!-- Si plusieurs sollicitations existent déjà sur cette case (ex. scission 2026/2027 ou 2 compétences) -->
     <div id="existingInCellWrap" style="display:none;">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-top:10px;">
-        <span style="font-size:11.5px; font-weight:800; color:var(--muted);">Sollicitations sur ce chantier / pôle :</span>
+        <span style="font-size:11.5px; font-weight:800; color:var(--muted);">Sollicitations sur cette tâche / pôle :</span>
         <button type="button" class="btn small outline" id="btnAddAnotherInCell">➕ Ajouter une ligne / période</button>
       </div>
       <div class="existing-demands" id="existingInCellList"></div>
@@ -1788,9 +1668,9 @@ table.matrix-table thead th{
       </div>
 
       <div class="field">
-        <label for="mScopeTarget">Chantier (Feuille de route) *</label>
+        <label for="mScopeTarget">Tâche / Jalon (Feuille de route) *</label>
         <select id="mScopeTarget"></select>
-        <div class="hint" id="mDatesHint">Dates calées automatiquement sur le chantier sélectionné.</div>
+        <div class="hint" id="mDatesHint">Dates calées automatiquement sur l'élément sélectionné.</div>
       </div>
 
       <div class="field">
@@ -1809,7 +1689,7 @@ table.matrix-table thead th{
         <button type="button" class="btn small" id="btnModalSplitYear" title="Découpe cette sollicitation en 1 ligne par année civile avec pré-répartition au prorata des jours ouvrés, librement ajustable ensuite">✂️ Scinder par année</button>
       </div>
 
-      <!-- Jauge temps réel : Enveloppe initiale / Déjà saisi / Reste à ventiler (V1.4) -->
+      <!-- Jauge temps réel : Enveloppe initiale / Déjà saisi / Reste à ventiler -->
       <div class="modal-quota-box q-open" id="modalQuotaBox">
         <div class="modal-quota-top">
           <span id="mqTitle">📊 Suivi d'enveloppe du pôle</span>
@@ -1823,27 +1703,11 @@ table.matrix-table thead th{
 
       <div class="field">
         <div class="label-with-action">
-          <label for="mJoursDem">Jours demandés (CDP) *</label>
+          <label for="mJoursDem">Jours demandés *</label>
           <button type="button" class="btn-solde" id="btnFillSolde" title="Injecte en 1 clic le solde restant à ventiler sur ce pôle">⚡ Mettre le solde (<span id="soldeBtnVal">0</span> j)</button>
         </div>
         <input type="number" id="mJoursDem" min="0" step="0.5" placeholder="Ex. 15 (0 = vérifié non sollicité)" />
         <div class="hint">Saisis <b>0</b> pour acter « pôle vérifié, non concerné ».</div>
-      </div>
-
-      <div class="field">
-        <label for="mStatut">Statut d'arbitrage DNSI</label>
-        <select id="mStatut">
-          <option value="brouillon">📝 Brouillon (CDP)</option>
-          <option value="demande">📤 Demandé (soumis au pôle)</option>
-          <option value="accorde">✅ Accordé / Arbitré</option>
-          <option value="refuse">⛔ Refusé / Reporté</option>
-        </select>
-      </div>
-
-      <div class="field">
-        <label for="mJoursAcc">Jours accordés (DNSI)</label>
-        <input type="number" id="mJoursAcc" min="0" step="0.5" placeholder="Laisser vide si non arbitré" />
-        <div class="hint">Si renseigné, ce chiffre prime dans le total consolidé <span class="mono">chargesProjet</span>.</div>
       </div>
 
       <div class="field">
@@ -1859,7 +1723,7 @@ table.matrix-table thead th{
 
       <div class="field" style="grid-column:1/-1;">
         <label for="mComment">Commentaire / hypothèse</label>
-        <textarea id="mComment" placeholder="Précisions de cadrage, contraintes de créneau ou justification d'arbitrage…"></textarea>
+        <textarea id="mComment" placeholder="Précisions de cadrage, contraintes de créneau ou hypothèses de charge…"></textarea>
       </div>
     </div>
 
@@ -1883,7 +1747,7 @@ table.matrix-table thead th{
 </div>
 
 <script>
-const APP_VERSION = "V1.5";
+const APP_VERSION = "V1.6";
 const STORAGE_KEY = "currentProjectJson";
 const LIBRARY_KEY = "GOLD_PROJECTS_LIBRARY";
 const SYNC_CHANNEL = "gold-project-sync";
@@ -1895,22 +1759,12 @@ const POLES = [
   { code: "SSI",    label: "SSI",                         short: "SSI",    icon: "🛡️", color: "#dc2626", cls: "p-ssi",    bCls: "b-ssi"    }
 ];
 
-const STATUT_META = {
-  brouillon: { label: "📝 Brouillon", cls: "b-brouillon", cellCls: "st-brouillon" },
-  demande:   { label: "📤 Demandé",   cls: "b-demande",   cellCls: "st-demande"   },
-  accorde:   { label: "✅ Accordé",   cls: "b-accorde",   cellCls: "st-accorde"   },
-  refuse:    { label: "⛔ Refusé",    cls: "b-refuse",    cellCls: "st-refuse"    }
-};
-
 let pivotModel = null;
-let activeView = "matrix"; // "matrix" | "list"
-let activeStatutFilter = "all";
 let activePoleFilter = "all";
 let activeYearFilter = "all";
 let hideMilestones = false;
 let fastEntryMode = true;
 let quickSaveTimer = null;
-let selectedDemandIds = new Set();
 let assistantDismissed = false;
 let editingDemandId = null;
 let currentCellContext = null; // { scopeKey, pole }
@@ -2158,23 +2012,17 @@ function ensureChargesProjetStructure(model){
     actorId: String(d.actorId || ""),
     competence: String(d.competence || ""),
     joursDemandes: Math.max(0, round1(d.joursDemandes ?? 0)),
-    joursAccordes: (d.joursAccordes === null || d.joursAccordes === undefined || d.joursAccordes === "")
-      ? null
-      : Math.max(0, round1(d.joursAccordes)),
-    statut: STATUT_META[d.statut] ? d.statut : "brouillon",
+    joursAccordes: null,
+    statut: "demande",
     comment: String(d.comment || "")
   }));
   cp.byYear = cp.demandes.length > 0 ? computeByYearSummary(cp.demandes) : {};
 }
 
-/* Règle validée : joursAccordes si renseigné, 0 si refusé, sinon joursDemandes */
+/* V1.6 : côté Projet, on exprime uniquement le besoin daté (l'arbitrage se fait dans Gouvernance-PMO) */
 function getEffectiveDays(d){
   if(!d) return 0;
-  if(d.statut === "refuse") return 0;
-  if(d.joursAccordes !== null && d.joursAccordes !== undefined && d.joursAccordes !== "" && Number.isFinite(Number(d.joursAccordes))){
-    return Math.max(0, round1(d.joursAccordes));
-  }
-  return Math.max(0, round1(d.joursDemandes));
+  return Math.max(0, round1(d.joursDemandes ?? 0));
 }
 
 function computeByYearSummary(demandes){
@@ -2370,11 +2218,8 @@ function computeTemporalMetrics(model){
   const byPole = {};
   POLES.forEach(p => {
     byPole[p.code] = {
-      demanded: 0,
-      accorded: 0,
       effective: 0,
       count: 0,
-      accordedCount: 0,
       byYear: {},
       byMonth: {},
       monthDetails: {}
@@ -2388,11 +2233,6 @@ function computeTemporalMetrics(model){
     const bp = byPole[d.pole];
     if(!bp) return;
     bp.count++;
-    bp.demanded = round1(bp.demanded + safeNum(d.joursDemandes, 0));
-    if(d.statut === "accorde" || (d.joursAccordes !== null && d.joursAccordes !== "")){
-      bp.accorded = round1(bp.accorded + (d.statut === "refuse" ? 0 : safeNum(d.joursAccordes ?? d.joursDemandes, 0)));
-      bp.accordedCount++;
-    }
     const eff = getEffectiveDays(d);
     bp.effective = round1(bp.effective + eff);
 
@@ -2483,27 +2323,7 @@ function computeVigieAlerts(model, catalog){
     });
   }
 
-  // 4. Écart Demandé vs Accordé / Refusé
-  const gaps = demandes.filter(d => d.statut === "refuse" || (d.joursAccordes !== null && d.joursAccordes < d.joursDemandes));
-  if(gaps.length){
-    const lost = round1(gaps.reduce((s, d) => s + Math.max(0, safeNum(d.joursDemandes) - getEffectiveDays(d)), 0));
-    alerts.push({
-      lvl: "bad",
-      text: `Arbitrage partiel ou refus sur ${gaps.length} ligne(s) : écart non couvert de ${fmtJ(lost)} à arbitrer en COPIL / CODIR.`
-    });
-  }
-
-  // 5. Demandes en attente de validation
-  const pending = demandes.filter(d => (d.statut === "brouillon" || d.statut === "demande") && safeNum(d.joursDemandes) > 0);
-  if(pending.length){
-    const pendingJ = round1(pending.reduce((s, d) => s + safeNum(d.joursDemandes), 0));
-    alerts.push({
-      lvl: "warn",
-      text: `${pending.length} sollicitation(s) (${fmtJ(pendingJ)}) encore en Brouillon ou en attente d'accord DNSI.`
-    });
-  }
-
-  // 6. Contrôle croisé RACI (pôles DNSI en R sans jours prévus)
+  // 4. Contrôle croisé RACI (pôles DNSI en R sans jours prévus)
   const actors = Array.isArray(model?.actors) ? model.actors : [];
   const actorById = new Map(actors.map(a => [String(a.id), a]));
   const raciMatrix = Array.isArray(model?.raci?.matrix) ? model.raci.matrix : [];
@@ -2544,7 +2364,7 @@ function computeVigieAlerts(model, catalog){
   if(alerts.length === 0){
     alerts.push({
       lvl: "ok",
-      text: "✅ Plan de sollicitation cohérent : 4 pôles revus, dates alignées sur la Feuille de route et demandes arbitrées."
+      text: "✅ Plan de sollicitation cohérent : 4 pôles revus et dates alignées sur la Feuille de route. Prêt pour l'arbitrage dans Gouvernance-PMO."
     });
   }
   return alerts;
@@ -2601,13 +2421,12 @@ function renderAll(){
   const metrics = computeTemporalMetrics(pivotModel);
 
   renderYearFilterOptions(metrics);
-  updateDraftsShortcut();
+  updateDemandsBadge();
   renderCountdownBar(metrics);
   renderKpis(metrics);
   renderAssistantBanner(metrics);
   renderVigie(catalog);
   renderMatrix(catalog);
-  renderList(catalog);
   renderHeatmap(metrics);
 }
 
@@ -2641,33 +2460,21 @@ function isMilestoneItem(item){
   return item.start === item.end;
 }
 
-function updateDraftsShortcut(){
-  const btn = $("btnSubmitAllDrafts");
-  const demandes = pivotModel?.chargesProjet?.demandes || [];
-  if(btn){
-    const draftCount = demandes.filter(d => d.statut === "brouillon").length;
-    $("draftsCount").textContent = String(draftCount);
-    btn.style.display = draftCount > 0 ? "inline-flex" : "none";
-  }
-  updateDemandsTabCount();
-}
-
-function updateDemandsTabCount(){
-  const el = $("demandsTabCount");
+function updateDemandsBadge(){
+  const el = $("demandsCountBadge");
   if(!el) return;
   const all = pivotModel?.chargesProjet?.demandes || [];
-  const isFiltered = activeStatutFilter !== "all" || activePoleFilter !== "all" || activeYearFilter !== "all";
+  const isFiltered = activePoleFilter !== "all" || activeYearFilter !== "all";
   if(!isFiltered){
-    el.textContent = String(all.length);
+    el.textContent = `${all.length} sollicitation${all.length > 1 ? "s" : ""}`;
     return;
   }
   const matched = all.filter(d => {
-    if(activeStatutFilter !== "all" && d.statut !== activeStatutFilter) return false;
     if(activePoleFilter !== "all" && d.pole !== activePoleFilter) return false;
     if(activeYearFilter !== "all" && !demandTouchesYear(d, activeYearFilter)) return false;
     return true;
   }).length;
-  el.textContent = `${matched}/${all.length}`;
+  el.textContent = `${matched}/${all.length} sollicitation${all.length > 1 ? "s" : ""}`;
 }
 
 function renderKpis(metrics){
@@ -2678,8 +2485,6 @@ function renderKpis(metrics){
 
   const yearDemandes = isYear ? demandes.filter(d => demandTouchesYear(d, yr)) : demandes;
 
-  const totDemAll = round1(POLES.reduce((s, p) => s + metrics.byPole[p.code].demanded, 0));
-  const totAccAll = round1(POLES.reduce((s, p) => s + metrics.byPole[p.code].accorded, 0));
   const totEffAll = demandes.length > 0
     ? round1(POLES.reduce((s, p) => s + metrics.byPole[p.code].effective, 0))
     : round1(cp.totalEstimated || 0);
@@ -2695,24 +2500,17 @@ function renderKpis(metrics){
   ).join("");
 
   const totEffDisplay = isYear ? round1(totYears[yr] || 0) : totEffAll;
-  const totDemDisplay = isYear ? round1(yearDemandes.reduce((s, d) => s + getDemandedDaysForYear(d, yr), 0)) : totDemAll;
-  const totAccDisplay = isYear
-    ? round1(yearDemandes.reduce((s, d) => {
-        if(d.statut === "refuse") return s;
-        if(d.statut === "accorde" || (d.joursAccordes !== null && d.joursAccordes !== "")){
-          return s + round1(safeNum(d.joursAccordes ?? d.joursDemandes, 0) * getDemandYearRatio(d, yr));
-        }
-        return s;
-      }, 0))
-    : totAccAll;
+  const totalSub = demandes.length > 0
+    ? (isYear
+        ? `Part ${yr} sur <b>${fmtJ(totEffAll)}</b> projet`
+        : `${demandes.length} sollicitation${demandes.length > 1 ? "s" : ""} datée${demandes.length > 1 ? "s" : ""}`)
+    : (isYear ? "Enveloppe macro non datée" : "Enveloppe macro (non ventilée)");
 
   const totalCard = `
     <div class="kpi-card ${isYear ? "year-filtered" : ""}">
       <div class="kpi-label"><span>📦 ${isYear ? "Total " + yr : "Total Projet"}</span><span class="mono">${yearDemandes.length} lig.</span></div>
       <div class="kpi-val mono">${fmtJ(totEffDisplay)}</div>
-      <div class="kpi-sub">${demandes.length > 0
-        ? `Dem. <b>${fmtJ(totDemDisplay)}</b> · Acc. <b style="color:var(--ok)">${fmtJ(totAccDisplay)}</b>${isYear ? ` <span class="muted">(projet : ${fmtJ(totEffAll)})</span>` : ""}`
-        : (isYear ? "Enveloppe macro non datée" : "Enveloppe macro (non ventilée)")}</div>
+      <div class="kpi-sub">${totalSub}</div>
       <div class="kpi-years">${totYearHtml || `<span class="year-tag">Non daté</span>`}</div>
     </div>
   `;
@@ -2726,26 +2524,21 @@ function renderKpis(metrics){
       ? (isYear ? round1(bp.byYear[yr] || 0) : bp.effective)
       : (isYear ? 0 : teamEst);
 
-    const pDem = isYear ? round1(poleYearDems.reduce((s, d) => s + getDemandedDaysForYear(d, yr), 0)) : bp.demanded;
-    const pAcc = isYear
-      ? round1(poleYearDems.reduce((s, d) => {
-          if(d.statut === "refuse") return s;
-          if(d.statut === "accorde" || (d.joursAccordes !== null && d.joursAccordes !== "")){
-            return s + round1(safeNum(d.joursAccordes ?? d.joursDemandes, 0) * getDemandYearRatio(d, yr));
-          }
-          return s;
-        }, 0))
-      : bp.accorded;
-
     const yrsHtml = Object.keys(bp.byYear).sort().map(yKey =>
       `<span class="year-tag mono ${isYear && yKey === yr ? "active-year" : ""}">${yKey} : ${fmtJ(bp.byYear[yKey])}</span>`
     ).join("");
+
+    const poleSub = demandes.length > 0
+      ? (isYear
+          ? `Part ${yr} sur ${fmtJ(bp.effective)} projet`
+          : (bp.count > 0 ? `Ventilé sur ${bp.count} ligne${bp.count > 1 ? "s" : ""}` : "Aucune sollicitation"))
+      : "Enveloppe initiale";
 
     return `
       <div class="kpi-card ${p.cls} ${isYear ? "year-filtered" : ""}">
         <div class="kpi-label"><span>${p.icon} ${p.code}</span><span class="mono">${poleYearDems.length} lig.</span></div>
         <div class="kpi-val mono">${fmtJ(val)}</div>
-        <div class="kpi-sub">${demandes.length > 0 ? `Dem. ${fmtJ(pDem)} · Acc. ${fmtJ(pAcc)}` : "Enveloppe initiale"}</div>
+        <div class="kpi-sub">${poleSub}</div>
         <div class="kpi-years">${yrsHtml || `<span class="year-tag">0 j daté</span>`}</div>
       </div>
     `;
@@ -2917,7 +2710,6 @@ function getDemandesForCell(scopeKey, poleCode){
   const demandes = pivotModel?.chargesProjet?.demandes || [];
   return demandes.filter(d => {
     if(d.pole !== poleCode) return false;
-    if(activeStatutFilter !== "all" && d.statut !== activeStatutFilter) return false;
     if(activeYearFilter !== "all" && !demandTouchesYear(d, activeYearFilter)) return false;
     const k = d.scope === "transverse" ? "transverse" : makeChantierKey(d.phase, d.chantierTitle);
     return k === scopeKey;
@@ -2975,11 +2767,10 @@ function refreshLiveMetricsInPlace(catalog){
   const metrics = computeTemporalMetrics(pivotModel);
 
   renderCountdownBar(metrics);
-  updateDraftsShortcut();
+  updateDemandsBadge();
   renderKpis(metrics);
   renderAssistantBanner(metrics);
   renderVigie(catalog);
-  renderList(catalog);
   renderHeatmap(metrics);
 
   // Mise à jour en place des totaux de lignes, d'en-têtes et de pied de tableau de la Matrice
@@ -3041,7 +2832,7 @@ function handleQuickCellInput(inp, commitNow=false){
       inp.setAttribute("data-q-id", "");
     }
     if(wrapper){
-      wrapper.classList.remove("has-val", "st-brouillon", "st-demande", "st-accorde", "st-zero");
+      wrapper.classList.remove("has-val", "st-zero");
     }
     if(metaEl) metaEl.textContent = "";
   } else {
@@ -3051,7 +2842,6 @@ function handleQuickCellInput(inp, commitNow=false){
     let target = demandId ? list.find(x => x.id === demandId) : null;
 
     if(!target){
-      // Création automatique d'une nouvelle sollicitation en Brouillon
       target = {
         id: nextDemandId(list),
         scope: item.scope,
@@ -3064,29 +2854,25 @@ function handleQuickCellInput(inp, commitNow=false){
         competence: "",
         joursDemandes: val,
         joursAccordes: null,
-        statut: "brouillon",
+        statut: "demande",
         comment: ""
       };
       list.push(target);
       inp.setAttribute("data-q-id", target.id);
     } else {
       target.joursDemandes = val;
-      if(target.statut === "accorde" && target.joursAccordes !== null){
-        target.joursAccordes = val;
-      }
+      target.joursAccordes = null;
+      target.statut = "demande";
     }
 
     if(wrapper){
-      wrapper.classList.remove("st-brouillon", "st-demande", "st-accorde", "st-zero");
+      wrapper.classList.remove("st-zero");
       wrapper.classList.add("has-val");
       if(val === 0) wrapper.classList.add("st-zero");
-      else if(target.statut === "accorde") wrapper.classList.add("st-accorde");
-      else if(target.statut === "demande") wrapper.classList.add("st-demande");
-      else wrapper.classList.add("st-brouillon");
     }
     if(metaEl){
       const comp = target.competence || getActorLabel(pivotModel, target.actorId);
-      metaEl.textContent = val === 0 ? "✓ vérifié (0 j)" : (comp || (STATUT_META[target.statut]?.label || "📝 Brouillon"));
+      metaEl.textContent = val === 0 ? "✓ vérifié (0 j)" : comp;
     }
   }
 
@@ -3103,7 +2889,7 @@ function renderMatrix(catalog){
   const poleTotals = { ETUDES: 0, PIIA: 0, TIRS: 0, SSI: 0 };
   let grandTotal = 0;
 
-  // Filtrer les chantiers qui touchent l'année choisie (ou ont au moins une demande sur cette année)
+  // Filtrer les tâches qui touchent l'année choisie (ou ont au moins une sollicitation sur cette année)
   const yearCatalog = isYear
     ? catalog.filter(item => {
         if(demandTouchesYear(item, activeYearFilter)) return true;
@@ -3152,14 +2938,12 @@ function renderMatrix(catalog){
       const list = getDemandesForCell(item.key, p.code);
       const cellAll = getAllDemandesForCellUnfiltered(item.key, p.code);
 
-      // Décision d'éligibilité à la saisie rapide directe (protège les multi-lignes, refusés, arbitrages avec écart et proratas annuels)
+      // Saisie rapide directe sur toute case vide ou mono-ligne (les cases multi-lignes / proratas annuels ouvrent la modale pour éviter tout écrasement)
       const single = cellAll.length === 1 ? cellAll[0] : null;
-      const singleDiverges = single && single.joursAccordes !== null && single.joursAccordes !== "" && round1(single.joursAccordes) !== round1(single.joursDemandes);
       const singleMultiYear = single && getSpanningYears(single.start, single.end).length > 1;
       const canQuickEdit = fastEntryMode
-        && activeStatutFilter === "all"
         && !(isYear && (itemMultiYear || singleMultiYear))
-        && (cellAll.length === 0 || (single && single.statut !== "refuse" && !singleDiverges));
+        && (cellAll.length === 0 || !!single);
 
       if(canQuickEdit){
         const val = single ? getEffectiveDaysForYear(single, activeYearFilter) : null;
@@ -3170,16 +2954,12 @@ function renderMatrix(catalog){
         let qcCls = "";
         let metaTxt = "";
         if(single){
-          qcCls = "has-val ";
+          qcCls = "has-val";
           if(safeNum(single.joursDemandes) === 0){
-            qcCls += "st-zero";
+            qcCls += " st-zero";
             metaTxt = "✓ vérifié (0 j)";
           } else {
-            if(single.statut === "accorde") qcCls += "st-accorde";
-            else if(single.statut === "demande") qcCls += "st-demande";
-            else qcCls += "st-brouillon";
-            const comp = single.competence || getActorLabel(pivotModel, single.actorId);
-            metaTxt = comp || STATUT_META[single.statut].label;
+            metaTxt = single.competence || getActorLabel(pivotModel, single.actorId) || "";
           }
         }
         const valAttr = single ? String(single.joursDemandes) : "";
@@ -3188,7 +2968,7 @@ function renderMatrix(catalog){
         return `
           <td class="pole-col">
             <div class="quick-cell ${qcCls}">
-              <button type="button" class="cell-gear-btn no-print" tabindex="-1" data-cell-key="${escapeHtml(item.key)}" data-cell-pole="${p.code}" title="Ouvrir la fiche détaillée (statut, compétence, acteur, scission par année)">⚙️</button>
+              <button type="button" class="cell-gear-btn no-print" tabindex="-1" data-cell-key="${escapeHtml(item.key)}" data-cell-pole="${p.code}" title="Ouvrir la fiche détaillée (dates, compétence, acteur, scission par année)">⚙️</button>
               <div class="qc-input-row">
                 <input type="number" class="quick-input" min="0" step="0.5" placeholder="—" value="${valAttr}"
                        data-q-key="${escapeHtml(item.key)}" data-q-pole="${p.code}" data-q-id="${idAttr}"
@@ -3201,7 +2981,7 @@ function renderMatrix(catalog){
         `;
       }
 
-      // Mode bouton classique (ou case protégée : multi-lignes, refusée, arbitrage partiel, ou vue annuelle proratisée)
+      // Mode bouton classique ou case multi-lignes / vue annuelle proratisée
       if(list.length === 0){
         return `
           <td class="pole-col">
@@ -3213,36 +2993,24 @@ function renderMatrix(catalog){
       }
 
       const sumEff = round1(list.reduce((s, d) => s + getEffectiveDaysForYear(d, activeYearFilter), 0));
-      const sumDem = round1(list.reduce((s, d) => s + getDemandedDaysForYear(d, activeYearFilter), 0));
       const isProratedCell = isYear && list.some(d => getSpanningYears(d.start, d.end).length > 1);
       rowTotal = round1(rowTotal + sumEff);
       poleTotals[p.code] = round1(poleTotals[p.code] + sumEff);
 
       const isZeroVerified = list.every(d => safeNum(d.joursDemandes) === 0);
-      const allAccorde = !isZeroVerified && list.every(d => d.statut === "accorde");
-      const anyRefuse = list.some(d => d.statut === "refuse");
-      const anyDemande = list.some(d => d.statut === "demande");
+      let cellCls = "has-val";
+      if(isZeroVerified) cellCls += " st-zero";
+      else if(list.length > 1) cellCls += " st-multi";
 
-      let cellCls = "has-val ";
-      if(isZeroVerified) cellCls += "st-zero";
-      else if(anyRefuse) cellCls += "st-refuse";
-      else if(allAccorde) cellCls += "st-accorde";
-      else if(anyDemande) cellCls += "st-demande";
-      else cellCls += "st-brouillon";
-
-      const mainTxt = isZeroVerified
-        ? "0 j (vérifié)"
-        : (sumEff !== sumDem ? `${fmtJ(sumEff)} / ${fmtJ(sumDem)}` : fmtJ(sumEff));
-
+      const mainTxt = isZeroVerified ? "✓ 0 j (vérifié)" : fmtJ(sumEff);
       const compPreview = list.map(d => d.competence || getActorLabel(pivotModel, d.actorId)).filter(Boolean).join(", ");
-      const stIcon = isZeroVerified ? "✓" : (anyRefuse ? "⛔" : allAccorde ? "✅" : anyDemande ? "📤" : "📝");
-      const baseSub = compPreview || (list.length > 1 ? `${list.length} lignes · ⚙️` : `${STATUT_META[list[0].statut].label} · ⚙️`);
+      const baseSub = compPreview || (list.length > 1 ? `${list.length} tranches · ⚙️` : "⚙️ Détail");
       const subTxt = isProratedCell ? `Part ${activeYearFilter} · ${baseSub}` : baseSub;
 
       return `
         <td class="pole-col">
           <button type="button" class="cell-btn ${cellCls}" data-cell-key="${escapeHtml(item.key)}" data-cell-pole="${p.code}" title="Clique pour ouvrir le détail (${escapeHtml(subTxt)})">
-            <span class="cell-main mono">${stIcon} ${mainTxt}</span>
+            <span class="cell-main mono">${mainTxt}</span>
             <span class="cell-sub">${escapeHtml(subTxt)}</span>
           </button>
         </td>
@@ -3273,11 +3041,11 @@ function renderMatrix(catalog){
   });
 
   if(visibleCatalog.length === 0){
-    $("matrixContainer").innerHTML = `<div style="padding:20px; text-align:center; color:var(--muted);">Aucun chantier ne couvre l'exercice ${escapeHtml(activeYearFilter)}.</div>`;
+    $("matrixContainer").innerHTML = `<div style="padding:20px; text-align:center; color:var(--muted);">Aucune tâche ne couvre l'exercice ${escapeHtml(activeYearFilter)}.</div>`;
     return;
   }
 
-  // Calcul des totaux globaux par pôle (tous statuts/toutes années) pour le compteur permanent d'enveloppe en en-tête
+  // Calcul des totaux globaux par pôle (toutes années) pour le compteur permanent d'enveloppe en en-tête
   const initEnv = pivotModel?.chargesProjet?.initialEnvelope || null;
   const globalPoleEff = { ETUDES: 0, PIIA: 0, TIRS: 0, SSI: 0 };
   (pivotModel?.chargesProjet?.demandes || []).forEach(d => {
@@ -3303,7 +3071,7 @@ function renderMatrix(catalog){
       <tbody>${bodyHtml}</tbody>
       <tfoot>
         <tr>
-          <td>Σ TOTAL CONSOLIDÉ ${isYear ? "(" + escapeHtml(activeYearFilter) + ")" : "(retenu)"}</td>
+          <td>Σ TOTAL BESOIN ${isYear ? "(" + escapeHtml(activeYearFilter) + ")" : "(projet)"}</td>
           ${visiblePoles.map(p => `<td class="pole-col mono" data-tfoot-pole="${p.code}">${fmtJ(poleTotals[p.code])}</td>`).join("")}
           <td class="mono" data-tfoot-grand style="text-align:right;">${fmtJ(grandTotal)}</td>
         </tr>
@@ -3311,7 +3079,7 @@ function renderMatrix(catalog){
     </table>
   `;
 
-  // Clic sur bouton classique ou icône engrenage ⚙️ => ouvre la modale complète
+  // Clic sur bouton classique ou icône engrenage ⚙️ => ouvre la modale détaillée
   $("matrixContainer").querySelectorAll(".cell-btn, .cell-gear-btn").forEach(btn => {
     btn.addEventListener("click", () => {
       flushQuickSaveNow();
@@ -3339,202 +3107,6 @@ function renderMatrix(catalog){
           inp.blur();
         }
       }
-    });
-  });
-}
-
-function updateBulkBar(visibleIds){
-  const visibleSet = new Set(visibleIds || []);
-  // Nettoyer la sélection des lignes qui ne sont plus visibles/existantes
-  Array.from(selectedDemandIds).forEach(id => {
-    if(!visibleSet.has(id)) selectedDemandIds.delete(id);
-  });
-
-  const bar = $("bulkActionBar");
-  const count = selectedDemandIds.size;
-  if(bar){
-    bar.classList.toggle("visible", count > 0);
-    $("bulkSelectedCount").textContent = String(count);
-  }
-  const chkAll = $("chkAllList");
-  if(chkAll){
-    chkAll.checked = visibleIds.length > 0 && count === visibleIds.length;
-    chkAll.indeterminate = count > 0 && count < visibleIds.length;
-  }
-}
-
-function applyBulkStatus(targetStatus){
-  if(!pivotModel || selectedDemandIds.size === 0) return;
-  const list = pivotModel.chargesProjet.demandes || [];
-  let changed = 0;
-  list.forEach(d => {
-    if(!selectedDemandIds.has(d.id)) return;
-    d.statut = targetStatus;
-    if(targetStatus === "accorde" && (d.joursAccordes === null || d.joursAccordes === "")){
-      d.joursAccordes = d.joursDemandes;
-    }
-    changed++;
-  });
-  if(changed > 0){
-    selectedDemandIds.clear();
-    recalcTeamsFromDemandes(pivotModel);
-    saveProjectPivot(pivotModel);
-    renderAll();
-    const stLbl = STATUT_META[targetStatus]?.label || targetStatus;
-    toast(`${changed} sollicitation(s) passée(s) à ${stLbl} ✅`, "#1BAE70");
-  }
-}
-
-function submitAllDrafts(){
-  if(!pivotModel) return;
-  const drafts = (pivotModel.chargesProjet.demandes || []).filter(d => d.statut === "brouillon");
-  if(drafts.length === 0) return;
-  if(!confirm(`Passer les ${drafts.length} sollicitation(s) en Brouillon vers le statut "📤 Demandé" ?`)) return;
-  drafts.forEach(d => { d.statut = "demande"; });
-  recalcTeamsFromDemandes(pivotModel);
-  saveProjectPivot(pivotModel);
-  renderAll();
-  toast(`${drafts.length} brouillon(s) soumis aux pôles DNSI 📤`, "#1BAE70");
-}
-
-function updateInlineStatus(demandId, newStatus){
-  if(!pivotModel) return;
-  const d = (pivotModel.chargesProjet.demandes || []).find(x => x.id === demandId);
-  if(!d || !STATUT_META[newStatus]) return;
-  d.statut = newStatus;
-  if(newStatus === "accorde" && (d.joursAccordes === null || d.joursAccordes === "")){
-    d.joursAccordes = d.joursDemandes;
-  }
-  recalcTeamsFromDemandes(pivotModel);
-  saveProjectPivot(pivotModel);
-  renderAll();
-  toast(`${d.id} ➔ ${STATUT_META[newStatus].label}`, "#1BAE70");
-}
-
-function renderList(catalog){
-  const isYear = activeYearFilter !== "all";
-  const demandes = (pivotModel?.chargesProjet?.demandes || []).filter(d => {
-    if(activeStatutFilter !== "all" && d.statut !== activeStatutFilter) return false;
-    if(activePoleFilter !== "all" && d.pole !== activePoleFilter) return false;
-    if(isYear && !demandTouchesYear(d, activeYearFilter)) return false;
-    return true;
-  });
-
-  const visibleIds = demandes.map(d => d.id);
-
-  if(demandes.length === 0){
-    updateBulkBar([]);
-    $("listContainer").innerHTML = `<div style="padding:20px; text-align:center; color:var(--muted);">Aucune sollicitation ne correspond aux filtres actuels.</div>`;
-    return;
-  }
-
-  const rows = demandes.map(d => {
-    const pMeta = POLES.find(p => p.code === d.pole) || POLES[0];
-    const st = STATUT_META[d.statut] || STATUT_META.brouillon;
-    const isMultiYear = getSpanningYears(d.start, d.end).length > 1;
-    const ratio = getDemandYearRatio(d, activeYearFilter);
-
-    const demVal = isYear ? round1(safeNum(d.joursDemandes) * ratio) : safeNum(d.joursDemandes);
-    const hasAcc = d.joursAccordes !== null && d.joursAccordes !== "";
-    const accVal = hasAcc ? (isYear ? round1(safeNum(d.joursAccordes) * ratio) : safeNum(d.joursAccordes)) : null;
-    const effVal = getEffectiveDaysForYear(d, activeYearFilter);
-
-    const actorLbl = getActorLabel(pivotModel, d.actorId);
-    const accTxt = accVal !== null ? fmtJ(accVal) : "—";
-    const checked = selectedDemandIds.has(d.id) ? "checked" : "";
-    const prorataHint = (isYear && isMultiYear) ? `<span class="prorata-sub">sur ${fmtJ(getEffectiveDays(d))} tot.</span>` : "";
-
-    return `
-      <tr>
-        <td class="chk-col no-print">
-          <input type="checkbox" class="row-chk" data-select-id="${escapeHtml(d.id)}" ${checked} aria-label="Sélectionner ${escapeHtml(d.id)}" />
-        </td>
-        <td class="mono" style="font-weight:800;">${escapeHtml(d.id)}</td>
-        <td>
-          <div style="font-weight:800;">${escapeHtml(d.chantierTitle)}</div>
-          <div style="font-size:11px; color:var(--muted);">${escapeHtml(d.phase)}</div>
-        </td>
-        <td class="mono" style="white-space:nowrap; font-size:11px;">${toFR(d.start)}<br/>➔ ${toFR(d.end)}</td>
-        <td><span class="badge ${pMeta.bCls}">${pMeta.icon} ${pMeta.code}</span></td>
-        <td>
-          <div>${escapeHtml(d.competence || "—")}</div>
-          ${actorLbl ? `<div style="font-size:11px; color:var(--muted);">👤 ${escapeHtml(actorLbl)}</div>` : ""}
-        </td>
-        <td class="mono" style="text-align:right; font-weight:800;">${fmtJ(demVal)}</td>
-        <td class="mono" style="text-align:right; font-weight:900; color:${d.statut === "refuse" ? "var(--bad)" : "var(--ok)"};">${accTxt}</td>
-        <td class="mono" style="text-align:right; font-weight:900;">${fmtJ(effVal)}${prorataHint}</td>
-        <td>
-          <select class="inline-status-select ${st.cellCls} no-print" data-inline-statut-id="${escapeHtml(d.id)}" aria-label="Changer le statut de ${escapeHtml(d.id)}">
-            <option value="brouillon" ${d.statut === "brouillon" ? "selected" : ""}>📝 Brouillon</option>
-            <option value="demande"   ${d.statut === "demande"   ? "selected" : ""}>📤 Demandé</option>
-            <option value="accorde"   ${d.statut === "accorde"   ? "selected" : ""}>✅ Accordé</option>
-            <option value="refuse"    ${d.statut === "refuse"    ? "selected" : ""}>⛔ Refusé</option>
-          </select>
-          <span class="badge ${st.cls} print-only">${st.label}</span>
-        </td>
-        <td class="no-print" style="text-align:right; white-space:nowrap;">
-          <button type="button" class="btn small outline" data-edit-id="${escapeHtml(d.id)}">✏️ Éditer</button>
-        </td>
-      </tr>
-    `;
-  }).join("");
-
-  $("listContainer").innerHTML = `
-    <table class="list-table">
-      <thead>
-        <tr>
-          <th class="chk-col no-print">
-            <input type="checkbox" id="chkAllList" title="Tout sélectionner / désélectionner" aria-label="Tout sélectionner" />
-          </th>
-          <th>ID</th>
-          <th>Chantier / Phase</th>
-          <th>Période</th>
-          <th>Pôle</th>
-          <th>Compétence / Acteur</th>
-          <th style="text-align:right;">${isYear ? "Dem. " + escapeHtml(activeYearFilter) : "Demandé"}</th>
-          <th style="text-align:right;">${isYear ? "Acc. " + escapeHtml(activeYearFilter) : "Accordé"}</th>
-          <th style="text-align:right;">${isYear ? "Ret. " + escapeHtml(activeYearFilter) : "Retenu"}</th>
-          <th>Statut</th>
-          <th class="no-print" style="text-align:right;">Action</th>
-        </tr>
-      </thead>
-      <tbody>${rows}</tbody>
-    </table>
-  `;
-
-  updateBulkBar(visibleIds);
-
-  const chkAll = $("chkAllList");
-  if(chkAll){
-    chkAll.addEventListener("change", () => {
-      if(chkAll.checked) visibleIds.forEach(id => selectedDemandIds.add(id));
-      else visibleIds.forEach(id => selectedDemandIds.delete(id));
-      $("listContainer").querySelectorAll(".row-chk").forEach(cb => {
-        cb.checked = chkAll.checked;
-      });
-      updateBulkBar(visibleIds);
-    });
-  }
-
-  $("listContainer").querySelectorAll(".row-chk").forEach(cb => {
-    cb.addEventListener("change", () => {
-      const id = cb.getAttribute("data-select-id");
-      if(cb.checked) selectedDemandIds.add(id);
-      else selectedDemandIds.delete(id);
-      updateBulkBar(visibleIds);
-    });
-  });
-
-  $("listContainer").querySelectorAll("[data-inline-statut-id]").forEach(sel => {
-    sel.addEventListener("change", () => {
-      updateInlineStatus(sel.getAttribute("data-inline-statut-id"), sel.value);
-    });
-  });
-
-  $("listContainer").querySelectorAll("[data-edit-id]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      const d = (pivotModel.chargesProjet.demandes || []).find(x => x.id === btn.getAttribute("data-edit-id"));
-      if(d) openEditDemandModal(d);
     });
   });
 }
@@ -3673,8 +3245,6 @@ function loadDemandIntoForm(d, catalog){
   $("mStart").value = d ? (d.start || catItem?.start || "") : (catItem?.start || "");
   $("mEnd").value = d ? (d.end || catItem?.end || "") : (catItem?.end || "");
   $("mJoursDem").value = d ? d.joursDemandes : "";
-  $("mStatut").value = d ? d.statut : "brouillon";
-  $("mJoursAcc").value = (d && d.joursAccordes !== null && d.joursAccordes !== "") ? d.joursAccordes : "";
   $("mActor").value = d ? (d.actorId || "") : "";
   $("mCompetence").value = d ? (d.competence || "") : "";
   $("mComment").value = d ? (d.comment || "") : "";
@@ -3695,16 +3265,10 @@ function getModalQuotaState(){
       .reduce((s, d) => s + getEffectiveDays(d), 0)
   );
 
-  const statut = $("mStatut")?.value || "brouillon";
   const rawDem = $("mJoursDem")?.value;
-  const rawAcc = $("mJoursAcc")?.value;
   let currentEff = 0;
-  if(statut !== "refuse"){
-    if(rawAcc !== "" && Number.isFinite(Number(rawAcc)) && Number(rawAcc) >= 0){
-      currentEff = round1(Number(rawAcc));
-    } else if(rawDem !== "" && Number.isFinite(Number(rawDem)) && Number(rawDem) >= 0){
-      currentEff = round1(Number(rawDem));
-    }
+  if(rawDem !== "" && Number.isFinite(Number(rawDem)) && Number(rawDem) >= 0){
+    currentEff = round1(Number(rawDem));
   }
 
   const initEnv = pivotModel?.chargesProjet?.initialEnvelope || null;
@@ -3768,9 +3332,6 @@ function fillRemainingSolde(){
   const st = getModalQuotaState();
   if(st.envelope === null || st.remainingBefore <= 0) return;
   $("mJoursDem").value = st.remainingBefore;
-  if($("mStatut").value === "accorde" && $("mJoursAcc").value === ""){
-    $("mJoursAcc").value = st.remainingBefore;
-  }
   updateModalQuotaBox();
   updateSplitYearBanner();
   $("mJoursDem")?.focus();
@@ -3814,8 +3375,6 @@ function splitModalDemandByYear(){
   }
 
   const rawDem = $("mJoursDem").value;
-  const statut = $("mStatut").value;
-  const rawAcc = $("mJoursAcc").value;
   if(rawDem === "" || Number(rawDem) < 0 || !Number.isFinite(Number(rawDem))){
     alert("Merci de saisir un nombre de jours demandés valide (0 ou plus) avant de scinder.");
     return;
@@ -3824,11 +3383,6 @@ function splitModalDemandByYear(){
   const wd = getDateRangeWorkdaysByYear(start, end);
   const weights = years.map(y => wd.byYear[String(y)] || 0);
   const demParts = splitAmountProportionally(Number(rawDem), weights);
-
-  const hasAcc = rawAcc !== "" && Number.isFinite(Number(rawAcc));
-  const accParts = hasAcc
-    ? splitAmountProportionally(Number(rawAcc), weights)
-    : (statut === "accorde" ? demParts.slice() : years.map(() => null));
 
   const actorId = $("mActor").value || "";
   const competence = ($("mCompetence").value || "").trim();
@@ -3856,8 +3410,8 @@ function splitModalDemandByYear(){
       actorId,
       competence,
       joursDemandes: demParts[i],
-      joursAccordes: accParts[i],
-      statut,
+      joursAccordes: null,
+      statut: "demande",
       comment
     };
     list.push(rec);
@@ -3889,12 +3443,12 @@ function renderExistingInCell(scopeKey, poleCode, catalog){
 
   wrap.style.display = "block";
   $("existingInCellList").innerHTML = list.map(d => {
-    const st = STATUT_META[d.statut] || STATUT_META.brouillon;
     const isSel = d.id === editingDemandId;
+    const pMeta = POLES.find(p => p.code === d.pole) || POLES[0];
     return `
       <div class="existing-chip ${isSel ? "selected" : ""}" data-pick-id="${escapeHtml(d.id)}">
-        <span><b>${escapeHtml(d.id)}</b> · <span class="mono" style="font-size:11px; color:var(--muted);">${toFR(d.start)} ➔ ${toFR(d.end)}</span> · ${escapeHtml(d.competence || "Sollicitation générale")} (<b>${fmtJ(getEffectiveDays(d))}</b>)</span>
-        <span class="badge ${st.cls}">${st.label}</span>
+        <span><b>${escapeHtml(d.id)}</b> · <span class="mono" style="font-size:11px; color:var(--muted);">${toFR(d.start)} ➔ ${toFR(d.end)}</span> · ${escapeHtml(d.competence || getActorLabel(pivotModel, d.actorId) || "Sollicitation")}</span>
+        <span class="badge ${pMeta.bCls} mono">${fmtJ(getEffectiveDays(d))}</span>
       </div>
     `;
   }).join("");
@@ -3926,16 +3480,6 @@ function openCellModal(scopeKey, poleCode){
   setTimeout(() => $("mJoursDem")?.focus(), 40);
 }
 
-function openEditDemandModal(d){
-  const scopeKey = d.scope === "transverse" ? "transverse" : makeChantierKey(d.phase, d.chantierTitle);
-  const catalog = getChantierCatalog(pivotModel);
-  populateModalSelects(catalog);
-  currentCellContext = { scopeKey, pole: d.pole };
-  loadDemandIntoForm(d, catalog);
-  renderExistingInCell(scopeKey, d.pole, catalog);
-  $("demandModal").classList.add("open");
-}
-
 function openNewDemandModal(){
   const catalog = getChantierCatalog(pivotModel);
   populateModalSelects(catalog);
@@ -3961,8 +3505,6 @@ function saveModalDemand(){
   const start = $("mStart").value;
   const end = $("mEnd").value || start;
   const rawDem = $("mJoursDem").value;
-  const statut = $("mStatut").value;
-  const rawAcc = $("mJoursAcc").value;
 
   if(rawDem === "" || Number(rawDem) < 0 || !Number.isFinite(Number(rawDem))){
     alert("Merci de saisir un nombre de jours demandés valide (0 ou plus).");
@@ -3971,11 +3513,6 @@ function saveModalDemand(){
   if(start && end && end < start){
     alert("La date de fin ne peut pas être antérieure à la date de début.");
     return;
-  }
-
-  let joursAccordes = (rawAcc === "" ? null : Math.max(0, round1(rawAcc)));
-  if(statut === "accorde" && joursAccordes === null){
-    joursAccordes = Math.max(0, round1(rawDem));
   }
 
   const record = {
@@ -3989,8 +3526,8 @@ function saveModalDemand(){
     actorId: $("mActor").value || "",
     competence: ($("mCompetence").value || "").trim(),
     joursDemandes: Math.max(0, round1(rawDem)),
-    joursAccordes,
-    statut,
+    joursAccordes: null,
+    statut: "demande",
     comment: ($("mComment").value || "").trim()
   };
 
@@ -4078,7 +3615,7 @@ function bootstrapTransverseFromEnvelope(){
         competence: "Enveloppe initiale à affiner par chantier",
         joursDemandes: val,
         joursAccordes: null,
-        statut: "brouillon",
+        statut: "demande",
         comment: "Initialisé depuis l'enveloppe macro chargesProjet.teams"
       });
     }
@@ -4194,25 +3731,7 @@ document.addEventListener("DOMContentLoaded", () => {
     $("assistantBanner").classList.remove("visible");
   });
 
-  // Onglets Matrice / Liste
-  $("tabMatrix").addEventListener("click", () => {
-    activeView = "matrix";
-    $("tabMatrix").classList.add("active");
-    $("tabMatrix").setAttribute("aria-selected", "true");
-    $("tabList").classList.remove("active");
-    $("tabList").setAttribute("aria-selected", "false");
-    $("viewMatrix").style.display = "block";
-    $("viewList").style.display = "none";
-  });
-  $("tabList").addEventListener("click", () => {
-    activeView = "list";
-    $("tabList").classList.add("active");
-    $("tabList").setAttribute("aria-selected", "true");
-    $("tabMatrix").classList.remove("active");
-    $("tabMatrix").setAttribute("aria-selected", "false");
-    $("viewMatrix").style.display = "none";
-    $("viewList").style.display = "block";
-  });
+  // Filtres Exercice & Pôle + Modes Tableur / Jalons
   $("filterYear").addEventListener("change", e => {
     activeYearFilter = e.target.value;
     if(pivotModel) renderAll();
@@ -4220,19 +3739,8 @@ document.addEventListener("DOMContentLoaded", () => {
   $("filterPole").addEventListener("change", e => {
     activePoleFilter = e.target.value;
     if(pivotModel){
-      updateDemandsTabCount();
-      const cat = getChantierCatalog(pivotModel);
-      renderMatrix(cat);
-      renderList(cat);
-    }
-  });
-  $("filterStatut").addEventListener("change", e => {
-    activeStatutFilter = e.target.value;
-    if(pivotModel){
-      updateDemandsTabCount();
-      const cat = getChantierCatalog(pivotModel);
-      renderMatrix(cat);
-      renderList(cat);
+      updateDemandsBadge();
+      renderMatrix(getChantierCatalog(pivotModel));
     }
   });
   $("chkFastEntry").addEventListener("change", e => {
@@ -4240,8 +3748,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const hintEl = $("matrixHintText");
     if(hintEl){
       hintEl.innerHTML = fastEntryMode
-        ? `💡 <b>Mode tableur actif :</b> tape tes jours directement dans les cases (<b>Tab</b> = pôle suivant, <b>Entrée</b> = ligne suivante, <b>0</b> = vérifié non sollicité) et clique sur <b>⚙️</b> pour le détail (compétence, acteur, statut, scission annuelle).`
-        : `💡 Clique sur une case <b>Tâche × Pôle</b> pour ouvrir la fiche détaillée (jours, statut, compétence, acteur ou <b>0 j</b> vérifié).`;
+        ? `💡 <b>Mode tableur actif :</b> tape tes jours directement dans les cases (<b>Tab</b> = pôle suivant, <b>Entrée</b> = ligne suivante, <b>0</b> = vérifié non sollicité) et clique sur <b>⚙️</b> pour le détail (compétence, acteur, dates, scission annuelle).`
+        : `💡 Clique sur une case <b>Tâche × Pôle</b> pour ouvrir la fiche détaillée (jours, dates, compétence, acteur ou <b>0 j</b> vérifié).`;
     }
     if(pivotModel){
       flushQuickSaveNow();
@@ -4257,17 +3765,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
   $("btnAdoptEnvelope").addEventListener("click", adoptCurrentAsEnvelope);
 
-  // Raccourci 1 clic : soumettre tous les brouillons + actions groupées
-  $("btnSubmitAllDrafts").addEventListener("click", submitAllDrafts);
-  document.querySelectorAll("[data-bulk-status]").forEach(btn => {
-    btn.addEventListener("click", () => applyBulkStatus(btn.getAttribute("data-bulk-status")));
-  });
-  $("btnBulkClear").addEventListener("click", () => {
-    selectedDemandIds.clear();
-    if(pivotModel) renderList(getChantierCatalog(pivotModel));
-  });
-
-  // Modale : changement de chantier / dates / jours => maj bandeau Scinder par année
+  // Modale : changement de tâche / dates / jours / pôle => maj bandeau Scinder par année & jauge enveloppe
   $("mScopeTarget").addEventListener("change", () => {
     const cat = getChantierCatalog(pivotModel);
     const item = cat.find(c => c.key === $("mScopeTarget").value);
@@ -4280,19 +3778,10 @@ document.addEventListener("DOMContentLoaded", () => {
   ["mStart", "mEnd", "mJoursDem"].forEach(id => {
     $(id).addEventListener("input", updateSplitYearBanner);
   });
-  ["mJoursDem", "mJoursAcc"].forEach(id => {
-    $(id).addEventListener("input", updateModalQuotaBox);
-  });
+  $("mJoursDem").addEventListener("input", updateModalQuotaBox);
   $("mPole").addEventListener("change", updateModalQuotaBox);
   $("btnFillSolde").addEventListener("click", fillRemainingSolde);
   $("btnModalSplitYear").addEventListener("click", splitModalDemandByYear);
-  // Modale : passage à "Accordé" => pré-remplit joursAccordes avec joursDemandes si vide
-  $("mStatut").addEventListener("change", () => {
-    if($("mStatut").value === "accorde" && $("mJoursAcc").value === "" && $("mJoursDem").value !== ""){
-      $("mJoursAcc").value = $("mJoursDem").value;
-    }
-    updateModalQuotaBox();
-  });
 
   $("btnAddAnotherInCell").addEventListener("click", () => {
     const cat = getChantierCatalog(pivotModel);
