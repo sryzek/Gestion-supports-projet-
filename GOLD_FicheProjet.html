@@ -4,7 +4,7 @@
 <link rel="icon" type="image/png" href="./icon.png" />
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Fiche projet — V1.19 (SENTINELLE)</title>
+<title>Fiche projet — V1.20 (SENTINELLE)</title>
 <link rel="manifest" href="./manifest.json" />
 <link rel="icon" type="image/png" href="./icon.png" />
 <link rel="apple-touch-icon" href="./icon.png" />
@@ -605,6 +605,69 @@ canvas#projectGantt{
   font-weight:700;
 }
 
+
+/* === V1.20 : Pastille workflow Ressources & mini-guide démarche (non polluant) === */
+.wf-chip-badge{
+  display:none;
+  padding:1px 7px;
+  border-radius:999px;
+  font-size:10px;
+  font-weight:800;
+  line-height:1.3;
+  border:1px solid transparent;
+}
+.wf-chip-badge.visible{display:inline-flex; align-items:center; gap:3px;}
+.wf-chip-brouillon{background:#f1f5f9; color:#334155; border-color:#cbd5e1;}
+.wf-chip-soumise{background:#dbeafe; color:#1d4ed8; border-color:#93c5fd;}
+.wf-chip-validee{background:#dcfce7; color:#166534; border-color:#86efac;}
+.wf-chip-revision{background:#ffedd5; color:#9a3412; border-color:#fb923c;}
+.wf-chip-desync{background:#fee2e2; color:#991b1b; border-color:#fca5a5;}
+
+.bc-demandes-pill.st-ok{background:#ecfdf5; border-color:#86efac; color:#166534;}
+.bc-demandes-pill.st-warn{background:#fff7ed; border-color:#fdba74; color:#9a3412;}
+.bc-demandes-pill.st-bad{background:#fef2f2; border-color:#fca5a5; color:#991b1b;}
+
+.res-guide-toggle{
+  border:1px solid #cbd5e1;
+  background:#f8fafc;
+  color:#334155;
+  border-radius:999px;
+  padding:2px 8px;
+  font-size:11px;
+  font-weight:700;
+  cursor:pointer;
+  margin-left:8px;
+}
+.res-guide-toggle:hover{background:#eff6ff; color:#1d4ed8; border-color:#93c5fd;}
+.res-guide-box{
+  display:none;
+  margin-top:8px;
+  padding:8px 10px;
+  border-radius:10px;
+  background:#f8fafc;
+  border:1px solid #dbeafe;
+  border-left:4px solid #2563eb;
+  font-size:11.5px;
+  line-height:1.4;
+  color:#1e293b;
+}
+.res-guide-box.open{display:block;}
+.res-guide-flow{
+  display:flex;
+  flex-wrap:wrap;
+  gap:5px;
+  align-items:center;
+  margin-top:5px;
+}
+.res-guide-step{
+  padding:2px 7px;
+  border-radius:999px;
+  background:#fff;
+  border:1px solid #cbd5e1;
+  font-size:10.5px;
+  font-weight:700;
+}
+
 /* Éditeur Modal */
 .editor-backdrop{
   position:fixed; inset:0;
@@ -862,7 +925,7 @@ input:checked + .slider:before { transform: translateX(18px); }
             <span data-text="Phase_projet" data-ph="&lt;Phase du projet&gt;" class="ghost"></span>
           </div>
         </div>
-        <div class="ver">V1.19 (SENTINELLE)</div>
+        <div class="ver">V1.20 (SENTINELLE)</div>
       </div>
     </div>
 
@@ -900,8 +963,8 @@ input:checked + .slider:before { transform: translateX(18px); }
             🧩 RACI
           </button>
           <span class="support-arrow">➜</span>
-          <button class="support-chip" onclick="openRessources()">
-            👥 Ressources DNSI
+          <button class="support-chip" onclick="openRessources()" id="btnChipRessources">
+            👥 Ressources DNSI <span id="chipRessourcesStatus" class="wf-chip-badge"></span>
           </button>
           <span class="support-arrow">➜</span>
           <button class="support-chip" onclick="openPlanningDetaille()">
@@ -920,7 +983,7 @@ input:checked + .slider:before { transform: translateX(18px); }
     </div>
   </div> 
 
-  <div class="page-ver">V1.19</div>
+  <div class="page-ver">V1.20</div>
 
   <div class="section">
     <div class="box">
@@ -1077,8 +1140,19 @@ input:checked + .slider:before { transform: translateX(18px); }
           <div class="bc-pills" id="chargesProjetTeams"></div>
           <div id="chargesProjetDemandesMeta" class="no-print"></div>
           <div class="bc-note" id="chargesProjetAssumption"></div>
-          <div class="no-print" style="margin-top:6px;">
-            <button class="btn link" onclick="openRessources()">➡ Détailler les sollicitations par chantier dans Ressources DNSI</button>
+          <div class="no-print" style="margin-top:6px; display:flex; align-items:center; flex-wrap:wrap; gap:4px;">
+            <button class="btn link" onclick="openRessources()">➡ Ouvrir la gestion des Ressources DNSI</button>
+            <button type="button" class="res-guide-toggle" id="btnToggleResGuide" onclick="toggleRessourcesGuide()">ⓘ Démarche</button>
+          </div>
+          <div id="ressourcesGuideInline" class="res-guide-box no-print">
+            <b>Comment fonctionne la demande de ressources DNSI ?</b>
+            <div>La charge est ventilée dans le support dédié <b>Ressources DNSI</b> (sans alourdir cette fiche projet), puis arbitrée en revue mensuelle PMO (uniquement par décalage de dates en cas de surcharge, jamais de réduction arbitraire de charge).</div>
+            <div class="res-guide-flow">
+              <span class="res-guide-step">1. 📝 Brouillon CDP</span> ➜
+              <span class="res-guide-step">2. 📤 Acquittement (Teams)</span> ➜
+              <span class="res-guide-step">3. ⚖️ Revue PMO &amp; Équipes</span> ➜
+              <span class="res-guide-step">4. 🔔 Retour &amp; Calage FDR</span>
+            </div>
           </div>
         </div>
       </div>
@@ -1275,7 +1349,7 @@ input:checked + .slider:before { transform: translateX(18px); }
 </div>
 
 <script>
-const APP_VERSION = "V1.19";
+const APP_VERSION = "V1.20";
 
 /* Modèle interne */
 let data = {
@@ -1330,7 +1404,9 @@ let data = {
       { code: "SSI",    label: "SSI", estimated: 0 }
     ],
     totalEstimated: 0,
-    demandes: []
+    demandes: [],
+    workflow: null,
+    historique: []
   }
 };
 
@@ -1527,11 +1603,13 @@ function syncDataIntoPivot(p){
     p.project.progress.label = data.progress.label || "";
   }
 
-  // Préservation stricte de chargesProjet.demandes[], initialEnvelope et byYear (V1.18)
+  // Préservation stricte de chargesProjet.demandes[], initialEnvelope, byYear, workflow et historique[] (V1.20)
   ensureBudgetChargesProjet();
-  const prevDemandes = Array.isArray(p.chargesProjet?.demandes) ? p.chargesProjet.demandes : [];
-  const prevEnvelope = p.chargesProjet?.initialEnvelope || null;
-  const prevByYear   = (p.chargesProjet?.byYear && typeof p.chargesProjet.byYear === "object") ? p.chargesProjet.byYear : null;
+  const prevDemandes   = Array.isArray(p.chargesProjet?.demandes) ? p.chargesProjet.demandes : [];
+  const prevEnvelope   = p.chargesProjet?.initialEnvelope || null;
+  const prevByYear     = (p.chargesProjet?.byYear && typeof p.chargesProjet.byYear === "object") ? p.chargesProjet.byYear : null;
+  const prevWorkflow   = (p.chargesProjet?.workflow && typeof p.chargesProjet.workflow === "object") ? p.chargesProjet.workflow : null;
+  const prevHistorique = Array.isArray(p.chargesProjet?.historique) ? p.chargesProjet.historique : [];
   p.chargesProjet = JSON.parse(JSON.stringify(data.chargesProjet || {}));
   if((!Array.isArray(p.chargesProjet.demandes) || p.chargesProjet.demandes.length === 0) && prevDemandes.length > 0){
     p.chargesProjet.demandes = prevDemandes;
@@ -1541,6 +1619,12 @@ function syncDataIntoPivot(p){
   }
   if((!p.chargesProjet.byYear || Object.keys(p.chargesProjet.byYear).length === 0) && prevByYear && Object.keys(prevByYear).length > 0){
     p.chargesProjet.byYear = prevByYear;
+  }
+  if(!p.chargesProjet.workflow && prevWorkflow){
+    p.chargesProjet.workflow = prevWorkflow;
+  }
+  if((!Array.isArray(p.chargesProjet.historique) || p.chargesProjet.historique.length === 0) && prevHistorique.length > 0){
+    p.chargesProjet.historique = prevHistorique;
   }
   p.budget = JSON.parse(JSON.stringify(data.budget || {}));
 
@@ -2030,6 +2114,7 @@ function ensureBudgetChargesProjet(){
   if(!data.chargesProjet) data.chargesProjet = { unit: "jours", assumption: "", teams: [], totalEstimated: 0, demandes: [] };
   data.chargesProjet.teams = Array.isArray(data.chargesProjet.teams) ? data.chargesProjet.teams : [];
   data.chargesProjet.demandes = Array.isArray(data.chargesProjet.demandes) ? data.chargesProjet.demandes : [];
+  data.chargesProjet.historique = Array.isArray(data.chargesProjet.historique) ? data.chargesProjet.historique : [];
   const defaults = [
     { code:"ETUDES", label:"Études / Pilotage" },
     { code:"PIIA",   label:"PIIA / Données / Interfaces" },
@@ -2079,20 +2164,67 @@ function renderBudgetChargesProjet(){
     });
   }
 
-  // Synthèse discrète des sollicitations datées (écran uniquement, masquée à l'impression 2 pages)
+  // Synthèse discrète du cycle de vie Ressources DNSI (écran uniquement, masquée à l'impression 2 pages)
   const demMetaEl = document.getElementById("chargesProjetDemandesMeta");
+  const chipBadge = document.getElementById("chipRessourcesStatus");
+  const dems = Array.isArray(cp.demandes) ? cp.demandes : [];
+  const wf = (cp.workflow && typeof cp.workflow === "object") ? cp.workflow : null;
+
+  // Détection légère de désynchronisation si le dossier est validé mais que la FDR/demandes ont bougé
+  let effWfStatut = wf ? (wf.statut || "brouillon") : (dems.length > 0 ? "brouillon" : "");
+  if(wf && wf.statut === "validee" && wf.fingerprintValide && pivotModel){
+    const curFp = computeRessourcesFingerprintFromPivot(pivotModel);
+    if(curFp && curFp !== wf.fingerprintValide) effWfStatut = "desynchronisee";
+  }
+
+  if(chipBadge){
+    chipBadge.className = "wf-chip-badge";
+    chipBadge.textContent = "";
+    if(effWfStatut === "revision_proposee"){
+      chipBadge.className = "wf-chip-badge visible wf-chip-revision";
+      chipBadge.textContent = "🔔 Réponse PMO";
+    } else if(effWfStatut === "validee" && wf?.reponseNonLue){
+      chipBadge.className = "wf-chip-badge visible wf-chip-validee";
+      chipBadge.textContent = "🔔 Validée PMO";
+    } else if(effWfStatut === "desynchronisee"){
+      chipBadge.className = "wf-chip-badge visible wf-chip-desync";
+      chipBadge.textContent = "⚠️ Avenant";
+    } else if(effWfStatut === "validee"){
+      chipBadge.className = "wf-chip-badge visible wf-chip-validee";
+      chipBadge.textContent = "🟢 Validée";
+    } else if(effWfStatut === "soumise"){
+      chipBadge.className = "wf-chip-badge visible wf-chip-soumise";
+      chipBadge.textContent = "📤 En revue";
+    } else if(effWfStatut === "brouillon" && dems.length > 0){
+      chipBadge.className = "wf-chip-badge visible wf-chip-brouillon";
+      chipBadge.textContent = "📝 Brouillon";
+    }
+  }
+
   if(demMetaEl){
-    const dems = Array.isArray(cp.demandes) ? cp.demandes : [];
-    if(dems.length > 0){
+    if(dems.length > 0 || wf){
       const sumDem = Math.round(dems.reduce((s, d) => s + (+d.joursDemandes || 0), 0) * 10) / 10;
-      const sumAcc = Math.round(dems.reduce((s, d) => {
-        if(d.statut === "refuse") return s;
-        if(d.statut === "accorde" || (d.joursAccordes !== null && d.joursAccordes !== undefined && d.joursAccordes !== "")){
-          return s + (+(d.joursAccordes ?? d.joursDemandes) || 0);
-        }
-        return s;
-      }, 0) * 10) / 10;
-      demMetaEl.innerHTML = `<span class="bc-demandes-pill">👥 ${dems.length} sollicitation(s) datée(s) · ${sumAcc} j accordés / ${sumDem} j demandés</span>`;
+      const revStr = wf && wf.revision ? `V${wf.revision}` : "Brouillon";
+      let pillCls = "";
+      let statusTxt = `📝 Brouillon (${dems.length} ligne(s) · ${sumDem} j)`;
+
+      if(effWfStatut === "revision_proposee"){
+        const nbShift = dems.filter(d => d.decisionPMO && d.decisionPMO.statut === "decalage_propose").length;
+        pillCls = "st-warn";
+        statusTxt = `🔔 Réponse PMO (${revStr}) : ${nbShift} décalage(s) de dates proposé(s) à traiter`;
+      } else if(effWfStatut === "desynchronisee"){
+        pillCls = "st-bad";
+        statusTxt = `⚠️ Feuille de route / charges modifiées depuis validation (${revStr}) — avenant requis`;
+      } else if(effWfStatut === "validee"){
+        pillCls = "st-ok";
+        statusTxt = wf?.reponseNonLue
+          ? `🔔 Revue PMO réalisée : demande ${revStr} confirmée (${sumDem} j)`
+          : `🟢 Demande ${revStr} validée en revue PMO (${dems.length} ligne(s) · ${sumDem} j)`;
+      } else if(effWfStatut === "soumise"){
+        statusTxt = `📤 Demande ${revStr} soumise au PMO (${dems.length} ligne(s) · ${sumDem} j)`;
+      }
+
+      demMetaEl.innerHTML = `<span class="bc-demandes-pill ${pillCls}">${statusTxt}</span>`;
     } else {
       demMetaEl.innerHTML = "";
     }
@@ -2100,6 +2232,34 @@ function renderBudgetChargesProjet(){
 
   const aEl = document.getElementById("chargesProjetAssumption");
   if(aEl) aEl.textContent = (cp.assumption || "").trim();
+}
+
+
+function computeRessourcesFingerprintFromPivot(model){
+  try{
+    const norm = s => String(s || "").trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    const r1 = n => Math.round((Number(n) || 0) * 10) / 10;
+    const dems = (model?.chargesProjet?.demandes || []).map(d =>
+      `${d.scope}|${norm(d.phase)}|${norm(d.chantierTitle)}|${String(d.pole||"").toUpperCase()}|${String(d.start||"").slice(0,10)}|${String(d.end||d.start||"").slice(0,10)}|${r1(d.joursDemandes)}`
+    ).sort().join(";");
+    const phasesSrc = (model?.feuilleDeRoute && Array.isArray(model.feuilleDeRoute.phases) && model.feuilleDeRoute.phases.length)
+      ? model.feuilleDeRoute.phases
+      : (Array.isArray(model?.phases) ? model.phases : []);
+    const fdrTasks = [];
+    phasesSrc.forEach(ph => {
+      const pName = norm(ph.phase || ph.name || "");
+      (ph.tasks || []).forEach(t => {
+        fdrTasks.push(`${pName}|${norm(t.title || t.label || "")}|${String(t.start||"").slice(0,10)}|${String(t.end||t.start||"").slice(0,10)}`);
+      });
+    });
+    fdrTasks.sort();
+    return `${dems}##FDR:${fdrTasks.join(";")}`;
+  }catch(e){ return ""; }
+}
+
+function toggleRessourcesGuide(){
+  const box = document.getElementById("ressourcesGuideInline");
+  if(box) box.classList.toggle("open");
 }
 
 function renderProgress(){
@@ -2379,6 +2539,13 @@ function applyPivotToMeteo(pivot){
     } else if(data.chargesProjet.byYear){
       delete data.chargesProjet.byYear;
     }
+    // Préservation du cycle de vie workflow et de l'historique (V1.20)
+    if(pc.workflow && typeof pc.workflow === "object"){
+      data.chargesProjet.workflow = JSON.parse(JSON.stringify(pc.workflow));
+    } else {
+      data.chargesProjet.workflow = null;
+    }
+    data.chargesProjet.historique = Array.isArray(pc.historique) ? JSON.parse(JSON.stringify(pc.historique)) : [];
   }
 
   renderAll();
@@ -2397,9 +2564,11 @@ function saveJson(){
     let out;
     if(pivotModel){
       // Sauvegarder demandes[]/initialEnvelope/byYear présents sur le dernier pivot en mémoire avant sync
-      const storedDemandes = Array.isArray(pivotModel.chargesProjet?.demandes) ? JSON.parse(JSON.stringify(pivotModel.chargesProjet.demandes)) : [];
-      const storedEnvelope = pivotModel.chargesProjet?.initialEnvelope ? JSON.parse(JSON.stringify(pivotModel.chargesProjet.initialEnvelope)) : null;
-      const storedByYear   = (pivotModel.chargesProjet?.byYear && typeof pivotModel.chargesProjet.byYear === "object") ? JSON.parse(JSON.stringify(pivotModel.chargesProjet.byYear)) : null;
+      const storedDemandes   = Array.isArray(pivotModel.chargesProjet?.demandes) ? JSON.parse(JSON.stringify(pivotModel.chargesProjet.demandes)) : [];
+      const storedEnvelope   = pivotModel.chargesProjet?.initialEnvelope ? JSON.parse(JSON.stringify(pivotModel.chargesProjet.initialEnvelope)) : null;
+      const storedByYear     = (pivotModel.chargesProjet?.byYear && typeof pivotModel.chargesProjet.byYear === "object") ? JSON.parse(JSON.stringify(pivotModel.chargesProjet.byYear)) : null;
+      const storedWorkflow   = (pivotModel.chargesProjet?.workflow && typeof pivotModel.chargesProjet.workflow === "object") ? JSON.parse(JSON.stringify(pivotModel.chargesProjet.workflow)) : null;
+      const storedHistorique = Array.isArray(pivotModel.chargesProjet?.historique) ? JSON.parse(JSON.stringify(pivotModel.chargesProjet.historique)) : [];
 
       syncDataIntoPivot(pivotModel);
       out = JSON.parse(JSON.stringify(pivotModel));
@@ -2459,6 +2628,12 @@ function saveJson(){
       }
       if((!out.chargesProjet.byYear || Object.keys(out.chargesProjet.byYear).length === 0) && storedByYear && Object.keys(storedByYear).length > 0){
         out.chargesProjet.byYear = storedByYear;
+      }
+      if(!out.chargesProjet.workflow && storedWorkflow){
+        out.chargesProjet.workflow = storedWorkflow;
+      }
+      if((!Array.isArray(out.chargesProjet.historique) || out.chargesProjet.historique.length === 0) && storedHistorique.length > 0){
+        out.chargesProjet.historique = storedHistorique;
       }
 
     }else{
