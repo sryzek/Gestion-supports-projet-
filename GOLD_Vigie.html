@@ -3,7 +3,7 @@
 <head>
 <link rel="icon" type="image/png" href="./icon.png" />
   <meta charset="UTF-8">
-  <title>🛡️ La Vigie - Moniteur d'Intégrité</title>
+  <title>🛡️ La Vigie - Moniteur d'Intégrité (V1.2)</title>
   <style>
     body {
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -39,7 +39,7 @@
 </head>
 <body>
 
-  <h1>🛡️ La Vigie - Tour de Contrôle du Pivot</h1>
+  <h1>🛡️ La Vigie - Tour de Contrôle du Pivot (V1.2)</h1>
   
   <div id="banner" class="status-banner">
     ⏳ Initialisation de la référence en cours...
@@ -54,7 +54,7 @@
       <hr style="border-color: #333; margin: 15px 0;">
       
       <h3>📊 État des Nœuds (En direct)</h3>
-      <p>Surveillance des structures clés :</p>
+      <p>Surveillance des structures clés (dont Ressources workflow &amp; historique) :</p>
       <ul id="monitored-keys" style="font-family: monospace; font-size: 13px; list-style: none; padding: 0;">
         <li style="color: #888;">En attente de capture...</li>
       </ul>
@@ -166,6 +166,63 @@
                     statusClass = "color: #ffeb3b;";
                 }
             }
+            // DEEP TRACKING POUR LE NOEUD 'chargesProjet' (demandes[], workflow, historique[])
+            else if (key === 'chargesProjet' && lastKnownJson[key] && typeof lastKnownJson[key] === 'object' && newData[key] && typeof newData[key] === 'object') {
+                const oldCp = lastKnownJson[key];
+                const newCp = newData[key];
+                let cpDrops = [];
+                let cpAdds = [];
+                let cpNotes = [];
+
+                // 1. Demandes datées
+                const oldDemLen = Array.isArray(oldCp.demandes) ? oldCp.demandes.length : 0;
+                const newDemLen = Array.isArray(newCp.demandes) ? newCp.demandes.length : 0;
+                if (oldDemLen > 0 && newDemLen < oldDemLen) {
+                    cpDrops.push(`demandes (-${oldDemLen - newDemLen})`);
+                } else if (newDemLen > oldDemLen) {
+                    cpAdds.push(`demandes (+${newDemLen - oldDemLen})`);
+                }
+
+                // 2. Historique (ne doit jamais régresser)
+                const oldHistLen = Array.isArray(oldCp.historique) ? oldCp.historique.length : 0;
+                const newHistLen = Array.isArray(newCp.historique) ? newCp.historique.length : 0;
+                if (oldHistLen > 0 && newHistLen < oldHistLen) {
+                    cpDrops.push(`historique (-${oldHistLen - newHistLen})`);
+                } else if (newHistLen > oldHistLen) {
+                    cpAdds.push(`historique (+${newHistLen - oldHistLen})`);
+                }
+
+                // 3. Workflow (ne doit pas disparaître si présent)
+                if (oldCp.workflow && !newCp.workflow) {
+                    cpDrops.push('workflow perdu');
+                } else if (newCp.workflow) {
+                    const oldSt = oldCp.workflow ? oldCp.workflow.statut : '';
+                    const newSt = newCp.workflow.statut || '';
+                    const oldSync = oldCp.workflow ? (oldCp.workflow.pmoSyncVersion || 0) : 0;
+                    const newSync = newCp.workflow.pmoSyncVersion || 0;
+                    if (oldSync > 0 && newSync < oldSync) {
+                        cpDrops.push(`pmoSyncVersion régressé (${oldSync} → ${newSync})`);
+                    } else if (oldSt && newSt && oldSt !== newSt) {
+                        cpNotes.push(`workflow: ${oldSt} → ${newSt}`);
+                    }
+                }
+
+                if (cpDrops.length > 0) {
+                    suspiciousDrops.push(`chargesProjet: ${cpDrops.join(', ')}`);
+                    isSuspicious = true;
+                } else if (cpAdds.length > 0 || cpNotes.length > 0) {
+                    isAdded = cpAdds.length > 0;
+                    isModified = cpNotes.length > 0 || oldDataString !== newDataString;
+                    const summary = [...cpAdds, ...cpNotes].join(' · ');
+                    statusText = isAdded ? `🔵 AJOUT (${summary})` : `🟡 MODIFIÉ (${summary})`;
+                    statusClass = isAdded ? "color: #4fc3f7; font-weight: bold;" : "color: #ffeb3b; font-weight: bold;";
+                    additionsLogs.push(`chargesProjet: ${summary}`);
+                } else if (oldDataString !== newDataString) {
+                    isModified = true;
+                    statusText = "🟡 MODIFIÉ";
+                    statusClass = "color: #ffeb3b;";
+                }
+            }
             // TRACKING CLASSIQUE POUR LES AUTRES TABLEAUX
             else if (Array.isArray(lastKnownJson[key]) && Array.isArray(newData[key])) {
                 const oldLen = lastKnownJson[key].length;
@@ -198,7 +255,14 @@
                 statusText = "🟠 ALERTE PERTE (RÉGRESSION)";
                 statusClass = "color: #ffb74d; font-weight: bold;";
             } else if (!isAdded && !isModified) {
-                statusText = "🟢 OK (Stable)";
+                if (key === 'chargesProjet' && newData[key]?.workflow) {
+                    const wf = newData[key].workflow;
+                    const nbDem = Array.isArray(newData[key].demandes) ? newData[key].demandes.length : 0;
+                    const nbHist = Array.isArray(newData[key].historique) ? newData[key].historique.length : 0;
+                    statusText = `🟢 OK (${wf.statut || 'brouillon'} · ${nbDem} dem. · ${nbHist} hist. · PMO#${wf.pmoSyncVersion || 0})`;
+                } else {
+                    statusText = "🟢 OK (Stable)";
+                }
                 statusClass = "color: #b9f6ca;";
             }
 
@@ -231,6 +295,7 @@
 
       } else {
         document.getElementById('banner').className = 'status-banner ok';
+        document.getElementById('banner').style.backgroundColor = '';
         if (hasMutations) {
             document.getElementById('banner').innerHTML = '✅ Référence active. Nouvelles données détectées et validées.';
             if (additionsLogs.length > 0) {
@@ -265,6 +330,7 @@
         checkIntegrity(baselineJson, "Restauration Vigie");
         addLog("⏪ RESTAURATION D'URGENCE : Le JSON de référence a été renvoyé à tous les supports.", "ok");
         document.getElementById('banner').className = 'status-banner ok';
+        document.getElementById('banner').style.backgroundColor = '';
         document.getElementById('banner').innerHTML = '✅ Restauration effectuée. Intégrité rétablie.';
       }
     }
