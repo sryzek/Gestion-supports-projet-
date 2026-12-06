@@ -4,7 +4,7 @@
 <link rel="icon" type="image/png" href="./icon.png" />
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Demande de Ressources DNSI — V1.6 (GOLD)</title>
+<title>Demande de Ressources DNSI — V2.0 (GOLD)</title>
 <link rel="manifest" href="./manifest.json" />
 <link rel="apple-touch-icon" href="./icon.png" />
 <meta name="theme-color" content="#C00000" />
@@ -1377,6 +1377,323 @@ table.matrix-table thead th{
   box-shadow:0 2px 6px rgba(22,163,74,.24);
 }
 
+
+/* === STYLES V2.0 : CYCLE DE VIE WORKFLOW, RETOUR PMO, HISTORIQUE & PÉDAGOGIE === */
+.wf-bar{
+  background:#fff;
+  border:1px solid var(--border);
+  border-left:5px solid #64748b;
+  border-radius:14px;
+  padding:10px 14px;
+  box-shadow:0 4px 12px rgba(15,23,42,.05);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.wf-bar.wf-brouillon{border-left-color:#64748b;}
+.wf-bar.wf-soumise{border-left-color:#2563eb; background:#f8fbff;}
+.wf-bar.wf-validee{border-left-color:#16a34a; background:#f4fdf7;}
+.wf-bar.wf-revision_proposee{border-left-color:#ea580c; background:#fffaf5;}
+.wf-bar.wf-desynchronisee{border-left-color:#dc2626; background:#fef7f7;}
+
+.wf-left{
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  min-width:240px;
+  flex:1;
+}
+.wf-top-row{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.wf-status-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  padding:4px 11px;
+  border-radius:999px;
+  font-size:12px;
+  font-weight:900;
+  border:1px solid transparent;
+}
+.wf-pill-brouillon{background:#f1f5f9; color:#334155; border-color:#cbd5e1;}
+.wf-pill-soumise{background:#dbeafe; color:#1d4ed8; border-color:#93c5fd;}
+.wf-pill-validee{background:#dcfce7; color:#166534; border-color:#86efac;}
+.wf-pill-revision_proposee{background:#ffedd5; color:#9a3412; border-color:#fdba74;}
+.wf-pill-desynchronisee{background:#fee2e2; color:#991b1b; border-color:#fca5a5;}
+
+.wf-meta{
+  font-size:11.5px;
+  color:var(--muted);
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.wf-actions{
+  display:flex;
+  align-items:center;
+  gap:7px;
+  flex-wrap:wrap;
+}
+.btn.submit-pmo{
+  background:#16a34a;
+  color:#fff;
+  box-shadow:0 3px 10px rgba(22,163,74,.28);
+}
+.btn.submit-pmo:hover{filter:brightness(1.06);}
+.btn.warn-act{
+  background:#ea580c;
+  color:#fff;
+  box-shadow:0 3px 10px rgba(234,88,12,.24);
+}
+
+/* Bandeau Retour PMO */
+.pmo-return-banner{
+  border-radius:14px;
+  padding:13px 16px;
+  border:2px solid #fdba74;
+  background:#fff7ed;
+  box-shadow:0 6px 18px rgba(234,88,12,.10);
+}
+.pmo-return-banner.ret-ok{
+  border-color:#86efac;
+  background:#f0fdf4;
+  box-shadow:0 6px 18px rgba(22,163,74,.10);
+}
+.pmo-return-head{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.pmo-return-title{
+  font-size:14.5px;
+  font-weight:900;
+  color:#9a3412;
+  display:flex;
+  align-items:center;
+  gap:7px;
+  flex-wrap:wrap;
+}
+.pmo-return-banner.ret-ok .pmo-return-title{color:#166534;}
+.pmo-return-comment{
+  margin-top:6px;
+  padding:8px 11px;
+  border-radius:10px;
+  background:rgba(255,255,255,.82);
+  border:1px solid rgba(15,23,42,.08);
+  font-size:12px;
+  color:#1e293b;
+  line-height:1.45;
+}
+.pmo-diff-wrap{
+  margin-top:10px;
+  overflow-x:auto;
+  border:1px solid #fed7aa;
+  border-radius:10px;
+  background:#fff;
+}
+table.pmo-diff-table{
+  width:100%;
+  border-collapse:collapse;
+  font-size:11.5px;
+}
+table.pmo-diff-table th{
+  background:#fff7ed;
+  color:#9a3412;
+  font-size:10.5px;
+  text-transform:uppercase;
+  letter-spacing:.35px;
+  padding:7px 8px;
+  border-bottom:1px solid #fed7aa;
+  text-align:left;
+}
+table.pmo-diff-table td{
+  padding:7px 8px;
+  border-bottom:1px solid #f1f5f9;
+  vertical-align:top;
+}
+table.pmo-diff-table tr:last-child td{border-bottom:none;}
+.fdr-impact-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  padding:2px 8px;
+  border-radius:999px;
+  font-size:10.5px;
+  font-weight:800;
+  white-space:nowrap;
+}
+.imp-ok{background:#ecfdf5; color:#166534; border:1px solid #86efac;}
+.imp-warn{background:#fffbeb; color:#92400e; border:1px solid #fcd34d;}
+.imp-bad{background:#fef2f2; color:#991b1b; border:1px solid #fca5a5;}
+
+.pmo-return-actions{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-top:12px;
+}
+
+/* Frise 4 étapes pédagogique dans le Guide rapide */
+.guide-cycle{
+  display:grid;
+  grid-template-columns:repeat(4, 1fr);
+  gap:8px;
+  margin-bottom:10px;
+}
+@media (max-width: 860px){ .guide-cycle{grid-template-columns:repeat(2, 1fr);} }
+@media (max-width: 520px){ .guide-cycle{grid-template-columns:1fr;} }
+.gc-step{
+  border:1px solid #cbd5e1;
+  border-radius:10px;
+  padding:8px 10px;
+  background:#f8fafc;
+  font-size:11.5px;
+  line-height:1.38;
+  color:#475569;
+}
+.gc-step.gc-active{
+  border-color:var(--brand);
+  background:#fff5f5;
+  color:#0f172a;
+  box-shadow:0 0 0 2px rgba(192,0,0,.12);
+}
+.gc-step-title{
+  font-weight:900;
+  font-size:12px;
+  color:#0f172a;
+  margin-bottom:3px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:4px;
+}
+.gc-cur-tag{
+  font-size:9.5px;
+  font-weight:900;
+  padding:1px 6px;
+  border-radius:999px;
+  background:var(--brand);
+  color:#fff;
+  text-transform:uppercase;
+}
+
+/* Indicateurs commentaire & décision PMO sur cellules matrice */
+.cell-indicators{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
+  flex-wrap:wrap;
+  margin-top:1px;
+}
+.cell-ind-pill{
+  font-size:9.5px;
+  font-weight:800;
+  padding:1px 5px;
+  border-radius:999px;
+  line-height:1.2;
+}
+.ind-comment{background:#eff6ff; color:#1d4ed8; border:1px solid #bfdbfe;}
+.ind-pmo-ok{background:#ecfdf5; color:#166534; border:1px solid #86efac;}
+.ind-pmo-shift{background:#ffedd5; color:#9a3412; border:1px solid #fdba74;}
+.quick-cell.pmo-shifted, .cell-btn.pmo-shifted{
+  border-color:#fb923c !important;
+  background:#fffaf5 !important;
+}
+.quick-cell.pmo-accepted, .cell-btn.pmo-accepted{
+  border-color:#86efac !important;
+  background:#f6fef9 !important;
+}
+
+/* Encart décision PMO dans la modale d'édition */
+.modal-pmo-box{
+  display:none;
+  grid-column:1/-1;
+  border-radius:12px;
+  padding:9px 12px;
+  border:1px solid #fdba74;
+  border-left:5px solid #ea580c;
+  background:#fff7ed;
+  font-size:12px;
+  color:#7c2d12;
+}
+.modal-pmo-box.visible{display:block;}
+.modal-pmo-box.pmo-ok{
+  border-color:#86efac;
+  border-left-color:#16a34a;
+  background:#f0fdf4;
+  color:#14532d;
+}
+
+/* Modale Historique */
+.hist-timeline{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  margin-top:12px;
+}
+.hist-item{
+  border:1px solid var(--border);
+  border-left:4px solid #64748b;
+  border-radius:12px;
+  padding:10px 12px;
+  background:#f8fafc;
+}
+.hist-item.h-cdp{border-left-color:#2563eb;}
+.hist-item.h-pmo-ok{border-left-color:#16a34a; background:#f4fdf7;}
+.hist-item.h-pmo-rev{border-left-color:#ea580c; background:#fffaf5;}
+.hist-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-bottom:4px;
+}
+.hist-title{font-weight:900; font-size:12.5px; color:#0f172a;}
+.hist-date{font-size:11px; color:var(--muted);}
+.hist-poles{
+  display:flex;
+  gap:5px;
+  flex-wrap:wrap;
+  margin-top:6px;
+}
+.hist-details{
+  margin-top:6px;
+  padding-left:16px;
+  font-size:11.5px;
+  color:#334155;
+}
+.hist-details li{margin-bottom:2px;}
+
+/* Modale Soumission PMO */
+.submit-summary-grid{
+  display:grid;
+  grid-template-columns:repeat(4, 1fr);
+  gap:8px;
+  margin:10px 0;
+}
+@media (max-width: 600px){ .submit-summary-grid{grid-template-columns:repeat(2, 1fr);} }
+.submit-pole-box{
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:8px 10px;
+  background:#f8fafc;
+  text-align:center;
+}
+.submit-pole-box .sp-lbl{font-size:11px; font-weight:800; color:var(--muted);}
+.submit-pole-box .sp-val{font-size:16px; font-weight:900; color:#0f172a; margin-top:2px;}
+
 /* Impression PDF A4 Paysage */
 @page{ size: A4 landscape; margin: 9mm; }
 @media print{
@@ -1387,7 +1704,7 @@ table.matrix-table thead th{
     padding:0 !important; margin:0 0 8px 0 !important;
     box-shadow:none !important; border:none !important;
   }
-  .toolbar, .support-section, .no-print, .modal-backdrop, .toast, .page-ver, .view-tabs .tab-group, .help-tip, .help-popover, #quickGuideSection, .bulk-bar, .chk-col, .inline-status-select, .btn-submit-drafts, .countdown-bar, .cell-gear-btn, .fast-entry-toggle{
+  .toolbar, .support-section, .no-print, .modal-backdrop, .toast, .page-ver, .view-tabs .tab-group, .help-tip, .help-popover, #quickGuideSection, .bulk-bar, .chk-col, .inline-status-select, .btn-submit-drafts, .countdown-bar, .cell-gear-btn, .fast-entry-toggle, .wf-actions, .pmo-return-actions{
     display:none !important;
   }
   .quick-cell{border-width:1px !important; min-height:22px !important; padding:2px 3px !important;}
@@ -1424,7 +1741,7 @@ table.matrix-table thead th{
           <div class="name" id="hdrProjectTitle">&lt;Aucun projet chargé&gt;</div>
           <div class="meta-line" id="hdrMeta">Importez un JSON pivot projet ou ouvrez depuis la Fiche projet</div>
         </div>
-        <div class="ver">V1.6 (GOLD)</div>
+        <div class="ver">V2.0 (GOLD)</div>
       </div>
     </div>
 
@@ -1435,7 +1752,8 @@ table.matrix-table thead th{
       <button type="button" class="btn secondary" id="btnImportJson" title="Charger un fichier JSON pivot projet (ex. GOLD_Pivot_SIGF.json)">📥 Importer pivot (.json)</button>
       <button type="button" class="btn secondary" id="btnRefresh" title="Recharger les dernières modifications depuis la mémoire locale partagée">🔄 Réactualiser</button>
       <button type="button" class="btn dark" id="btnPdf" title="Imprimer ou enregistrer en PDF A4 Paysage (les aides interactives sont masquées automatiquement)">🖨️ Export PDF (A4)</button>
-      <button type="button" class="btn outline" id="btnToggleGuide" aria-expanded="false" aria-controls="quickGuideSection" title="Afficher ou masquer le mode d'emploi rapide en 3 étapes">❓ Guide rapide</button>
+      <button type="button" class="btn outline" id="btnOpenHistoryTop" title="Consulter l'historique complet des soumissions et décisions PMO">📜 Historique (<span id="histCountTop">0</span>)</button>
+      <button type="button" class="btn outline" id="btnToggleGuide" aria-expanded="false" aria-controls="quickGuideSection" title="Afficher ou masquer la démarche complète de gestion des ressources">❓ Démarche &amp; Guide</button>
       <input type="file" id="importInput" accept=".json,application/json" style="display:none" />
 
       <span id="sentinellePill" class="sentinelle-pill">🛡️ SENTINELLE ACTIVE</span>
@@ -1485,30 +1803,73 @@ table.matrix-table thead th{
   <!-- CONTENU PRINCIPAL -->
   <div id="mainContent" style="display:none;">
 
-    <!-- GUIDE RAPIDE (replié par défaut, V1.1) -->
+    <!-- GUIDE RAPIDE & DÉMARCHE RESSOURCES (replié par défaut, V2.0) -->
     <section class="section no-print" id="quickGuideSection" style="display:none;">
       <div class="guide-drawer">
         <div class="guide-head">
           <div style="font-weight:900; font-size:13px; color:#111827;">
-            ❓ Guide rapide — Passer de l'enveloppe macro aux sollicitations datées DNSI (3 étapes)
+            ❓ Démarche de gestion des ressources DNSI — Le cycle en 4 temps (CDP ↔ PMO)
           </div>
           <button type="button" class="btn small outline" id="btnCloseGuide">✕ Fermer le guide</button>
         </div>
+        <div class="guide-cycle" id="guideCycleSteps">
+          <div class="gc-step" data-gc="1">
+            <div class="gc-step-title"><span>1. 📝 Brouillon (CDP)</span><span class="gc-cur-tag" style="display:none;">En cours</span></div>
+            Ventile tes charges globales sur les chantiers de ta Feuille de route × 4 équipes DNSI. Ajoute un commentaire justificatif via <b>⚙️</b>. Tu peux sauvegarder en brouillon et reprendre plus tard.
+          </div>
+          <div class="gc-step" data-gc="2">
+            <div class="gc-step-title"><span>2. 📤 Acquittement (CDP → Teams)</span><span class="gc-cur-tag" style="display:none;">En cours</span></div>
+            Quand ta saisie est prête, clique sur <b>Acquitter &amp; soumettre au PMO</b> puis dépose ton fichier <span class="mono">.json</span> dans l'espace Teams de la revue projet.
+          </div>
+          <div class="gc-step" data-gc="3">
+            <div class="gc-step-title"><span>3. ⚖️ Revue PMO &amp; Équipes</span><span class="gc-cur-tag" style="display:none;">En cours</span></div>
+            En revue, le PMO croise tous les projets avec la capacité Projet/MCO de chaque équipe. Il valide ce qui passe ou propose un <b>décalage de dates</b> (sans réduire ta charge).
+          </div>
+          <div class="gc-step" data-gc="4">
+            <div class="gc-step-title"><span>4. 🔔 Réponse &amp; Calage FDR</span><span class="gc-cur-tag" style="display:none;">En cours</span></div>
+            Récupère ton <span class="mono">.json</span> mis à jour dans Teams : l'outil t'alerte sur la décision PMO et sur les impacts Feuille de route. Accepte le décalage ou prépare une révision V+1.
+          </div>
+        </div>
         <div class="guide-steps">
           <div class="guide-step">
-            <div style="margin-bottom:4px;"><span class="guide-step-num">1</span><b>Exprimer ton besoin par tâche &amp; pôle</b></div>
-            En mode <b>⚡ Saisie rapide</b>, tape directement tes jours sur les tâches de ta Feuille de route (<b>Tab</b> = pôle suivant, <b>Entrée</b> = ligne suivante, <b>0</b> = pôle vérifié non concerné). La <b>barre compte à rebours figée en haut</b> décroît en direct.
+            <div style="margin-bottom:4px;"><span class="guide-step-num">⚡</span><b>Saisie rapide tableur</b></div>
+            Tape directement tes jours dans la grille (<b>Tab</b> = équipe suivante, <b>Entrée</b> = ligne suivante, <b>0</b> = vérifié non concerné). La barre compte à rebours figée en haut suit ton enveloppe en direct.
           </div>
           <div class="guide-step">
-            <div style="margin-bottom:4px;"><span class="guide-step-num">2</span><b>Affiner le détail &amp; scinder par année</b></div>
-            Clique sur <b>⚙️</b> dans une case pour renseigner une compétence, un acteur DNSI pressenti, ajouter une 2<sup>e</sup> ligne ou cliquer sur <b>✂️ Scinder par année</b> si une tâche est à cheval sur deux exercices (ex. 2026 / 2027).
+            <div style="margin-bottom:4px;"><span class="guide-step-num">💬</span><b>Justifier pour la revue</b></div>
+            Clique sur <b>⚙️</b> pour préciser la compétence, l'acteur pressenti, scinder par année ou écrire un <b>commentaire justificatif</b> : ce commentaire s'affichera en tooltip au PMO en séance.
           </div>
           <div class="guide-step">
-            <div style="margin-bottom:4px;"><span class="guide-step-num">3</span><b>Alimenter la Gouvernance (PPM)</b></div>
-            Contrôle la répartition annuelle (sélecteur d'exercice, <b>Vigie</b> et <b>Projection mensuelle</b>), puis clique sur <b>💾 Sauvegarder pivot (.json)</b> : ton besoin daté (<span class="mono">teams[]</span> et <span class="mono">byYear</span>) est prêt pour l'arbitrage dans <b>Gouvernance-PMO</b>.
+            <div style="margin-bottom:4px;"><span class="guide-step-num">🛡️</span><b>Garde-fou &amp; Historique</b></div>
+            Si tu modifies ta Feuille de route après validation, l'outil passe automatiquement en alerte <b>Avenant requis</b>. Toutes les versions et décisions restent consultables dans <b>📜 Historique</b>.
           </div>
         </div>
       </div>
+    </section>
+
+    <!-- 0. CYCLE DE VIE DE LA DEMANDE (WORKFLOW CDP ↔ PMO) -->
+    <section class="section" id="workflowSection">
+      <div class="wf-bar wf-brouillon" id="wfBar">
+        <div class="wf-left">
+          <div class="wf-top-row">
+            <span class="wf-status-pill wf-pill-brouillon" id="wfStatusPill">📝 Brouillon</span>
+            <span class="badge mono" id="wfRevBadge">Révision V0 · Socle PMO #0</span>
+            <button type="button" class="help-tip no-print" data-tip-title="Cycle de vie de la demande" data-tip="Brouillon : saisie en cours (non arbitrée). Soumise : demande acquittée par le CDP et prête pour la revue PMO (à déposer sur Teams). Validée : confirmée en revue. Révision proposée : le PMO propose un décalage de dates (charge intacte). Désynchronisée : ta Feuille de route ou tes charges ont changé depuis la dernière validation." aria-label="Aide Cycle de vie">i</button>
+          </div>
+          <div class="wf-meta" id="wfMetaText">En cours de préparation : sauvegarde en brouillon pour reprendre plus tard, ou acquitte ta demande pour la revue PMO.</div>
+        </div>
+        <div class="wf-actions no-print" id="wfActions">
+          <button type="button" class="btn small outline" id="btnSaveDraft" title="Enregistre ton travail en brouillon local et télécharge le pivot JSON pour reprendre plus tard">💾 Sauvegarder brouillon</button>
+          <button type="button" class="btn small submit-pmo" id="btnSubmitPmo" title="Acquitte formellement ta demande de ressources, fige une version dans l'historique et prépare l'export JSON pour Teams">📤 Acquitter &amp; soumettre au PMO</button>
+          <button type="button" class="btn small warn-act" id="btnReopenDraft" style="display:none;" title="Ouvre une nouvelle révision en brouillon (avenant) pour modifier tes sollicitations et repasser en revue PMO">✏️ Préparer un avenant (V+1)</button>
+          <button type="button" class="btn small secondary" id="btnOpenHistoryWf" title="Afficher la frise chronologique des versions et arbitrages PMO">📜 Historique (<span id="histCountWf">0</span>)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 0bis. BANDEAU NOTIFICATION RETOUR DE REVUE PMO (affiché si réponse PMO à traiter) -->
+    <section class="section" id="pmoReturnSection" style="display:none;">
+      <div class="pmo-return-banner" id="pmoReturnBanner"></div>
     </section>
 
     <!-- 1. SYNTHÈSE KPI PAR PÔLE & PAR ANNÉE -->
@@ -1634,7 +1995,7 @@ table.matrix-table thead th{
   </div>
 </div>
 
-<div class="page-ver">GOLD_Ressources V1.6</div>
+<div class="page-ver">GOLD_Ressources V2.0</div>
 
 <!-- MODAL ÉDITION DÉTAILLÉE D'UNE SOLLICITATION -->
 <div class="modal-backdrop no-print" id="demandModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
@@ -1721,8 +2082,11 @@ table.matrix-table thead th{
         <input type="text" id="mCompetence" placeholder="Ex. Interfaces SFTP/API, Audit ISP, DBA Oracle, Serveurs Windows…" />
       </div>
 
+      <!-- Décision PMO (lecture seule si présente suite à une revue projet) -->
+      <div class="modal-pmo-box" id="modalPmoBox"></div>
+
       <div class="field" style="grid-column:1/-1;">
-        <label for="mComment">Commentaire / hypothèse</label>
+        <label for="mComment">Commentaire justificatif (visible en tooltip par le PMO en revue)</label>
         <textarea id="mComment" placeholder="Précisions de cadrage, contraintes de créneau ou hypothèses de charge…"></textarea>
       </div>
     </div>
@@ -1740,6 +2104,58 @@ table.matrix-table thead th{
 </div>
 
 
+<!-- MODAL ACQUITTEMENT & SOUMISSION AU PMO -->
+<div class="modal-backdrop no-print" id="submitModal" role="dialog" aria-modal="true" aria-labelledby="submitModalTitle">
+  <div class="modal" style="width:min(640px, 100%);">
+    <div class="modal-head">
+      <div>
+        <h3 class="modal-title" id="submitModalTitle">📤 Acquitter &amp; soumettre la demande au PMO</h3>
+        <div class="modal-sub">Ta demande passe en statut <b>Soumise</b>, est enregistrée dans l'historique et prête à être déposée dans Teams pour la revue projet.</div>
+      </div>
+      <button type="button" class="btn small secondary" id="btnSubmitClose" aria-label="Fermer">✕</button>
+    </div>
+
+    <div id="submitVigieAlert" style="margin-top:10px;"></div>
+    <div class="submit-summary-grid" id="submitSummaryGrid"></div>
+
+    <div class="field" style="margin-top:10px;">
+      <label for="submitNote">Note de synthèse pour la revue PMO (optionnel)</label>
+      <textarea id="submitNote" placeholder="Ex. Priorité forte sur la recette d'octobre, besoin de sécuriser les interfaces SFTP avec PIIA…"></textarea>
+    </div>
+
+    <label style="display:flex; align-items:center; gap:8px; margin-top:10px; font-size:12px; font-weight:700; cursor:pointer;">
+      <input type="checkbox" id="chkDownloadOnSubmit" checked style="width:15px; height:15px; accent-color:#16a34a;" />
+      <span>Télécharger immédiatement le fichier <span class="mono">.json</span> mis à jour (prêt à déposer sur Teams)</span>
+    </label>
+
+    <div class="modal-foot">
+      <div><span class="muted" style="font-size:11.5px;" id="submitNextRevHint">Révision V1</span></div>
+      <div style="display:flex; gap:8px;">
+        <button type="button" class="btn secondary" id="btnSubmitCancel">Annuler</button>
+        <button type="button" class="btn submit-pmo" id="btnSubmitConfirm">✅ Acquitter &amp; soumettre</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL HISTORIQUE DES DEMANDES & REVUES PMO -->
+<div class="modal-backdrop no-print" id="historyModal" role="dialog" aria-modal="true" aria-labelledby="historyModalTitle">
+  <div class="modal" style="width:min(780px, 100%);">
+    <div class="modal-head">
+      <div>
+        <h3 class="modal-title" id="historyModalTitle">📜 Historique des demandes de ressources &amp; revues PMO</h3>
+        <div class="modal-sub">Traçabilité complète des versions soumises par le CDP et des arbitrages rendus en revue de projet.</div>
+      </div>
+      <button type="button" class="btn small secondary" id="btnHistoryClose" aria-label="Fermer">✕</button>
+    </div>
+    <div id="historyTimelineContainer" class="hist-timeline"></div>
+    <div class="modal-foot">
+      <div class="muted" style="font-size:11.5px;" id="historyFooterMeta">—</div>
+      <button type="button" class="btn secondary" id="btnHistoryCloseFoot">Fermer</button>
+    </div>
+  </div>
+</div>
+
 <!-- POPOVER D'AIDE INTERACTIF FLOTTANT (PC survol + Mobile/Tablette clic) -->
 <div class="help-popover no-print" id="helpPopover" role="tooltip" aria-hidden="true">
   <div class="hp-title" id="hpTitle"></div>
@@ -1747,7 +2163,7 @@ table.matrix-table thead th{
 </div>
 
 <script>
-const APP_VERSION = "V1.6";
+const APP_VERSION = "V2.0";
 const STORAGE_KEY = "currentProjectJson";
 const LIBRARY_KEY = "GOLD_PROJECTS_LIBRARY";
 const SYNC_CHANNEL = "gold-project-sync";
@@ -2001,22 +2417,174 @@ function ensureChargesProjetStructure(model){
 
   if(!Array.isArray(cp.demandes)) cp.demandes = [];
 
-  cp.demandes = cp.demandes.map((d, idx) => ({
-    id: d.id || `DEM-${String(idx + 1).padStart(3, "0")}`,
-    scope: d.scope === "transverse" ? "transverse" : "chantier",
-    phase: String(d.phase || (d.scope === "transverse" ? "Pilotage & Transverse" : "Phase")),
-    chantierTitle: String(d.chantierTitle || (d.scope === "transverse" ? "Direction & pilotage continu du projet" : "")),
-    start: String(d.start || "").slice(0, 10),
-    end: String(d.end || d.start || "").slice(0, 10),
-    pole: POLES.some(p => p.code === String(d.pole || "").toUpperCase()) ? String(d.pole).toUpperCase() : "ETUDES",
-    actorId: String(d.actorId || ""),
-    competence: String(d.competence || ""),
-    joursDemandes: Math.max(0, round1(d.joursDemandes ?? 0)),
-    joursAccordes: null,
-    statut: "demande",
-    comment: String(d.comment || "")
-  }));
+  cp.demandes = cp.demandes.map((d, idx) => {
+    const rawDec = (d.decisionPMO && typeof d.decisionPMO === "object") ? d.decisionPMO : null;
+    const validDecStatuts = ["en_attente", "acceptee", "decalage_propose"];
+    const decisionPMO = rawDec ? {
+      statut: validDecStatuts.includes(rawDec.statut) ? rawDec.statut : "en_attente",
+      startPropose: String(rawDec.startPropose || "").slice(0, 10),
+      endPropose: String(rawDec.endPropose || "").slice(0, 10),
+      motif: String(rawDec.motif || "")
+    } : null;
+
+    return {
+      id: d.id || `DEM-${String(idx + 1).padStart(3, "0")}`,
+      scope: d.scope === "transverse" ? "transverse" : "chantier",
+      phase: String(d.phase || (d.scope === "transverse" ? "Pilotage & Transverse" : "Phase")),
+      chantierTitle: String(d.chantierTitle || (d.scope === "transverse" ? "Direction & pilotage continu du projet" : "")),
+      start: String(d.start || "").slice(0, 10),
+      end: String(d.end || d.start || "").slice(0, 10),
+      pole: POLES.some(p => p.code === String(d.pole || "").toUpperCase()) ? String(d.pole).toUpperCase() : "ETUDES",
+      actorId: String(d.actorId || ""),
+      competence: String(d.competence || ""),
+      joursDemandes: Math.max(0, round1(d.joursDemandes ?? 0)),
+      joursAccordes: null,
+      statut: "demande",
+      comment: String(d.comment || ""),
+      decisionPMO
+    };
+  });
+
+  // Normalisation du cycle de vie (workflow) et de l'historique (V2.0)
+  const validWf = ["brouillon", "soumise", "validee", "revision_proposee", "desynchronisee"];
+  const rawWf = (cp.workflow && typeof cp.workflow === "object") ? cp.workflow : {};
+  cp.workflow = {
+    statut: validWf.includes(rawWf.statut) ? rawWf.statut : "brouillon",
+    revision: Math.max(0, parseInt(rawWf.revision ?? 0, 10) || 0),
+    pmoSyncVersion: Math.max(0, parseInt(rawWf.pmoSyncVersion ?? 0, 10) || 0),
+    soumiseLe: String(rawWf.soumiseLe || ""),
+    noteSoumission: String(rawWf.noteSoumission || ""),
+    revueLe: String(rawWf.revueLe || ""),
+    revuePar: String(rawWf.revuePar || ""),
+    commentaireRevue: String(rawWf.commentaireRevue || ""),
+    reponseNonLue: !!rawWf.reponseNonLue,
+    fingerprintValide: String(rawWf.fingerprintValide || "")
+  };
+
+  cp.historique = Array.isArray(cp.historique) ? cp.historique.map((h, i) => ({
+    id: h.id || `HIST-${String(i + 1).padStart(3, "0")}`,
+    date: String(h.date || ""),
+    revision: Math.max(0, parseInt(h.revision ?? 0, 10) || 0),
+    pmoSyncVersion: Math.max(0, parseInt(h.pmoSyncVersion ?? 0, 10) || 0),
+    auteur: String(h.auteur || "CDP"),
+    action: String(h.action || "mise_a_jour"),
+    statutResultant: String(h.statutResultant || ""),
+    totalJours: round1(h.totalJours ?? 0),
+    parPole: (h.parPole && typeof h.parPole === "object") ? {
+      ETUDES: round1(h.parPole.ETUDES ?? 0),
+      PIIA: round1(h.parPole.PIIA ?? 0),
+      TIRS: round1(h.parPole.TIRS ?? 0),
+      SSI: round1(h.parPole.SSI ?? 0)
+    } : { ETUDES: 0, PIIA: 0, TIRS: 0, SSI: 0 },
+    resume: String(h.resume || ""),
+    details: Array.isArray(h.details) ? h.details.map(String) : []
+  })) : [];
+
   cp.byYear = cp.demandes.length > 0 ? computeByYearSummary(cp.demandes) : {};
+}
+
+/* =========================================================
+   Cycle de vie, Empreinte garde-fou FDR & Historique (V2.0)
+========================================================= */
+function computeDemandesFingerprint(model){
+  const dems = (model?.chargesProjet?.demandes || []).map(d =>
+    `${d.scope}|${normalizeStr(d.phase)}|${normalizeStr(d.chantierTitle)}|${d.pole}|${d.start}|${d.end}|${round1(d.joursDemandes)}`
+  ).sort().join(";");
+  const fdrTasks = [];
+  getFdrPhases(model).forEach(ph => {
+    const pName = normalizeStr(ph.phase || ph.name || "");
+    (ph.tasks || []).forEach(t => {
+      fdrTasks.push(`${pName}|${normalizeStr(t.title || t.label || "")}|${String(t.start||"").slice(0,10)}|${String(t.end||t.start||"").slice(0,10)}`);
+    });
+  });
+  fdrTasks.sort();
+  return `${dems}##FDR:${fdrTasks.join(";")}`;
+}
+
+function getEffectiveWorkflowStatus(model){
+  const wf = model?.chargesProjet?.workflow;
+  if(!wf) return "brouillon";
+  if(wf.statut === "validee" && wf.fingerprintValide){
+    const curFp = computeDemandesFingerprint(model);
+    if(curFp !== wf.fingerprintValide) return "desynchronisee";
+  }
+  return wf.statut || "brouillon";
+}
+
+function getPoleTotalsMap(model){
+  const map = { ETUDES: 0, PIIA: 0, TIRS: 0, SSI: 0 };
+  (model?.chargesProjet?.demandes || []).forEach(d => {
+    if(Object.prototype.hasOwnProperty.call(map, d.pole)){
+      map[d.pole] = round1(map[d.pole] + getEffectiveDays(d));
+    }
+  });
+  return map;
+}
+
+function appendWorkflowHistory(model, { auteur="CDP", action="soumission", statutResultant="", resume="", details=[] } = {}){
+  ensureChargesProjetStructure(model);
+  const cp = model.chargesProjet;
+  const parPole = getPoleTotalsMap(model);
+  const totalJours = round1(POLES.reduce((s, p) => s + (parPole[p.code] || 0), 0));
+  const id = `HIST-${String(cp.historique.length + 1).padStart(3, "0")}`;
+  cp.historique.push({
+    id,
+    date: new Date().toISOString(),
+    revision: cp.workflow.revision,
+    pmoSyncVersion: cp.workflow.pmoSyncVersion,
+    auteur,
+    action,
+    statutResultant: statutResultant || cp.workflow.statut,
+    totalJours,
+    parPole,
+    resume,
+    details
+  });
+}
+
+function computeFdrImpactForProposal(d, catalog){
+  const propStart = d?.decisionPMO?.startPropose || d.start;
+  const propEnd   = d?.decisionPMO?.endPropose || d.end;
+  const ps = parseIsoDate(propStart);
+  const pe = parseIsoDate(propEnd);
+  if(!ps || !pe) return { lvl: "warn", label: "Dates proposées incomplètes", deltaDays: 0 };
+
+  if(d.scope === "transverse"){
+    const bounds = getProjectDateBounds(pivotModel);
+    const be = parseIsoDate(bounds.end);
+    if(be && pe > be){
+      const diff = Math.round((pe - be) / 86400000);
+      return { lvl: "bad", label: `Dépasse fin projet (+${diff} j)`, deltaDays: diff };
+    }
+    return { lvl: "ok", label: "Dans la fenêtre projet", deltaDays: 0 };
+  }
+
+  const catItem = catalog.find(c => c.key === makeChantierKey(d.phase, d.chantierTitle));
+  if(!catItem || !parseIsoDate(catItem.start) || !parseIsoDate(catItem.end)){
+    return { lvl: "warn", label: "Chantier FDR sans dates", deltaDays: 0 };
+  }
+  const cs = parseIsoDate(catItem.start);
+  const ce = parseIsoDate(catItem.end);
+
+  const lateDays  = pe > ce ? Math.round((pe - ce) / 86400000) : 0;
+  const earlyDays = ps < cs ? Math.round((cs - ps) / 86400000) : 0;
+
+  if(lateDays > 0){
+    return { lvl: "bad", label: `⚠️ Dépasse fin chantier FDR de +${lateDays} j (fin FDR : ${toFR(catItem.end)})`, deltaDays: lateDays };
+  }
+  if(earlyDays > 0){
+    return { lvl: "warn", label: `⚠️ Démarre ${earlyDays} j avant le chantier FDR (${toFR(catItem.start)})`, deltaDays: earlyDays };
+  }
+  return { lvl: "ok", label: "✅ Compatible avec le chantier FDR", deltaDays: 0 };
+}
+
+function markWorkflowEditedByCdp(){
+  if(!pivotModel?.chargesProjet?.workflow) return;
+  const wf = pivotModel.chargesProjet.workflow;
+  if(wf.statut === "soumise"){
+    wf.statut = "brouillon";
+    toast("Modification détectée : dossier repassé en Brouillon (pense à ré-acquitter pour le PMO) 📝", "#2563eb");
+  }
 }
 
 /* V1.6 : côté Projet, on exprime uniquement le besoin daté (l'arbitrage se fait dans Gouvernance-PMO) */
@@ -2361,11 +2929,29 @@ function computeVigieAlerts(model, catalog){
     });
   }
 
-  if(alerts.length === 0){
-    alerts.push({
-      lvl: "ok",
-      text: "✅ Plan de sollicitation cohérent : 4 pôles revus et dates alignées sur la Feuille de route. Prêt pour l'arbitrage dans Gouvernance-PMO."
+  // 8. Contrôle cycle de vie & retour PMO (V2.0)
+  const effWf = getEffectiveWorkflowStatus(model);
+  if(effWf === "revision_proposee"){
+    const shifted = demandes.filter(d => d.decisionPMO && d.decisionPMO.statut === "decalage_propose");
+    const badImpacts = shifted.filter(d => computeFdrImpactForProposal(d, catalog).lvl === "bad").length;
+    alerts.unshift({
+      lvl: badImpacts > 0 ? "bad" : "warn",
+      text: `Réponse PMO en attente : ${shifted.length} décalage(s) de dates proposé(s)${badImpacts > 0 ? ` dont ${badImpacts} dépasse(nt) ta Feuille de route actuelle` : ""}. Consulte le bandeau Retour PMO ci-dessus.`
     });
+  } else if(effWf === "desynchronisee"){
+    alerts.unshift({
+      lvl: "bad",
+      text: `Garde-fou : ta Feuille de route ou tes charges ont évolué depuis la validation PMO (V${model.chargesProjet.workflow.revision}). Prépare un avenant (V+1) et soumets-le à la prochaine revue.`,
+      actionLabel: "✏️ Préparer avenant",
+      actionFn: "reopenForRevision"
+    });
+  }
+
+  if(alerts.length === 0){
+    const readyTxt = effWf === "validee"
+      ? "✅ Plan de sollicitation validé en revue PMO, 4 pôles revus et dates alignées sur la Feuille de route."
+      : "✅ Plan de sollicitation cohérent : 4 pôles revus et dates alignées sur la Feuille de route. Prêt à acquitter pour la revue PMO.";
+    alerts.push({ lvl: "ok", text: readyTxt });
   }
   return alerts;
 }
@@ -2420,6 +3006,8 @@ function renderAll(){
   const catalog = getChantierCatalog(pivotModel);
   const metrics = computeTemporalMetrics(pivotModel);
 
+  renderWorkflowBar(metrics, catalog);
+  renderPmoReturnBanner(catalog);
   renderYearFilterOptions(metrics);
   updateDemandsBadge();
   renderCountdownBar(metrics);
@@ -2428,6 +3016,393 @@ function renderAll(){
   renderVigie(catalog);
   renderMatrix(catalog);
   renderHeatmap(metrics);
+}
+
+
+function fmtDateTimeFR(iso){
+  if(!iso) return "—";
+  const d = new Date(iso);
+  if(isNaN(d.getTime())) return iso;
+  return d.toLocaleDateString("fr-FR") + " à " + d.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+}
+
+function renderWorkflowBar(metrics, catalog){
+  const wf = pivotModel?.chargesProjet?.workflow;
+  if(!wf) return;
+  const effStatus = getEffectiveWorkflowStatus(pivotModel);
+  const histLen = (pivotModel?.chargesProjet?.historique || []).length;
+
+  const pillMap = {
+    brouillon:         { cls: "wf-pill-brouillon",         txt: "📝 Brouillon (en préparation)" },
+    soumise:           { cls: "wf-pill-soumise",           txt: "📤 Soumise au PMO (en attente de revue)" },
+    validee:           { cls: "wf-pill-validee",           txt: "🟢 Validée en revue PMO" },
+    revision_proposee: { cls: "wf-pill-revision_proposee", txt: "🟠 Révision PMO proposée (réponse attendue)" },
+    desynchronisee:    { cls: "wf-pill-desynchronisee",    txt: "⚠️ Désynchronisée (avenant V+1 requis)" }
+  };
+  const pm = pillMap[effStatus] || pillMap.brouillon;
+
+  const bar = $("wfBar");
+  bar.className = `wf-bar wf-${effStatus}`;
+  const pill = $("wfStatusPill");
+  pill.className = `wf-status-pill ${pm.cls}`;
+  pill.textContent = pm.txt;
+
+  $("wfRevBadge").textContent = `Révision V${wf.revision || 0} · Socle PMO #${wf.pmoSyncVersion || 0}`;
+  $("histCountTop").textContent = String(histLen);
+  $("histCountWf").textContent = String(histLen);
+
+  // Texte contextuel
+  const metaParts = [];
+  if(wf.soumiseLe) metaParts.push(`Dernière soumission : ${fmtDateTimeFR(wf.soumiseLe)}`);
+  if(wf.revueLe)   metaParts.push(`Dernière revue PMO : ${fmtDateTimeFR(wf.revueLe)}`);
+  if(effStatus === "brouillon"){
+    metaParts.push("Sauvegarde en brouillon pour reprendre plus tard, ou acquitte ta demande pour la revue PMO.");
+  } else if(effStatus === "soumise"){
+    metaParts.push("Dépose le fichier .json dans Teams pour que le PMO l'intègre dans le Portefeuille avant la revue.");
+  } else if(effStatus === "desynchronisee"){
+    metaParts.push("Ta Feuille de route ou tes charges ont été modifiées depuis la validation : prépare un avenant V+1.");
+  }
+  $("wfMetaText").textContent = metaParts.join(" · ");
+
+  // Visibilité des boutons d'action
+  const isDraft = effStatus === "brouillon";
+  const canSubmit = effStatus === "brouillon" || effStatus === "desynchronisee";
+  const showReopen = effStatus === "validee" || effStatus === "soumise" || effStatus === "desynchronisee";
+
+  $("btnSaveDraft").style.display = isDraft ? "inline-flex" : "none";
+  $("btnSubmitPmo").style.display = canSubmit ? "inline-flex" : "none";
+  $("btnReopenDraft").style.display = showReopen ? "inline-flex" : "none";
+
+  // Surligner l'étape active dans le Guide rapide (frise 4 temps)
+  const stepMap = { brouillon: "1", soumise: "2", revision_proposee: "4", validee: "4", desynchronisee: "1" };
+  const activeStep = stepMap[effStatus] || "1";
+  document.querySelectorAll("#guideCycleSteps .gc-step").forEach(el => {
+    const isAct = el.getAttribute("data-gc") === activeStep;
+    el.classList.toggle("gc-active", isAct);
+    const tag = el.querySelector(".gc-cur-tag");
+    if(tag) tag.style.display = isAct ? "inline-block" : "none";
+  });
+}
+
+function renderPmoReturnBanner(catalog){
+  const sec = $("pmoReturnSection");
+  const box = $("pmoReturnBanner");
+  const wf = pivotModel?.chargesProjet?.workflow;
+  if(!wf){ sec.style.display = "none"; return; }
+
+  const effStatus = getEffectiveWorkflowStatus(pivotModel);
+  const demandes = pivotModel?.chargesProjet?.demandes || [];
+
+  // Cas 1 : Validée avec notification non lue
+  if(effStatus === "validee" && wf.reponseNonLue){
+    sec.style.display = "block";
+    box.className = "pmo-return-banner ret-ok";
+    box.innerHTML = `
+      <div class="pmo-return-head">
+        <div>
+          <div class="pmo-return-title">🎉 Revue de projet réalisée — Ta demande de ressources (V${wf.revision}) est confirmée !</div>
+          <div style="font-size:12px; color:#166534; margin-top:3px;">
+            Arbitrage PMO du <b>${fmtDateTimeFR(wf.revueLe)}</b>${wf.revuePar ? ` par ${escapeHtml(wf.revuePar)}` : ""} · Socle PMO #${wf.pmoSyncVersion}. Toutes les dates et charges demandées sont validées.
+          </div>
+        </div>
+        <button type="button" class="btn small submit-pmo no-print" id="btnAckPmoOk">✅ J'ai pris connaissance</button>
+      </div>
+      ${wf.commentaireRevue ? `<div class="pmo-return-comment"><b>💬 Commentaire PMO :</b> ${escapeHtml(wf.commentaireRevue)}</div>` : ""}
+    `;
+    $("btnAckPmoOk")?.addEventListener("click", acknowledgePmoValidation);
+    return;
+  }
+
+  // Cas 2 : Révision proposée par le PMO (décalage de dates sur 1+ lignes)
+  if(effStatus === "revision_proposee"){
+    const shifted = demandes.filter(d => d.decisionPMO && d.decisionPMO.statut === "decalage_propose");
+    const acceptedCount = demandes.filter(d => d.decisionPMO && d.decisionPMO.statut === "acceptee").length;
+    const fdrBadCount = shifted.filter(d => computeFdrImpactForProposal(d, catalog).lvl === "bad").length;
+
+    const rowsHtml = shifted.map(d => {
+      const imp = computeFdrImpactForProposal(d, catalog);
+      const pMeta = POLES.find(p => p.code === d.pole) || POLES[0];
+      return `
+        <tr>
+          <td>
+            <b>${escapeHtml(d.chantierTitle)}</b>
+            <div class="muted" style="font-size:10.5px;">${escapeHtml(d.phase)}</div>
+          </td>
+          <td><span class="badge ${pMeta.bCls}">${pMeta.icon} ${d.pole}</span></td>
+          <td class="mono" style="font-weight:900; white-space:nowrap;">${fmtJ(d.joursDemandes)}<div style="font-size:9.5px; color:#166534; font-weight:700;">inchangée</div></td>
+          <td class="mono" style="white-space:nowrap;">${toFR(d.start)} ➔ ${toFR(d.end)}</td>
+          <td class="mono" style="font-weight:900; color:#9a3412; white-space:nowrap;">${toFR(d.decisionPMO.startPropose)} ➔ ${toFR(d.decisionPMO.endPropose)}</td>
+          <td>${escapeHtml(d.decisionPMO.motif || "Ajustement de charge équipe")}</td>
+          <td><span class="fdr-impact-badge imp-${imp.lvl}">${escapeHtml(imp.label)}</span></td>
+        </tr>
+      `;
+    }).join("");
+
+    sec.style.display = "block";
+    box.className = "pmo-return-banner";
+    box.innerHTML = `
+      <div class="pmo-return-head">
+        <div>
+          <div class="pmo-return-title">🔔 Retour de revue projet PMO — Proposition de décalage de dates sur ${shifted.length} sollicitation(s)</div>
+          <div style="font-size:12px; color:#7c2d12; margin-top:3px;">
+            Revue du <b>${fmtDateTimeFR(wf.revueLe)}</b>${wf.revuePar ? ` (${escapeHtml(wf.revuePar)})` : ""} · Socle PMO #${wf.pmoSyncVersion} ·
+            <b>${acceptedCount}</b> ligne(s) déjà confirmée(s), <b>${shifted.length}</b> décalage(s) proposé(s) à charge constante
+            ${fdrBadCount > 0 ? ` · <b style="color:#b91c1c;">⚠️ ${fdrBadCount} impact(s) Feuille de route détecté(s)</b>` : ""}.
+          </div>
+        </div>
+      </div>
+      ${wf.commentaireRevue ? `<div class="pmo-return-comment"><b>💬 Synthèse de séance PMO :</b> ${escapeHtml(wf.commentaireRevue)}</div>` : ""}
+      ${shifted.length > 0 ? `
+        <div class="pmo-diff-wrap">
+          <table class="pmo-diff-table">
+            <thead>
+              <tr>
+                <th>Chantier / Tâche</th>
+                <th>Équipe</th>
+                <th>Charge</th>
+                <th>Dates demandées</th>
+                <th>Dates proposées PMO</th>
+                <th>Motif PMO</th>
+                <th>Cohérence Feuille de route</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+        </div>
+      ` : ""}
+      <div class="pmo-return-actions no-print">
+        <button type="button" class="btn submit-pmo" id="btnAcceptPmoProp" title="Applique les dates proposées par le PMO sur tes sollicitations et valide le dossier">✅ Accepter les dates proposées</button>
+        <button type="button" class="btn warn-act" id="btnRevisePmoProp" title="Repasse le dossier en brouillon V+1 pour ajuster ton calendrier ou tes charges avant nouvelle soumission">✏️ Réviser &amp; préparer V+1</button>
+      </div>
+    `;
+    $("btnAcceptPmoProp")?.addEventListener("click", acceptPmoProposal);
+    $("btnRevisePmoProp")?.addEventListener("click", reopenForRevision);
+    return;
+  }
+
+  sec.style.display = "none";
+}
+
+function acknowledgePmoValidation(){
+  if(!pivotModel?.chargesProjet?.workflow) return;
+  pivotModel.chargesProjet.workflow.reponseNonLue = false;
+  saveProjectPivot(pivotModel);
+  renderAll();
+  toast("Notification PMO acquittée ✅", "#16a34a");
+}
+
+function acceptPmoProposal(){
+  if(!pivotModel) return;
+  ensureChargesProjetStructure(pivotModel);
+  const cp = pivotModel.chargesProjet;
+  const catalog = getChantierCatalog(pivotModel);
+  const shifted = cp.demandes.filter(d => d.decisionPMO && d.decisionPMO.statut === "decalage_propose");
+  const impacts = shifted.filter(d => computeFdrImpactForProposal(d, catalog).lvl === "bad");
+
+  const warnFdr = impacts.length > 0
+    ? `
+
+⚠️ Attention : ${impacts.length} décalage(s) dépassent actuellement les dates de ta Feuille de route. Pense ensuite à ajuster tes chantiers dans GOLD_FeuilleDeRoute.`
+    : "";
+
+  if(!confirm(`Appliquer les ${shifted.length} décalage(s) de dates proposés par le PMO et passer ta demande au statut Validée ?${warnFdr}`)) return;
+
+  const details = [];
+  shifted.forEach(d => {
+    const oldRange = `${toFR(d.start)} → ${toFR(d.end)}`;
+    if(d.decisionPMO.startPropose) d.start = d.decisionPMO.startPropose;
+    if(d.decisionPMO.endPropose)   d.end   = d.decisionPMO.endPropose;
+    d.decisionPMO.statut = "acceptee";
+    details.push(`${d.chantierTitle} [${d.pole}] : ${oldRange} ⇒ ${toFR(d.start)} → ${toFR(d.end)}`);
+  });
+
+  cp.workflow.statut = "validee";
+  cp.workflow.reponseNonLue = false;
+  recalcTeamsFromDemandes(pivotModel);
+  cp.workflow.fingerprintValide = computeDemandesFingerprint(pivotModel);
+
+  appendWorkflowHistory(pivotModel, {
+    auteur: "CDP",
+    action: "acceptation_cdp",
+    statutResultant: "validee",
+    resume: `Le CDP a accepté la proposition PMO (${shifted.length} décalage(s) intégré(s))`,
+    details
+  });
+
+  saveProjectPivot(pivotModel);
+  renderAll();
+  toast("Proposition PMO acceptée et intégrée ✅" + (impacts.length ? " (pense à recaler ta Feuille de route)" : ""), "#16a34a");
+}
+
+function reopenForRevision(){
+  if(!pivotModel) return;
+  ensureChargesProjetStructure(pivotModel);
+  const cp = pivotModel.chargesProjet;
+  const prevStat = getEffectiveWorkflowStatus(pivotModel);
+
+  if(!confirm("Repasser ce dossier en mode Brouillon pour préparer une révision (V+1) à soumettre à la prochaine revue PMO ?")) return;
+
+  cp.workflow.statut = "brouillon";
+  cp.workflow.reponseNonLue = false;
+  appendWorkflowHistory(pivotModel, {
+    auteur: "CDP",
+    action: "reouverture_cdp",
+    statutResultant: "brouillon",
+    resume: `Réouverture en brouillon depuis le statut « ${prevStat} » pour préparer V${(cp.workflow.revision || 0) + 1}`
+  });
+
+  saveProjectPivot(pivotModel);
+  renderAll();
+  toast("Dossier ouvert en Brouillon pour révision V+1 ✏️", "#2563eb");
+}
+
+function saveDraftAndDownload(){
+  if(!pivotModel) return;
+  flushQuickSaveNow();
+  ensureChargesProjetStructure(pivotModel);
+  pivotModel.chargesProjet.workflow.statut = "brouillon";
+  recalcTeamsFromDemandes(pivotModel);
+  saveProjectPivot(pivotModel);
+  downloadPivotJson("BROUILLON");
+  renderAll();
+  toast("Brouillon enregistré et téléchargé 💾", "#334155");
+}
+
+function openSubmitModal(){
+  if(!pivotModel) return;
+  flushQuickSaveNow();
+  ensureChargesProjetStructure(pivotModel);
+  const demandes = pivotModel.chargesProjet.demandes || [];
+  if(demandes.length === 0){
+    alert("Saisis au moins une sollicitation (ou 0 j vérifié) avant d'acquitter ta demande pour le PMO.");
+    return;
+  }
+
+  const catalog = getChantierCatalog(pivotModel);
+  const alerts = computeVigieAlerts(pivotModel, catalog).filter(a => a.lvl === "bad" || a.lvl === "warn");
+  const badUndated = demandes.filter(d => getEffectiveDays(d) > 0 && (!parseIsoDate(d.start) || !parseIsoDate(d.end) || parseIsoDate(d.end) < parseIsoDate(d.start)));
+
+  let alertHtml = "";
+  if(badUndated.length > 0){
+    alertHtml = `<div class="vigie-item bad">🔴 <b>Blocage :</b> ${badUndated.length} sollicitation(s) chiffrée(s) n'ont pas de dates valides. Complète leurs dates avant de soumettre.</div>`;
+    $("btnSubmitConfirm").disabled = true;
+    $("btnSubmitConfirm").style.opacity = "0.5";
+  } else {
+    $("btnSubmitConfirm").disabled = false;
+    $("btnSubmitConfirm").style.opacity = "1";
+    if(alerts.length > 0){
+      alertHtml = `<div class="vigie-item warn">🟠 <b>${alerts.length} point(s) de vigilance Vigie</b> (non bloquant) : tu peux tout de même acquitter ta demande.</div>`;
+    } else {
+      alertHtml = `<div class="vigie-item ok">🟢 Contrôles Vigie au vert : ta demande est propre et prête pour la revue PMO.</div>`;
+    }
+  }
+  $("submitVigieAlert").innerHTML = alertHtml;
+
+  const byPole = getPoleTotalsMap(pivotModel);
+  $("submitSummaryGrid").innerHTML = POLES.map(p => `
+    <div class="submit-pole-box">
+      <div class="sp-lbl">${p.icon} ${p.code}</div>
+      <div class="sp-val mono">${fmtJ(byPole[p.code])}</div>
+    </div>
+  `).join("");
+
+  const nextRev = (pivotModel.chargesProjet.workflow.revision || 0) + 1;
+  $("submitNextRevHint").textContent = `Cette soumission créera la Révision V${nextRev} (${demandes.length} ligne(s))`;
+  $("submitNote").value = pivotModel.chargesProjet.workflow.noteSoumission || "";
+  $("submitModal").classList.add("open");
+}
+
+function closeSubmitModal(){
+  $("submitModal").classList.remove("open");
+}
+
+function confirmSubmitToPmo(){
+  if(!pivotModel) return;
+  ensureChargesProjetStructure(pivotModel);
+  const cp = pivotModel.chargesProjet;
+  const note = ($("submitNote").value || "").trim();
+
+  cp.workflow.revision = (cp.workflow.revision || 0) + 1;
+  cp.workflow.statut = "soumise";
+  cp.workflow.soumiseLe = new Date().toISOString();
+  cp.workflow.noteSoumission = note;
+  cp.workflow.reponseNonLue = false;
+
+  // Remet les décisions en attente pour la nouvelle revue
+  cp.demandes.forEach(d => {
+    d.decisionPMO = { statut: "en_attente", startPropose: "", endPropose: "", motif: "" };
+  });
+
+  recalcTeamsFromDemandes(pivotModel);
+  appendWorkflowHistory(pivotModel, {
+    auteur: "CDP",
+    action: "soumission",
+    statutResultant: "soumise",
+    resume: note || `Demande V${cp.workflow.revision} acquittée par le CDP (${cp.demandes.length} sollicitation(s))`
+  });
+
+  saveProjectPivot(pivotModel);
+  const shouldDownload = $("chkDownloadOnSubmit")?.checked;
+  closeSubmitModal();
+  renderAll();
+
+  if(shouldDownload){
+    downloadPivotJson(`V${cp.workflow.revision}_SOUMISE`);
+  }
+  toast(`Demande V${cp.workflow.revision} acquittée et prête pour Teams 📤`, "#16a34a");
+}
+
+function openHistoryModal(){
+  if(!pivotModel) return;
+  ensureChargesProjetStructure(pivotModel);
+  const hist = pivotModel.chargesProjet.historique || [];
+  const cont = $("historyTimelineContainer");
+
+  const actionLabels = {
+    soumission:       "📤 Soumission CDP",
+    validation_pmo:   "🟢 Validation Revue PMO",
+    proposition_pmo:  "🟠 Proposition de décalage PMO",
+    acceptation_cdp:  "✅ Acceptation décalage par le CDP",
+    reouverture_cdp:  "✏️ Réouverture en brouillon (avenant)"
+  };
+
+  if(hist.length === 0){
+    cont.innerHTML = `<div style="padding:20px; text-align:center; color:var(--muted);">Aucun événement enregistré pour l'instant. L'historique démarre dès ta première soumission au PMO.</div>`;
+  } else {
+    cont.innerHTML = hist.slice().reverse().map(h => {
+      const cls = h.auteur === "PMO"
+        ? (h.statutResultant === "validee" ? "h-pmo-ok" : "h-pmo-rev")
+        : "h-cdp";
+      const actLbl = actionLabels[h.action] || h.action;
+      const detailsHtml = (h.details && h.details.length)
+        ? `<ul class="hist-details">${h.details.map(d => `<li>${escapeHtml(d)}</li>`).join("")}</ul>`
+        : "";
+      return `
+        <div class="hist-item ${cls}">
+          <div class="hist-top">
+            <span class="hist-title">${actLbl} — V${h.revision} ${h.pmoSyncVersion ? `(Socle PMO #${h.pmoSyncVersion})` : ""}</span>
+            <span class="hist-date mono">${fmtDateTimeFR(h.date)} · ${escapeHtml(h.auteur)}</span>
+          </div>
+          <div style="font-size:12px; color:#1e293b;">${escapeHtml(h.resume || "—")}</div>
+          <div class="hist-poles">
+            <span class="badge mono"><b>Total : ${fmtJ(h.totalJours)}</b></span>
+            <span class="badge b-etudes mono">ETUDES ${fmtJ(h.parPole?.ETUDES || 0)}</span>
+            <span class="badge b-piia mono">PIIA ${fmtJ(h.parPole?.PIIA || 0)}</span>
+            <span class="badge b-tirs mono">TIRS ${fmtJ(h.parPole?.TIRS || 0)}</span>
+            <span class="badge b-ssi mono">SSI ${fmtJ(h.parPole?.SSI || 0)}</span>
+          </div>
+          ${detailsHtml}
+        </div>
+      `;
+    }).join("");
+  }
+
+  $("historyFooterMeta").textContent = `${hist.length} événement(s) tracé(s) · Socle PMO #${pivotModel.chargesProjet.workflow.pmoSyncVersion || 0}`;
+  $("historyModal").classList.add("open");
+}
+
+function closeHistoryModal(){
+  $("historyModal").classList.remove("open");
 }
 
 function renderYearFilterOptions(metrics){
@@ -2876,11 +3851,13 @@ function handleQuickCellInput(inp, commitNow=false){
     }
   }
 
+  markWorkflowEditedByCdp();
   recalcTeamsFromDemandes(pivotModel);
   if(commitNow) flushQuickSaveNow();
   else scheduleQuickSave();
 
   refreshLiveMetricsInPlace(catalog);
+  renderWorkflowBar(computeTemporalMetrics(pivotModel), catalog);
 }
 
 function renderMatrix(catalog){
@@ -2953,6 +3930,8 @@ function renderMatrix(catalog){
         }
         let qcCls = "";
         let metaTxt = "";
+        let indHtml = "";
+        let cellTooltip = "Ouvrir la fiche détaillée (dates, compétence, acteur, commentaire justificatif)";
         if(single){
           qcCls = "has-val";
           if(safeNum(single.joursDemandes) === 0){
@@ -2961,14 +3940,27 @@ function renderMatrix(catalog){
           } else {
             metaTxt = single.competence || getActorLabel(pivotModel, single.actorId) || "";
           }
+          const inds = [];
+          if(single.comment){
+            inds.push(`<span class="cell-ind-pill ind-comment" title="💬 ${escapeHtml(single.comment)}">💬</span>`);
+            cellTooltip = `💬 ${single.comment}`;
+          }
+          if(single.decisionPMO?.statut === "decalage_propose"){
+            qcCls += " pmo-shifted";
+            inds.push(`<span class="cell-ind-pill ind-pmo-shift" title="Décalage PMO proposé : ${toFR(single.decisionPMO.startPropose)} → ${toFR(single.decisionPMO.endPropose)} (${escapeHtml(single.decisionPMO.motif || '')})">📅 Décalage PMO</span>`);
+          } else if(single.decisionPMO?.statut === "acceptee"){
+            qcCls += " pmo-accepted";
+            inds.push(`<span class="cell-ind-pill ind-pmo-ok" title="Validé en revue PMO">✓ PMO</span>`);
+          }
+          if(inds.length) indHtml = `<div class="cell-indicators">${inds.join("")}</div>`;
         }
         const valAttr = single ? String(single.joursDemandes) : "";
         const idAttr = single ? escapeHtml(single.id) : "";
 
         return `
           <td class="pole-col">
-            <div class="quick-cell ${qcCls}">
-              <button type="button" class="cell-gear-btn no-print" tabindex="-1" data-cell-key="${escapeHtml(item.key)}" data-cell-pole="${p.code}" title="Ouvrir la fiche détaillée (dates, compétence, acteur, scission par année)">⚙️</button>
+            <div class="quick-cell ${qcCls}" title="${escapeHtml(cellTooltip)}">
+              <button type="button" class="cell-gear-btn no-print" tabindex="-1" data-cell-key="${escapeHtml(item.key)}" data-cell-pole="${p.code}" title="${escapeHtml(cellTooltip)}">⚙️</button>
               <div class="qc-input-row">
                 <input type="number" class="quick-input" min="0" step="0.5" placeholder="—" value="${valAttr}"
                        data-q-key="${escapeHtml(item.key)}" data-q-pole="${p.code}" data-q-id="${idAttr}"
@@ -2976,6 +3968,7 @@ function renderMatrix(catalog){
                 <span class="qc-unit">j</span>
               </div>
               <div class="qc-meta" title="${escapeHtml(metaTxt)}">${escapeHtml(metaTxt)}</div>
+              ${indHtml}
             </div>
           </td>
         `;
@@ -2998,20 +3991,34 @@ function renderMatrix(catalog){
       poleTotals[p.code] = round1(poleTotals[p.code] + sumEff);
 
       const isZeroVerified = list.every(d => safeNum(d.joursDemandes) === 0);
+      const hasShifted = list.some(d => d.decisionPMO?.statut === "decalage_propose");
+      const allAccepted = list.length > 0 && list.every(d => d.decisionPMO?.statut === "acceptee");
+      const comments = list.map(d => d.comment).filter(Boolean);
+
       let cellCls = "has-val";
       if(isZeroVerified) cellCls += " st-zero";
       else if(list.length > 1) cellCls += " st-multi";
+      if(hasShifted) cellCls += " pmo-shifted";
+      else if(allAccepted) cellCls += " pmo-accepted";
 
       const mainTxt = isZeroVerified ? "✓ 0 j (vérifié)" : fmtJ(sumEff);
       const compPreview = list.map(d => d.competence || getActorLabel(pivotModel, d.actorId)).filter(Boolean).join(", ");
       const baseSub = compPreview || (list.length > 1 ? `${list.length} tranches · ⚙️` : "⚙️ Détail");
       const subTxt = isProratedCell ? `Part ${activeYearFilter} · ${baseSub}` : baseSub;
+      const tipTxt = comments.length ? `💬 ${comments.join(" | ")}` : `Clique pour ouvrir le détail (${subTxt})`;
+
+      const inds = [];
+      if(comments.length) inds.push(`<span class="cell-ind-pill ind-comment">💬</span>`);
+      if(hasShifted) inds.push(`<span class="cell-ind-pill ind-pmo-shift">📅 Décalage PMO</span>`);
+      else if(allAccepted) inds.push(`<span class="cell-ind-pill ind-pmo-ok">✓ PMO</span>`);
+      const indHtml = inds.length ? `<span class="cell-indicators">${inds.join("")}</span>` : "";
 
       return `
         <td class="pole-col">
-          <button type="button" class="cell-btn ${cellCls}" data-cell-key="${escapeHtml(item.key)}" data-cell-pole="${p.code}" title="Clique pour ouvrir le détail (${escapeHtml(subTxt)})">
+          <button type="button" class="cell-btn ${cellCls}" data-cell-key="${escapeHtml(item.key)}" data-cell-pole="${p.code}" title="${escapeHtml(tipTxt)}">
             <span class="cell-main mono">${mainTxt}</span>
             <span class="cell-sub">${escapeHtml(subTxt)}</span>
+            ${indHtml}
           </button>
         </td>
       `;
@@ -3251,6 +4258,22 @@ function loadDemandIntoForm(d, catalog){
 
   $("btnModalDelete").style.display = d ? "inline-flex" : "none";
   $("modalTitle").textContent = d ? `Modifier la sollicitation (${d.id})` : "Nouvelle sollicitation DNSI";
+
+  const pmoBox = $("modalPmoBox");
+  if(pmoBox){
+    if(d && d.decisionPMO && d.decisionPMO.statut === "decalage_propose"){
+      const imp = computeFdrImpactForProposal(d, catalog);
+      pmoBox.className = "modal-pmo-box visible";
+      pmoBox.innerHTML = `<b>📅 Décision PMO : décalage proposé (${toFR(d.decisionPMO.startPropose)} ➔ ${toFR(d.decisionPMO.endPropose)})</b><br/>` +
+        `<span>Motif : ${escapeHtml(d.decisionPMO.motif || "Ajustement capacitaire")} · <b>${escapeHtml(imp.label)}</b></span>`;
+    } else if(d && d.decisionPMO && d.decisionPMO.statut === "acceptee"){
+      pmoBox.className = "modal-pmo-box visible pmo-ok";
+      pmoBox.innerHTML = `<b>✅ Décision PMO : sollicitation validée</b>${d.decisionPMO.motif ? " — " + escapeHtml(d.decisionPMO.motif) : ""}`;
+    } else {
+      pmoBox.className = "modal-pmo-box";
+      pmoBox.innerHTML = "";
+    }
+  }
   updateSplitYearBanner();
   updateModalQuotaBox();
 }
@@ -3515,6 +4538,10 @@ function saveModalDemand(){
     return;
   }
 
+  const list = pivotModel.chargesProjet.demandes;
+  const prevRec = editingDemandId ? list.find(x => x.id === editingDemandId) : null;
+  const datesOrLoadChanged = !prevRec || prevRec.start !== start || prevRec.end !== end || prevRec.pole !== pole || round1(prevRec.joursDemandes) !== Math.max(0, round1(rawDem));
+
   const record = {
     id: editingDemandId || nextDemandId(pivotModel.chargesProjet.demandes),
     scope: catItem.scope,
@@ -3528,14 +4555,15 @@ function saveModalDemand(){
     joursDemandes: Math.max(0, round1(rawDem)),
     joursAccordes: null,
     statut: "demande",
-    comment: ($("mComment").value || "").trim()
+    comment: ($("mComment").value || "").trim(),
+    decisionPMO: datesOrLoadChanged ? null : (prevRec.decisionPMO || null)
   };
 
-  const list = pivotModel.chargesProjet.demandes;
   const idx = list.findIndex(x => x.id === record.id);
   if(idx >= 0) list[idx] = record;
   else list.push(record);
 
+  if(datesOrLoadChanged) markWorkflowEditedByCdp();
   recalcTeamsFromDemandes(pivotModel);
   saveProjectPivot(pivotModel);
   closeModal();
@@ -3547,6 +4575,7 @@ function deleteModalDemand(){
   if(!editingDemandId) return;
   if(!confirm(`Supprimer la sollicitation ${editingDemandId} ?`)) return;
   pivotModel.chargesProjet.demandes = pivotModel.chargesProjet.demandes.filter(x => x.id !== editingDemandId);
+  markWorkflowEditedByCdp();
   recalcTeamsFromDemandes(pivotModel);
   saveProjectPivot(pivotModel);
   closeModal();
@@ -3584,6 +4613,7 @@ function resyncDatesFromFdr(){
   });
 
   if(updated > 0){
+    markWorkflowEditedByCdp();
     recalcTeamsFromDemandes(pivotModel);
     saveProjectPivot(pivotModel);
     renderAll();
@@ -3627,17 +4657,18 @@ function bootstrapTransverseFromEnvelope(){
   toast("Enveloppe initialisée sur la ligne Transverse ⚡", "#2563eb");
 }
 
-function downloadPivotJson(){
+function downloadPivotJson(suffix=""){
   if(!pivotModel){ alert("Aucun projet chargé à sauvegarder."); return; }
   recalcTeamsFromDemandes(pivotModel);
   saveProjectPivot(pivotModel, { broadcast: true });
   const json = JSON.stringify(pivotModel, null, 2);
   const blob = new Blob([json], { type: "application/json" });
   const a = document.createElement("a");
-  const slug = (pivotModel.project?.title || pivotModel.project?.id || "projet").replace(/[^\w\-]+/g, "-");
+  const slug = (pivotModel.project?.id || pivotModel.project?.title || "projet").replace(/[^\w\-]+/g, "-");
   const d = new Date().toISOString().slice(0, 10);
+  const suf = (typeof suffix === "string" && suffix) ? `_${suffix}` : "";
   a.href = URL.createObjectURL(blob);
-  a.download = `GOLD_Pivot_${slug}_${d}.json`;
+  a.download = `GOLD_Pivot_${slug}${suf}_${d}.json`;
   document.body.appendChild(a);
   a.click();
   setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 0);
@@ -3712,7 +4743,19 @@ document.addEventListener("DOMContentLoaded", () => {
 
   $("btnAddDemand").addEventListener("click", openNewDemandModal);
   $("btnResyncDates").addEventListener("click", resyncDatesFromFdr);
-  $("btnSaveJson").addEventListener("click", downloadPivotJson);
+  $("btnSaveJson").addEventListener("click", () => downloadPivotJson());
+  $("btnSaveDraft").addEventListener("click", saveDraftAndDownload);
+  $("btnSubmitPmo").addEventListener("click", openSubmitModal);
+  $("btnReopenDraft").addEventListener("click", reopenForRevision);
+  $("btnOpenHistoryTop").addEventListener("click", openHistoryModal);
+  $("btnOpenHistoryWf").addEventListener("click", openHistoryModal);
+  $("btnSubmitClose").addEventListener("click", closeSubmitModal);
+  $("btnSubmitCancel").addEventListener("click", closeSubmitModal);
+  $("btnSubmitConfirm").addEventListener("click", confirmSubmitToPmo);
+  $("submitModal").addEventListener("click", e => { if(e.target === $("submitModal")) closeSubmitModal(); });
+  $("btnHistoryClose").addEventListener("click", closeHistoryModal);
+  $("btnHistoryCloseFoot").addEventListener("click", closeHistoryModal);
+  $("historyModal").addEventListener("click", e => { if(e.target === $("historyModal")) closeHistoryModal(); });
   $("btnPdf").addEventListener("click", () => window.print());
   $("btnRefresh").addEventListener("click", () => {
     pivotModel = loadProjectPivot();
@@ -3805,7 +4848,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const isOpen = (typeof forceState === "boolean") ? forceState : (sec.style.display === "none");
     sec.style.display = isOpen ? "block" : "none";
     btn.setAttribute("aria-expanded", String(isOpen));
-    btn.textContent = isOpen ? "❓ Masquer le guide" : "❓ Guide rapide";
+    btn.textContent = isOpen ? "❓ Masquer le guide" : "❓ Démarche & Guide";
   };
   $("btnToggleGuide").addEventListener("click", () => toggleGuide());
   $("btnCloseGuide").addEventListener("click", () => toggleGuide(false));
@@ -3886,6 +4929,8 @@ document.addEventListener("DOMContentLoaded", () => {
     if(e.key === "Escape"){
       if(activeTipBtn) hideHelpPopover();
       if($("demandModal").classList.contains("open")) closeModal();
+      if($("submitModal").classList.contains("open")) closeSubmitModal();
+      if($("historyModal").classList.contains("open")) closeHistoryModal();
     }
   });
 });
