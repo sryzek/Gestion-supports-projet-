@@ -4,7 +4,7 @@
 <link rel="icon" type="image/png" href="./icon.png" />
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Demande de Ressources DNSI — V2.0 (GOLD)</title>
+<title>Demande de Ressources DNSI — V2.1 (GOLD)</title>
 <link rel="manifest" href="./manifest.json" />
 <link rel="apple-touch-icon" href="./icon.png" />
 <meta name="theme-color" content="#C00000" />
@@ -53,16 +53,10 @@ html,body{
   padding:8px 12px 32px;
 }
 
-/* Sticky Header (aligné Fiche projet GOLD) */
-.sticky-header-group{
-  position:sticky;
-  top:0;
-  z-index:50;
+/* En-tête défilant naturellement (V2.1 : libère l'écran sur PC et Fold 8) */
+.page-header-group{
   background:var(--bg);
-  padding:8px 12px 10px;
-  margin:-8px -12px 0;
-  border-bottom:1px solid rgba(0,0,0,0.06);
-  box-shadow:0 6px 15px rgba(0,0,0,0.03);
+  padding:4px 0 6px;
 }
 
 .bar{
@@ -1694,18 +1688,278 @@ table.pmo-diff-table tr:last-child td{border-bottom:none;}
 .submit-pole-box .sp-lbl{font-size:11px; font-weight:800; color:var(--muted);}
 .submit-pole-box .sp-val{font-size:16px; font-weight:900; color:#0f172a; margin-top:2px;}
 
+
+/* === STYLES V2.1 : BARRE D'ONGLETS FIGÉE COMPACTE & ARCHITECTURE MULTI-ONGLETS === */
+.sticky-tab-bar{
+  position:sticky;
+  top:0;
+  z-index:60;
+  background:rgba(246,247,251,.96);
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+  margin:6px -12px 0;
+  padding:8px 12px 0;
+  border-bottom:1px solid #d1d5db;
+  box-shadow:0 4px 12px rgba(15,23,42,.06);
+}
+.sticky-tab-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-bottom:7px;
+}
+.sticky-wf-summary{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  flex-wrap:wrap;
+  min-width:0;
+}
+.sticky-wf-actions{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  flex-wrap:wrap;
+}
+.main-tabs-nav{
+  display:flex;
+  align-items:center;
+  gap:4px;
+  overflow-x:auto;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+  padding-bottom:0;
+}
+.main-tabs-nav::-webkit-scrollbar{display:none;}
+
+.main-tab-btn{
+  border:1px solid transparent;
+  border-bottom:none;
+  background:transparent;
+  color:#475569;
+  padding:8px 13px;
+  border-radius:11px 11px 0 0;
+  font-family:inherit;
+  font-size:12.5px;
+  font-weight:800;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  white-space:nowrap;
+  position:relative;
+  transition:background .15s ease, color .15s ease;
+}
+.main-tab-btn:hover{
+  background:rgba(15,23,42,.05);
+  color:#0f172a;
+}
+.main-tab-btn.active{
+  background:#fff;
+  color:var(--brand);
+  border-color:#d1d5db;
+  box-shadow:0 -2px 8px rgba(15,23,42,.04);
+}
+.main-tab-btn.active::after{
+  content:"";
+  position:absolute;
+  left:0; right:0; bottom:-1px;
+  height:2px;
+  background:#fff;
+}
+.tab-badge{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:18px;
+  height:18px;
+  padding:0 5px;
+  border-radius:999px;
+  font-size:10.5px;
+  font-weight:900;
+  background:#e2e8f0;
+  color:#334155;
+}
+.main-tab-btn.active .tab-badge{
+  background:rgba(192,0,0,.12);
+  color:var(--brand);
+}
+.tab-badge.tb-alert{
+  background:#ea580c;
+  color:#fff !important;
+}
+.tab-badge.tb-bad{
+  background:#dc2626;
+  color:#fff !important;
+}
+.tab-badge.tb-ok{
+  background:#16a34a;
+  color:#fff !important;
+}
+
+.tab-panel{
+  display:none;
+  padding-top:4px;
+}
+.tab-panel.active{
+  display:block;
+}
+
+/* Bandeau alerte compact sur l'onglet Saisie */
+.saisie-alert-strip{
+  display:none;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+  padding:8px 12px;
+  border-radius:12px;
+  font-size:12px;
+  font-weight:700;
+  border:1px solid #fdba74;
+  border-left:5px solid #ea580c;
+  background:#fff7ed;
+  color:#9a3412;
+}
+.saisie-alert-strip.visible{display:flex;}
+.saisie-alert-strip.sa-ok{
+  border-color:#86efac;
+  border-left-color:#16a34a;
+  background:#f0fdf4;
+  color:#166534;
+}
+.saisie-alert-strip.sa-bad{
+  border-color:#fca5a5;
+  border-left-color:#dc2626;
+  background:#fef2f2;
+  color:#991b1b;
+}
+
+/* Onglet Historique pleine page */
+.hist-kpi-strip{
+  display:grid;
+  grid-template-columns:repeat(4, 1fr);
+  gap:8px;
+  margin-bottom:12px;
+}
+@media (max-width: 720px){ .hist-kpi-strip{grid-template-columns:repeat(2, 1fr);} }
+.hist-kpi{
+  background:#f8fafc;
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:8px 11px;
+}
+.hist-kpi .hk-lbl{
+  font-size:10.5px;
+  font-weight:800;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+.hist-kpi .hk-val{
+  font-size:16px;
+  font-weight:900;
+  color:#0f172a;
+  margin-top:3px;
+}
+.hist-filters{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  flex-wrap:wrap;
+  margin-bottom:10px;
+}
+.hist-filter-btn{
+  border:1px solid var(--border);
+  background:#f8fafc;
+  color:#334155;
+  padding:5px 11px;
+  border-radius:999px;
+  font-size:11.5px;
+  font-weight:800;
+  cursor:pointer;
+  font-family:inherit;
+}
+.hist-filter-btn:hover{background:#e2e8f0;}
+.hist-filter-btn.active{
+  background:#0f172a;
+  color:#fff;
+  border-color:#0f172a;
+}
+
+/* Encart état neutre onglet Revue PMO */
+.pmo-empty-box{
+  padding:14px 16px;
+  border-radius:12px;
+  border:1px dashed #cbd5e1;
+  background:#f8fafc;
+  color:#475569;
+  font-size:12px;
+  line-height:1.45;
+}
+
+/* Bloc processus Teams dans onglet Démarche */
+.teams-flow-box{
+  margin-top:12px;
+  padding:11px 14px;
+  border-radius:12px;
+  background:#eff6ff;
+  border:1px solid #bfdbfe;
+  border-left:4px solid #2563eb;
+  color:#1e3a8a;
+  font-size:12px;
+  line-height:1.5;
+}
+.teams-chain{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:6px;
+  margin-top:7px;
+  font-weight:800;
+  font-size:11.5px;
+}
+.teams-node{
+  background:#fff;
+  border:1px solid #93c5fd;
+  border-radius:999px;
+  padding:3px 9px;
+  color:#1e3a8a;
+}
+
+/* Confort responsive Fold 8 & mobiles */
+@media (max-width: 720px){
+  .wrap{padding:6px 8px 24px;}
+  .bar{padding:6px 10px; border-radius:14px;}
+  .bar-inner{min-height:38px; padding:0 4px;}
+  .title .name{font-size:18px;}
+  .title .date{font-size:11.5px;}
+  .title .meta-line{font-size:11px;}
+  .toolbar{gap:5px;}
+  .toolbar .btn{padding:5px 9px; font-size:11px;}
+  .sticky-tab-bar{margin:4px -8px 0; padding:6px 8px 0;}
+  .main-tab-btn{padding:7px 10px; font-size:12px;}
+  #matrixContainer.matrix-scroll-wrap{max-height:76vh;}
+}
+
 /* Impression PDF A4 Paysage */
 @page{ size: A4 landscape; margin: 9mm; }
 @media print{
   *{-webkit-print-color-adjust:exact !important; print-color-adjust:exact !important;}
   html, body{background:#fff !important; font-size:10.5px !important;}
-  .sticky-header-group{
-    position:static !important; background:#fff !important;
+  .page-header-group{
+    background:#fff !important;
     padding:0 !important; margin:0 0 8px 0 !important;
-    box-shadow:none !important; border:none !important;
   }
-  .toolbar, .support-section, .no-print, .modal-backdrop, .toast, .page-ver, .view-tabs .tab-group, .help-tip, .help-popover, #quickGuideSection, .bulk-bar, .chk-col, .inline-status-select, .btn-submit-drafts, .countdown-bar, .cell-gear-btn, .fast-entry-toggle, .wf-actions, .pmo-return-actions{
+  .toolbar, .support-section, .no-print, .modal-backdrop, .toast, .page-ver, .view-tabs .tab-group, .help-tip, .help-popover, .bulk-bar, .chk-col, .inline-status-select, .btn-submit-drafts, .countdown-bar, .cell-gear-btn, .fast-entry-toggle, .wf-actions, .pmo-return-actions, .sticky-tab-bar, .saisie-alert-strip, .hist-filters, #tab-demarche{
     display:none !important;
+  }
+  #tab-synthese, #tab-saisie, #tab-revue{
+    display:block !important;
+  }
+  #tab-historique.has-print-history{
+    display:block !important;
   }
   .quick-cell{border-width:1px !important; min-height:22px !important; padding:2px 3px !important;}
   .qc-input-row{padding:0 !important;}
@@ -1732,8 +1986,8 @@ table.pmo-diff-table tr:last-child td{border-bottom:none;}
 
 <div class="wrap" id="printRoot">
 
-  <!-- En-tête figé uniforme GOLD -->
-  <div class="sticky-header-group">
+  <!-- En-tête défilant naturellement (V2.1 : libère l'écran PC & Fold 8) -->
+  <div class="page-header-group">
     <div class="bar">
       <div class="bar-inner">
         <div class="title">
@@ -1741,7 +1995,7 @@ table.pmo-diff-table tr:last-child td{border-bottom:none;}
           <div class="name" id="hdrProjectTitle">&lt;Aucun projet chargé&gt;</div>
           <div class="meta-line" id="hdrMeta">Importez un JSON pivot projet ou ouvrez depuis la Fiche projet</div>
         </div>
-        <div class="ver">V2.0 (GOLD)</div>
+        <div class="ver">V2.1 (GOLD)</div>
       </div>
     </div>
 
@@ -1751,9 +2005,7 @@ table.pmo-diff-table tr:last-child td{border-bottom:none;}
       <button type="button" class="btn secondary" id="btnSaveJson" title="Télécharge le JSON pivot complet (avec chargesProjet.demandes[] et totaux recalculés) prêt pour le PPM">💾 Sauvegarder pivot (.json)</button>
       <button type="button" class="btn secondary" id="btnImportJson" title="Charger un fichier JSON pivot projet (ex. GOLD_Pivot_SIGF.json)">📥 Importer pivot (.json)</button>
       <button type="button" class="btn secondary" id="btnRefresh" title="Recharger les dernières modifications depuis la mémoire locale partagée">🔄 Réactualiser</button>
-      <button type="button" class="btn dark" id="btnPdf" title="Imprimer ou enregistrer en PDF A4 Paysage (les aides interactives sont masquées automatiquement)">🖨️ Export PDF (A4)</button>
-      <button type="button" class="btn outline" id="btnOpenHistoryTop" title="Consulter l'historique complet des soumissions et décisions PMO">📜 Historique (<span id="histCountTop">0</span>)</button>
-      <button type="button" class="btn outline" id="btnToggleGuide" aria-expanded="false" aria-controls="quickGuideSection" title="Afficher ou masquer la démarche complète de gestion des ressources">❓ Démarche &amp; Guide</button>
+      <button type="button" class="btn dark" id="btnPdf" title="Imprimer ou enregistrer en PDF A4 Paysage (Synthèse + Saisie + Revue)">🖨️ Export PDF (A4)</button>
       <input type="file" id="importInput" accept=".json,application/json" style="display:none" />
 
       <span id="sentinellePill" class="sentinelle-pill">🛡️ SENTINELLE ACTIVE</span>
@@ -1783,11 +2035,6 @@ table.pmo-diff-table tr:last-child td{border-bottom:none;}
         </div>
       </div>
     </div>
-
-    <!-- Barre Compte à rebours d'enveloppe figée en permanence (V1.5) -->
-    <div class="countdown-bar no-print" id="countdownBar" aria-live="polite">
-      <div class="countdown-grid" id="countdownGrid"></div>
-    </div>
   </div>
 
   <!-- État vide si aucun JSON pivot chargé -->
@@ -1800,202 +2047,314 @@ table.pmo-diff-table tr:last-child td{border-bottom:none;}
     <button type="button" class="btn" id="btnEmptyImport">📥 Importer un JSON pivot projet</button>
   </section>
 
-  <!-- CONTENU PRINCIPAL -->
+  <!-- CONTENU PRINCIPAL STRUCTURÉ EN 5 ONGLETS -->
   <div id="mainContent" style="display:none;">
 
-    <!-- GUIDE RAPIDE & DÉMARCHE RESSOURCES (replié par défaut, V2.0) -->
-    <section class="section no-print" id="quickGuideSection" style="display:none;">
-      <div class="guide-drawer">
-        <div class="guide-head">
-          <div style="font-weight:900; font-size:13px; color:#111827;">
-            ❓ Démarche de gestion des ressources DNSI — Le cycle en 4 temps (CDP ↔ PMO)
-          </div>
-          <button type="button" class="btn small outline" id="btnCloseGuide">✕ Fermer le guide</button>
+    <!-- BARRE DE PILOTAGE & NAVIGATION ONGLETS FIGÉE (FINE ET COMPACTE) -->
+    <div class="sticky-tab-bar no-print" id="stickyTabBar">
+      <div class="sticky-tab-top">
+        <div class="sticky-wf-summary">
+          <span class="wf-status-pill wf-pill-brouillon" id="stickyWfPill">📝 Brouillon</span>
+          <span class="badge mono" id="stickyWfRev">V0 · PMO #0</span>
         </div>
-        <div class="guide-cycle" id="guideCycleSteps">
-          <div class="gc-step" data-gc="1">
-            <div class="gc-step-title"><span>1. 📝 Brouillon (CDP)</span><span class="gc-cur-tag" style="display:none;">En cours</span></div>
-            Ventile tes charges globales sur les chantiers de ta Feuille de route × 4 équipes DNSI. Ajoute un commentaire justificatif via <b>⚙️</b>. Tu peux sauvegarder en brouillon et reprendre plus tard.
-          </div>
-          <div class="gc-step" data-gc="2">
-            <div class="gc-step-title"><span>2. 📤 Acquittement (CDP → Teams)</span><span class="gc-cur-tag" style="display:none;">En cours</span></div>
-            Quand ta saisie est prête, clique sur <b>Acquitter &amp; soumettre au PMO</b> puis dépose ton fichier <span class="mono">.json</span> dans l'espace Teams de la revue projet.
-          </div>
-          <div class="gc-step" data-gc="3">
-            <div class="gc-step-title"><span>3. ⚖️ Revue PMO &amp; Équipes</span><span class="gc-cur-tag" style="display:none;">En cours</span></div>
-            En revue, le PMO croise tous les projets avec la capacité Projet/MCO de chaque équipe. Il valide ce qui passe ou propose un <b>décalage de dates</b> (sans réduire ta charge).
-          </div>
-          <div class="gc-step" data-gc="4">
-            <div class="gc-step-title"><span>4. 🔔 Réponse &amp; Calage FDR</span><span class="gc-cur-tag" style="display:none;">En cours</span></div>
-            Récupère ton <span class="mono">.json</span> mis à jour dans Teams : l'outil t'alerte sur la décision PMO et sur les impacts Feuille de route. Accepte le décalage ou prépare une révision V+1.
-          </div>
-        </div>
-        <div class="guide-steps">
-          <div class="guide-step">
-            <div style="margin-bottom:4px;"><span class="guide-step-num">⚡</span><b>Saisie rapide tableur</b></div>
-            Tape directement tes jours dans la grille (<b>Tab</b> = équipe suivante, <b>Entrée</b> = ligne suivante, <b>0</b> = vérifié non concerné). La barre compte à rebours figée en haut suit ton enveloppe en direct.
-          </div>
-          <div class="guide-step">
-            <div style="margin-bottom:4px;"><span class="guide-step-num">💬</span><b>Justifier pour la revue</b></div>
-            Clique sur <b>⚙️</b> pour préciser la compétence, l'acteur pressenti, scinder par année ou écrire un <b>commentaire justificatif</b> : ce commentaire s'affichera en tooltip au PMO en séance.
-          </div>
-          <div class="guide-step">
-            <div style="margin-bottom:4px;"><span class="guide-step-num">🛡️</span><b>Garde-fou &amp; Historique</b></div>
-            Si tu modifies ta Feuille de route après validation, l'outil passe automatiquement en alerte <b>Avenant requis</b>. Toutes les versions et décisions restent consultables dans <b>📜 Historique</b>.
-          </div>
+        <div class="sticky-wf-actions">
+          <button type="button" class="btn small outline" id="btnStickySaveDraft" title="Enregistrer en brouillon et télécharger le JSON">💾 Brouillon</button>
+          <button type="button" class="btn small submit-pmo" id="btnStickySubmitPmo" title="Acquitter et soumettre la demande au PMO">📤 Acquitter &amp; soumettre</button>
+          <button type="button" class="btn small warn-act" id="btnStickyReopenDraft" style="display:none;" title="Préparer une nouvelle révision en brouillon (avenant V+1)">✏️ Avenant V+1</button>
         </div>
       </div>
-    </section>
 
-    <!-- 0. CYCLE DE VIE DE LA DEMANDE (WORKFLOW CDP ↔ PMO) -->
-    <section class="section" id="workflowSection">
-      <div class="wf-bar wf-brouillon" id="wfBar">
-        <div class="wf-left">
-          <div class="wf-top-row">
-            <span class="wf-status-pill wf-pill-brouillon" id="wfStatusPill">📝 Brouillon</span>
-            <span class="badge mono" id="wfRevBadge">Révision V0 · Socle PMO #0</span>
-            <button type="button" class="help-tip no-print" data-tip-title="Cycle de vie de la demande" data-tip="Brouillon : saisie en cours (non arbitrée). Soumise : demande acquittée par le CDP et prête pour la revue PMO (à déposer sur Teams). Validée : confirmée en revue. Révision proposée : le PMO propose un décalage de dates (charge intacte). Désynchronisée : ta Feuille de route ou tes charges ont changé depuis la dernière validation." aria-label="Aide Cycle de vie">i</button>
-          </div>
-          <div class="wf-meta" id="wfMetaText">En cours de préparation : sauvegarde en brouillon pour reprendre plus tard, ou acquitte ta demande pour la revue PMO.</div>
-        </div>
-        <div class="wf-actions no-print" id="wfActions">
-          <button type="button" class="btn small outline" id="btnSaveDraft" title="Enregistre ton travail en brouillon local et télécharge le pivot JSON pour reprendre plus tard">💾 Sauvegarder brouillon</button>
-          <button type="button" class="btn small submit-pmo" id="btnSubmitPmo" title="Acquitte formellement ta demande de ressources, fige une version dans l'historique et prépare l'export JSON pour Teams">📤 Acquitter &amp; soumettre au PMO</button>
-          <button type="button" class="btn small warn-act" id="btnReopenDraft" style="display:none;" title="Ouvre une nouvelle révision en brouillon (avenant) pour modifier tes sollicitations et repasser en revue PMO">✏️ Préparer un avenant (V+1)</button>
-          <button type="button" class="btn small secondary" id="btnOpenHistoryWf" title="Afficher la frise chronologique des versions et arbitrages PMO">📜 Historique (<span id="histCountWf">0</span>)</button>
-        </div>
+      <nav class="main-tabs-nav" role="tablist" aria-label="Vues Ressources DNSI">
+        <button type="button" class="main-tab-btn active" role="tab" aria-selected="true" data-tab="saisie" id="tabBtn-saisie">
+          <span>📋 Saisie</span>
+          <span class="tab-badge mono" id="tabBadgeSaisie">0</span>
+        </button>
+        <button type="button" class="main-tab-btn" role="tab" aria-selected="false" data-tab="synthese" id="tabBtn-synthese">
+          <span>📊 Synthèse &amp; Projection</span>
+        </button>
+        <button type="button" class="main-tab-btn" role="tab" aria-selected="false" data-tab="revue" id="tabBtn-revue">
+          <span>⚖️ Contrôles &amp; Revue PMO</span>
+          <span class="tab-badge" id="tabBadgeRevue" style="display:none;">0</span>
+        </button>
+        <button type="button" class="main-tab-btn" role="tab" aria-selected="false" data-tab="historique" id="tabBtn-historique">
+          <span>📜 Historique</span>
+          <span class="tab-badge mono" id="tabBadgeHist">0</span>
+        </button>
+        <button type="button" class="main-tab-btn" role="tab" aria-selected="false" data-tab="demarche" id="tabBtn-demarche">
+          <span>❓ Démarche</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- ======================================================
+         ONGLET 1 : SAISIE (ÉCRAN PRINCIPAL DE TRAVAIL)
+    ======================================================= -->
+    <div class="tab-panel active" id="tab-saisie" role="tabpanel">
+
+      <!-- Bandeau alerte 1 ligne si retour PMO ou désynchronisation -->
+      <section class="section no-print" id="saisieAlertSection" style="display:none;">
+        <div class="saisie-alert-strip" id="saisieAlertStrip"></div>
+      </section>
+
+      <!-- Barre Compte à rebours d'enveloppe (uniquement là où tu saisis) -->
+      <div class="countdown-bar no-print" id="countdownBar" aria-live="polite" style="margin-top:8px;">
+        <div class="countdown-grid" id="countdownGrid"></div>
       </div>
-    </section>
 
-    <!-- 0bis. BANDEAU NOTIFICATION RETOUR DE REVUE PMO (affiché si réponse PMO à traiter) -->
-    <section class="section" id="pmoReturnSection" style="display:none;">
-      <div class="pmo-return-banner" id="pmoReturnBanner"></div>
-    </section>
-
-    <!-- 1. SYNTHÈSE KPI PAR PÔLE & PAR ANNÉE -->
-    <section class="section">
-      <div class="kpi-sect-head">
-        <div class="sect" style="margin:0;">
-          <span>📊 Synthèse des sollicitations par pôle DNSI &amp; par année
-            <button type="button" class="help-tip" data-tip-title="Synthèse par pôle &amp; par année" data-tip="Affiche ton besoin total par pôle DNSI et son découpage automatique par année (ex. 2026 / 2027) au prorata des jours ouvrés. La synthèse annuelle chargesProjet.byYear est enregistrée automatiquement dans le JSON pivot pour l'arbitrage dans Gouvernance-PMO." aria-label="Aide Synthèse par pôle">i</button>
-          </span>
-        </div>
-        <div class="year-filter-wrap">
-          <span class="badge print-only" id="printYearBadge">Exercice : Toutes les années</span>
-          <div class="no-print" style="display:inline-flex; align-items:center; gap:4px;">
-            <select id="filterYear" class="filter-select year-select" title="Filtrer l'affichage (KPI, Matrice, Liste et Projection mensuelle) sur un exercice annuel précis">
-              <option value="all">📅 Toutes les années (Total projet)</option>
-            </select>
-            <button type="button" class="help-tip" data-tip-title="Filtre d'exercice annuel" data-tip="Permet d'isoler la charge qui tombe sur une année précise (ex. 2026 ou 2027) au prorata des jours ouvrés, sans modifier tes données globales. Utile pour vérifier l'atterrissage d'un exercice avant export vers le PPM." aria-label="Aide Filtre exercice annuel">i</button>
-          </div>
-        </div>
-      </div>
-      <div class="kpi-grid" id="kpiGrid"></div>
-    </section>
-
-    <!-- 2. ASSISTANT ENVELOPPE INITIALE (affiché si enveloppe existante avant ventilation complète) -->
-    <section class="section no-print">
-      <div class="assistant-banner" id="assistantBanner">
-        <div class="assistant-head">
-          <div>
-            <b>🧭 Assistant de ventilation — Enveloppe initiale détectée (<span id="assistTotalInit">0</span> j)</b>
-            <button type="button" class="help-tip" data-tip-title="Assistant de ventilation" data-tip="Garde en repère ton enveloppe macro déclarée au départ dans la Fiche projet (chargesProjet.teams). Il calcule en direct ce qu'il reste à répartir sur tes chantiers datés pour ne rien perdre." aria-label="Aide Assistant de ventilation">i</button>
-            <div style="font-size:11.5px; margin-top:2px;">
-              Compare tes sollicitations datées par chantier avec l'enveloppe macro initialement déclarée dans <span class="mono">chargesProjet.teams</span>.
+      <!-- PLAN DE SOLLICITATION UNIQUE (TABLEUR TÂCHES FEUILLE DE ROUTE × 4 PÔLES) -->
+      <section class="section">
+        <div class="box">
+          <div class="view-tabs">
+            <div class="sect" style="margin:0;">
+              <span>📋 Plan de sollicitation (tâches &amp; jalons issus de la Feuille de route)
+                <button type="button" class="help-tip" data-tip-title="Plan de sollicitation DNSI" data-tip="Les lignes de ce tableau proviennent directement des phases, tâches et jalons de ta Feuille de route (+ 1 ligne Pilotage &amp; Transverse). Tu y exprimes ton besoin en jours par pôle ; l'arbitrage global se fait ensuite dans Gouvernance-PMO." aria-label="Aide Plan de sollicitation">i</button>
+              </span>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+              <span class="badge mono" id="demandsCountBadge" title="Nombre de sollicitations datées enregistrées dans le projet">0 sollicitation</span>
+              <select id="filterYearSaisie" class="filter-select year-select no-print" title="Filtrer la grille sur un exercice annuel précis">
+                <option value="all">📅 Toutes années</option>
+              </select>
+              <div class="no-print" style="display:inline-flex; align-items:center; gap:4px;">
+                <select id="filterPole" class="filter-select" title="Filtrer la grille sur un seul pôle DNSI">
+                  <option value="all">Tous pôles</option>
+                  <option value="ETUDES">📐 ETUDES</option>
+                  <option value="PIIA">🔗 PIIA</option>
+                  <option value="TIRS">🖥️ TIRS</option>
+                  <option value="SSI">🛡️ SSI</option>
+                </select>
+                <button type="button" class="help-tip" data-tip-title="Filtre par pôle DNSI" data-tip="Isole un seul pôle (ex. PIIA) dans la grille pour relire rapidement toutes tes demandes sur cette équipe." aria-label="Aide Filtre pôle">i</button>
+              </div>
             </div>
           </div>
-          <div style="display:flex; gap:6px; flex-wrap:wrap;">
-            <button type="button" class="btn small" id="btnBootstrapTransverse" title="Crée 1 ligne de pilotage/transverse par pôle à partir de l'enveloppe initiale pour démarrer rapidement">⚡ Initialiser en Transverse</button>
-            <button type="button" class="btn small btn-adopt-env" id="btnAdoptEnvelope" style="display:none;" title="Recale l'enveloppe de référence sur le total actuellement saisi par pôle pour valider le nouveau chiffrage">🎯 Adopter le total saisi comme nouvelle enveloppe</button>
-            <button type="button" class="btn small outline" id="btnDismissAssist" title="Masquer l'assistant pour cette session">Masquer</button>
+
+          <div id="viewMatrix">
+            <div class="matrix-subbar no-print">
+              <div style="font-size:11.5px; color:var(--muted);" id="matrixHintText">
+                💡 <b>Mode tableur actif :</b> tape tes jours directement dans les cases (<b>Tab</b> = pôle suivant, <b>Entrée</b> = ligne suivante, <b>0</b> = vérifié non sollicité) et clique sur <b>⚙️</b> pour le détail (compétence, acteur, dates, commentaire justificatif, scission annuelle).
+              </div>
+              <div style="display:inline-flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                <div style="display:inline-flex; align-items:center; gap:4px;">
+                  <label class="fast-entry-toggle" title="Active ou désactive la saisie directe façon tableur dans chaque case">
+                    <input type="checkbox" id="chkFastEntry" checked />
+                    <span>⚡ Saisie rapide</span>
+                  </label>
+                  <button type="button" class="help-tip" data-tip-title="Saisie rapide (façon tableur)" data-tip="Permet de taper tes jours directement dans la grille sans ouvrir de fenêtre à chaque case, tout en voyant la barre compte à rebours décroître. Les cases multi-lignes (ex. scindées 2026/2027) ouvrent la fiche détaillée pour éviter tout écrasement." aria-label="Aide Saisie rapide">i</button>
+                </div>
+                <div style="display:inline-flex; align-items:center; gap:4px;">
+                  <label class="milestone-toggle" id="milestoneToggleWrap" title="Masque les dates ponctuelles d'un jour (jalons) qui ne portent aucune charge pour se concentrer sur les chantiers">
+                    <input type="checkbox" id="chkHideMilestones" />
+                    <span>◆ Masquer les jalons ponctuels (<span id="milestonesCount">0</span>)</span>
+                  </label>
+                  <button type="button" class="help-tip" data-tip-title="Jalons ponctuels (1 jour)" data-tip="Les jalons (début = fin, ex. Lancement ou Démarrage) proviennent de ta Feuille de route. Coche cette case pour alléger la grille et n'afficher que tes vrais chantiers. Garde-fou : si un jalon porte déjà des jours saisis, il reste toujours affiché." aria-label="Aide Jalons ponctuels">i</button>
+                </div>
+              </div>
+            </div>
+            <div class="table-wrap matrix-scroll-wrap" id="matrixContainer"></div>
           </div>
         </div>
-        <div class="assistant-grid" id="assistantGrid"></div>
-      </div>
-    </section>
+      </section>
+    </div>
 
-    <!-- 3. CONTRÔLES DE COHÉRENCE (ESPRIT VIGIE) -->
-    <section class="section">
-      <div class="box">
-        <div class="sect">
-          <span>🛡️ Contrôles de cohérence &amp; RACI (Vigie Ressources)
-            <button type="button" class="help-tip" data-tip-title="Vigie Ressources" data-tip="Vérifie automatiquement la qualité de ton chiffrage avant export vers la Gouvernance : dates manquantes ou décalées avec la Feuille de route, pôles non encore évalués et pôles en Responsable (R) dans le RACI sans charge prévue." aria-label="Aide Vigie Ressources">i</button>
-          </span>
-          <small id="vigieSummary">Analyse automatique</small>
-        </div>
-        <div class="vigie-list" id="vigieList"></div>
-      </div>
-    </section>
+    <!-- ======================================================
+         ONGLET 2 : SYNTHÈSE & PROJECTION (KPI + ENVELOPPE + HEATMAP)
+    ======================================================= -->
+    <div class="tab-panel" id="tab-synthese" role="tabpanel">
 
-    <!-- 4. PLAN DE SOLLICITATION UNIQUE (TABLEUR TÂCHES FEUILLE DE ROUTE × 4 PÔLES) -->
-    <section class="section">
-      <div class="box">
-        <div class="view-tabs">
+      <!-- 1. SYNTHÈSE KPI PAR PÔLE & PAR ANNÉE -->
+      <section class="section">
+        <div class="kpi-sect-head">
           <div class="sect" style="margin:0;">
-            <span>📋 Plan de sollicitation (tâches &amp; jalons issus de la Feuille de route)
-              <button type="button" class="help-tip" data-tip-title="Plan de sollicitation DNSI" data-tip="Les lignes de ce tableau proviennent directement des phases, tâches et jalons de ta Feuille de route (+ 1 ligne Pilotage &amp; Transverse). Tu y exprimes ton besoin en jours par pôle ; l'arbitrage global se fait ensuite dans Gouvernance-PMO." aria-label="Aide Plan de sollicitation">i</button>
+            <span>📊 Synthèse des sollicitations par pôle DNSI &amp; par année
+              <button type="button" class="help-tip" data-tip-title="Synthèse par pôle &amp; par année" data-tip="Affiche ton besoin total par pôle DNSI et son découpage automatique par année (ex. 2026 / 2027) au prorata des jours ouvrés. La synthèse annuelle chargesProjet.byYear est enregistrée automatiquement dans le JSON pivot pour l'arbitrage dans Gouvernance-PMO." aria-label="Aide Synthèse par pôle">i</button>
             </span>
           </div>
-          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-            <span class="badge mono" id="demandsCountBadge" title="Nombre de sollicitations datées enregistrées dans le projet">0 sollicitation</span>
+          <div class="year-filter-wrap">
+            <span class="badge print-only" id="printYearBadge">Exercice : Toutes les années</span>
             <div class="no-print" style="display:inline-flex; align-items:center; gap:4px;">
-              <select id="filterPole" class="filter-select" title="Filtrer la grille sur un seul pôle DNSI">
-                <option value="all">Tous pôles</option>
-                <option value="ETUDES">📐 ETUDES</option>
-                <option value="PIIA">🔗 PIIA</option>
-                <option value="TIRS">🖥️ TIRS</option>
-                <option value="SSI">🛡️ SSI</option>
+              <select id="filterYear" class="filter-select year-select" title="Filtrer l'affichage (KPI, Matrice et Projection mensuelle) sur un exercice annuel précis">
+                <option value="all">📅 Toutes les années (Total projet)</option>
               </select>
-              <button type="button" class="help-tip" data-tip-title="Filtre par pôle DNSI" data-tip="Isole un seul pôle (ex. PIIA) dans la grille pour relire rapidement toutes tes demandes sur cette équipe." aria-label="Aide Filtre pôle">i</button>
+              <button type="button" class="help-tip" data-tip-title="Filtre d'exercice annuel" data-tip="Permet d'isoler la charge qui tombe sur une année précise (ex. 2026 ou 2027) au prorata des jours ouvrés, sans modifier tes données globales. Utile pour vérifier l'atterrissage d'un exercice avant export vers le PPM." aria-label="Aide Filtre exercice annuel">i</button>
             </div>
           </div>
         </div>
+        <div class="kpi-grid" id="kpiGrid"></div>
+      </section>
 
-        <!-- VUE UNIQUE TABLEUR -->
-        <div id="viewMatrix">
-          <div class="matrix-subbar no-print">
-            <div style="font-size:11.5px; color:var(--muted);" id="matrixHintText">
-              💡 <b>Mode tableur actif :</b> tape tes jours directement dans les cases (<b>Tab</b> = pôle suivant, <b>Entrée</b> = ligne suivante, <b>0</b> = vérifié non sollicité) et clique sur <b>⚙️</b> pour le détail (compétence, acteur, dates, scission annuelle).
+      <!-- 2. ASSISTANT ENVELOPPE INITIALE -->
+      <section class="section no-print">
+        <div class="assistant-banner" id="assistantBanner">
+          <div class="assistant-head">
+            <div>
+              <b>🧭 Assistant de ventilation — Enveloppe initiale détectée (<span id="assistTotalInit">0</span> j)</b>
+              <button type="button" class="help-tip" data-tip-title="Assistant de ventilation" data-tip="Garde en repère ton enveloppe macro déclarée au départ dans la Fiche projet (chargesProjet.teams). Il calcule en direct ce qu'il reste à répartir sur tes chantiers datés pour ne rien perdre." aria-label="Aide Assistant de ventilation">i</button>
+              <div style="font-size:11.5px; margin-top:2px;">
+                Compare tes sollicitations datées par chantier avec l'enveloppe macro initialement déclarée dans <span class="mono">chargesProjet.teams</span>.
+              </div>
             </div>
-            <div style="display:inline-flex; align-items:center; gap:8px; flex-wrap:wrap;">
-              <div style="display:inline-flex; align-items:center; gap:4px;">
-                <label class="fast-entry-toggle" title="Active ou désactive la saisie directe façon tableur dans chaque case">
-                  <input type="checkbox" id="chkFastEntry" checked />
-                  <span>⚡ Saisie rapide</span>
-                </label>
-                <button type="button" class="help-tip" data-tip-title="Saisie rapide (façon tableur)" data-tip="Permet de taper tes jours directement dans la grille sans ouvrir de fenêtre à chaque case, tout en voyant la barre compte à rebours décroître en haut. Les cases multi-lignes (ex. scindées 2026/2027) ouvrent la fiche détaillée pour éviter tout écrasement." aria-label="Aide Saisie rapide">i</button>
-              </div>
-              <div style="display:inline-flex; align-items:center; gap:4px;">
-                <label class="milestone-toggle" id="milestoneToggleWrap" title="Masque les dates ponctuelles d'un jour (jalons) qui ne portent aucune charge pour se concentrer sur les chantiers">
-                  <input type="checkbox" id="chkHideMilestones" />
-                  <span>◆ Masquer les jalons ponctuels (<span id="milestonesCount">0</span>)</span>
-                </label>
-                <button type="button" class="help-tip" data-tip-title="Jalons ponctuels (1 jour)" data-tip="Les jalons (début = fin, ex. Lancement ou Démarrage) proviennent de ta Feuille de route. Coche cette case pour alléger la grille et n'afficher que tes vrais chantiers. Garde-fou : si un jalon porte déjà des jours saisis, il reste toujours affiché." aria-label="Aide Jalons ponctuels">i</button>
-              </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" class="btn small" id="btnBootstrapTransverse" title="Crée 1 ligne de pilotage/transverse par pôle à partir de l'enveloppe initiale pour démarrer rapidement">⚡ Initialiser en Transverse</button>
+              <button type="button" class="btn small btn-adopt-env" id="btnAdoptEnvelope" style="display:none;" title="Recale l'enveloppe de référence sur le total actuellement saisi par pôle pour valider le nouveau chiffrage">🎯 Adopter le total saisi comme nouvelle enveloppe</button>
+              <button type="button" class="btn small outline" id="btnDismissAssist" title="Masquer l'assistant pour cette session">Masquer</button>
             </div>
           </div>
-          <div class="table-wrap matrix-scroll-wrap" id="matrixContainer"></div>
+          <div class="assistant-grid" id="assistantGrid"></div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- 5. HEATMAP MENSUELLE DU PROJET (PROJECTION TEMPORELLE) -->
-    <section class="section">
-      <div class="box">
-        <div class="sect">
-          <span>📆 Projection mensuelle des sollicitations DNSI (jours ouvrés au prorata)
-            <button type="button" class="help-tip" data-tip-title="Projection mensuelle (Heatmap)" data-tip="Répartit automatiquement chaque sollicitation sur les jours ouvrés (lundi à vendredi) entre sa date de début et sa date de fin. Survole une cellule colorée pour voir les chantiers qui créent la charge sur ce mois." aria-label="Aide Projection mensuelle">i</button>
-          </span>
-          <small id="heatLegend">Survol d'une cellule = détail des chantiers contributeurs • Prêt pour consolidation PPM</small>
+      <!-- 3. HEATMAP MENSUELLE DU PROJET (PROJECTION TEMPORELLE) -->
+      <section class="section">
+        <div class="box">
+          <div class="sect">
+            <span>📆 Projection mensuelle des sollicitations DNSI (jours ouvrés au prorata)
+              <button type="button" class="help-tip" data-tip-title="Projection mensuelle (Heatmap)" data-tip="Répartit automatiquement chaque sollicitation sur les jours ouvrés (lundi à vendredi) entre sa date de début et sa date de fin. Survole une cellule colorée pour voir les chantiers qui créent la charge sur ce mois." aria-label="Aide Projection mensuelle">i</button>
+            </span>
+            <small id="heatLegend">Survol d'une cellule = détail des chantiers contributeurs • Prêt pour consolidation PPM</small>
+          </div>
+          <div class="table-wrap" id="heatmapContainer"></div>
         </div>
-        <div class="table-wrap" id="heatmapContainer"></div>
-      </div>
-    </section>
+      </section>
+    </div>
+
+    <!-- ======================================================
+         ONGLET 3 : CONTRÔLES & REVUE PMO
+    ======================================================= -->
+    <div class="tab-panel" id="tab-revue" role="tabpanel">
+
+      <!-- CYCLE DE VIE COMPLET -->
+      <section class="section" id="workflowSection">
+        <div class="wf-bar wf-brouillon" id="wfBar">
+          <div class="wf-left">
+            <div class="wf-top-row">
+              <span class="wf-status-pill wf-pill-brouillon" id="wfStatusPill">📝 Brouillon</span>
+              <span class="badge mono" id="wfRevBadge">Révision V0 · Socle PMO #0</span>
+              <button type="button" class="help-tip no-print" data-tip-title="Cycle de vie de la demande" data-tip="Brouillon : saisie en cours (non arbitrée). Soumise : demande acquittée par le CDP et prête pour la revue PMO (à déposer sur Teams). Validée : confirmée en revue. Révision proposée : le PMO propose un décalage de dates (charge intacte). Désynchronisée : ta Feuille de route ou tes charges ont changé depuis la dernière validation." aria-label="Aide Cycle de vie">i</button>
+            </div>
+            <div class="wf-meta" id="wfMetaText">En cours de préparation : sauvegarde en brouillon pour reprendre plus tard, ou acquitte ta demande pour la revue PMO.</div>
+          </div>
+          <div class="wf-actions no-print" id="wfActions">
+            <button type="button" class="btn small outline" id="btnSaveDraft" title="Enregistre ton travail en brouillon local et télécharge le pivot JSON pour reprendre plus tard">💾 Sauvegarder brouillon</button>
+            <button type="button" class="btn small submit-pmo" id="btnSubmitPmo" title="Acquitte formellement ta demande de ressources, fige une version dans l'historique et prépare l'export JSON pour Teams">📤 Acquitter &amp; soumettre au PMO</button>
+            <button type="button" class="btn small warn-act" id="btnReopenDraft" style="display:none;" title="Ouvre une nouvelle révision en brouillon (avenant) pour modifier tes sollicitations et repasser en revue PMO">✏️ Préparer un avenant (V+1)</button>
+            <button type="button" class="btn small secondary" id="btnOpenHistoryWf" title="Afficher l'onglet Historique complet">📜 Voir l'historique (<span id="histCountWf">0</span>)</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- RETOUR DE REVUE PMO -->
+      <section class="section" id="pmoReturnSection" style="display:none;">
+        <div class="pmo-return-banner" id="pmoReturnBanner"></div>
+      </section>
+
+      <section class="section no-print" id="pmoEmptySection" style="display:none;">
+        <div class="pmo-empty-box" id="pmoEmptyBox"></div>
+      </section>
+
+      <!-- CONTRÔLES DE COHÉRENCE (VIGIE RESSOURCES) -->
+      <section class="section">
+        <div class="box">
+          <div class="sect">
+            <span>🛡️ Contrôles de cohérence &amp; RACI (Vigie Ressources)
+              <button type="button" class="help-tip" data-tip-title="Vigie Ressources" data-tip="Vérifie automatiquement la qualité de ton chiffrage avant export vers la Gouvernance : dates manquantes ou décalées avec la Feuille de route, pôles non encore évalués et pôles en Responsable (R) dans le RACI sans charge prévue." aria-label="Aide Vigie Ressources">i</button>
+            </span>
+            <small id="vigieSummary">Analyse automatique</small>
+          </div>
+          <div class="vigie-list" id="vigieList"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ======================================================
+         ONGLET 4 : HISTORIQUE DES DEMANDES (PLEINE PAGE)
+    ======================================================= -->
+    <div class="tab-panel" id="tab-historique" role="tabpanel">
+      <section class="section">
+        <div class="box">
+          <div class="sect">
+            <span>📜 Historique complet des demandes de ressources &amp; revues PMO
+              <button type="button" class="help-tip" data-tip-title="Historique & traçabilité" data-tip="Conserve chaque jalon clé du dossier : soumissions CDP (V1, V2...), validations PMO, propositions de décalage de dates, acceptations et avenants, avec la photo exacte des jours par équipe." aria-label="Aide Historique">i</button>
+            </span>
+            <small id="histPageSubtitle">Traçabilité des versions et décisions</small>
+          </div>
+
+          <div class="hist-kpi-strip" id="histKpiStrip"></div>
+
+          <div class="hist-filters no-print" id="histFilters">
+            <button type="button" class="hist-filter-btn active" data-hflt="all">Tout (<span id="hCntAll">0</span>)</button>
+            <button type="button" class="hist-filter-btn" data-hflt="cdp_sub">📤 Soumissions CDP (<span id="hCntSub">0</span>)</button>
+            <button type="button" class="hist-filter-btn" data-hflt="pmo">⚖️ Décisions PMO (<span id="hCntPmo">0</span>)</button>
+            <button type="button" class="hist-filter-btn" data-hflt="cdp_act">✅ Réponses / Avenants CDP (<span id="hCntAct">0</span>)</button>
+          </div>
+
+          <div id="historyPageContainer" class="hist-timeline"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ======================================================
+         ONGLET 5 : DÉMARCHE & GUIDE PÉDAGOGIQUE
+    ======================================================= -->
+    <div class="tab-panel" id="tab-demarche" role="tabpanel">
+      <section class="section">
+        <div class="guide-drawer">
+          <div class="guide-head">
+            <div style="font-weight:900; font-size:13.5px; color:#111827;">
+              ❓ Démarche de gestion des ressources DNSI — Le cycle en 4 temps (CDP ↔ PMO)
+            </div>
+          </div>
+          <div class="guide-cycle" id="guideCycleSteps">
+            <div class="gc-step" data-gc="1">
+              <div class="gc-step-title"><span>1. 📝 Brouillon (CDP)</span><span class="gc-cur-tag" style="display:none;">En cours</span></div>
+              Ventile tes charges globales sur les chantiers de ta Feuille de route × 4 équipes DNSI. Ajoute un commentaire justificatif via <b>⚙️</b>. Tu peux sauvegarder en brouillon et reprendre plus tard.
+            </div>
+            <div class="gc-step" data-gc="2">
+              <div class="gc-step-title"><span>2. 📤 Acquittement (CDP → Teams)</span><span class="gc-cur-tag" style="display:none;">En cours</span></div>
+              Quand ta saisie est prête, clique sur <b>Acquitter &amp; soumettre au PMO</b> puis dépose ton fichier <span class="mono">.json</span> dans l'espace Teams de la revue projet.
+            </div>
+            <div class="gc-step" data-gc="3">
+              <div class="gc-step-title"><span>3. ⚖️ Revue PMO &amp; Équipes</span><span class="gc-cur-tag" style="display:none;">En cours</span></div>
+              En revue, le PMO croise tous les projets avec la capacité Projet/MCO de chaque équipe. Il valide ce qui passe ou propose un <b>décalage de dates</b> (sans jamais réduire ta charge).
+            </div>
+            <div class="gc-step" data-gc="4">
+              <div class="gc-step-title"><span>4. 🔔 Réponse &amp; Calage FDR</span><span class="gc-cur-tag" style="display:none;">En cours</span></div>
+              Récupère ton <span class="mono">.json</span> mis à jour dans Teams : l'outil t'alerte sur la décision PMO et sur les impacts Feuille de route. Accepte le décalage ou prépare une révision V+1.
+            </div>
+          </div>
+          <div class="guide-steps">
+            <div class="guide-step">
+              <div style="margin-bottom:4px;"><span class="guide-step-num">⚡</span><b>Saisie rapide tableur</b></div>
+              Dans l'onglet <b>📋 Saisie</b>, tape directement tes jours dans la grille (<b>Tab</b> = équipe suivante, <b>Entrée</b> = ligne suivante, <b>0</b> = vérifié non concerné). La barre compte à rebours suit ton enveloppe en direct.
+            </div>
+            <div class="guide-step">
+              <div style="margin-bottom:4px;"><span class="guide-step-num">💬</span><b>Justifier pour la revue</b></div>
+              Clique sur <b>⚙️</b> dans une case pour préciser la compétence, l'acteur pressenti, scinder par année ou écrire un <b>commentaire justificatif</b> : ce commentaire s'affichera en tooltip au PMO en séance.
+            </div>
+            <div class="guide-step">
+              <div style="margin-bottom:4px;"><span class="guide-step-num">🛡️</span><b>Garde-fou &amp; Historique</b></div>
+              Si tu modifies ta Feuille de route après validation, l'outil passe automatiquement en alerte <b>Avenant requis</b>. Toutes les versions et décisions restent consultables dans l'onglet <b>📜 Historique</b>.
+            </div>
+          </div>
+
+          <div class="teams-flow-box">
+            <b>🔄 Circuit collaboratif Teams (zéro serveur, zéro doublon)</b>
+            <div>Les fichiers JSON projets sont déposés dans le dossier Teams de la revue projet, importés une seule fois dans <b>2. Portefeuille</b>, arbitrés dans <b>4. Revue Ressources</b> puis redéposés dans Teams pour les CDP.</div>
+            <div class="teams-chain">
+              <span class="teams-node">1. CDP (GOLD_Ressources)</span> ➜
+              <span class="teams-node">2. Dossier Teams</span> ➜
+              <span class="teams-node">3. PMO : 2. Portefeuille</span> ➜
+              <span class="teams-node">4. PMO : 4. Revue Ressources</span> ➜
+              <span class="teams-node">5. Retour Teams → CDP</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
 
   </div>
 </div>
 
-<div class="page-ver">GOLD_Ressources V2.0</div>
+<div class="page-ver">GOLD_Ressources V2.1</div>
 
 <!-- MODAL ÉDITION DÉTAILLÉE D'UNE SOLLICITATION -->
 <div class="modal-backdrop no-print" id="demandModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
@@ -2138,24 +2497,6 @@ table.pmo-diff-table tr:last-child td{border-bottom:none;}
   </div>
 </div>
 
-<!-- MODAL HISTORIQUE DES DEMANDES & REVUES PMO -->
-<div class="modal-backdrop no-print" id="historyModal" role="dialog" aria-modal="true" aria-labelledby="historyModalTitle">
-  <div class="modal" style="width:min(780px, 100%);">
-    <div class="modal-head">
-      <div>
-        <h3 class="modal-title" id="historyModalTitle">📜 Historique des demandes de ressources &amp; revues PMO</h3>
-        <div class="modal-sub">Traçabilité complète des versions soumises par le CDP et des arbitrages rendus en revue de projet.</div>
-      </div>
-      <button type="button" class="btn small secondary" id="btnHistoryClose" aria-label="Fermer">✕</button>
-    </div>
-    <div id="historyTimelineContainer" class="hist-timeline"></div>
-    <div class="modal-foot">
-      <div class="muted" style="font-size:11.5px;" id="historyFooterMeta">—</div>
-      <button type="button" class="btn secondary" id="btnHistoryCloseFoot">Fermer</button>
-    </div>
-  </div>
-</div>
-
 <!-- POPOVER D'AIDE INTERACTIF FLOTTANT (PC survol + Mobile/Tablette clic) -->
 <div class="help-popover no-print" id="helpPopover" role="tooltip" aria-hidden="true">
   <div class="hp-title" id="hpTitle"></div>
@@ -2163,7 +2504,7 @@ table.pmo-diff-table tr:last-child td{border-bottom:none;}
 </div>
 
 <script>
-const APP_VERSION = "V2.0";
+const APP_VERSION = "V2.1";
 const STORAGE_KEY = "currentProjectJson";
 const LIBRARY_KEY = "GOLD_PROJECTS_LIBRARY";
 const SYNC_CHANNEL = "gold-project-sync";
@@ -2176,6 +2517,8 @@ const POLES = [
 ];
 
 let pivotModel = null;
+let activeMainTab = "saisie";
+let activeHistFilter = "all";
 let activePoleFilter = "all";
 let activeYearFilter = "all";
 let hideMilestones = false;
@@ -3008,6 +3351,7 @@ function renderAll(){
 
   renderWorkflowBar(metrics, catalog);
   renderPmoReturnBanner(catalog);
+  renderHistoryTab();
   renderYearFilterOptions(metrics);
   updateDemandsBadge();
   renderCountdownBar(metrics);
@@ -3016,6 +3360,7 @@ function renderAll(){
   renderVigie(catalog);
   renderMatrix(catalog);
   renderHeatmap(metrics);
+  updateTabBadges(catalog);
 }
 
 
@@ -3041,15 +3386,25 @@ function renderWorkflowBar(metrics, catalog){
   };
   const pm = pillMap[effStatus] || pillMap.brouillon;
 
-  const bar = $("wfBar");
-  bar.className = `wf-bar wf-${effStatus}`;
-  const pill = $("wfStatusPill");
-  pill.className = `wf-status-pill ${pm.cls}`;
-  pill.textContent = pm.txt;
+  const shortPillMap = {
+    brouillon:         "📝 Brouillon",
+    soumise:           "📤 Soumise PMO",
+    validee:           "🟢 Validée PMO",
+    revision_proposee: "🟠 Révision PMO",
+    desynchronisee:    "⚠️ Avenant requis"
+  };
 
-  $("wfRevBadge").textContent = `Révision V${wf.revision || 0} · Socle PMO #${wf.pmoSyncVersion || 0}`;
-  $("histCountTop").textContent = String(histLen);
-  $("histCountWf").textContent = String(histLen);
+  const bar = $("wfBar");
+  if(bar) bar.className = `wf-bar wf-${effStatus}`;
+  const pill = $("wfStatusPill");
+  if(pill){ pill.className = `wf-status-pill ${pm.cls}`; pill.textContent = pm.txt; }
+  const sPill = $("stickyWfPill");
+  if(sPill){ sPill.className = `wf-status-pill ${pm.cls}`; sPill.textContent = shortPillMap[effStatus] || pm.txt; }
+
+  if($("wfRevBadge")) $("wfRevBadge").textContent = `Révision V${wf.revision || 0} · Socle PMO #${wf.pmoSyncVersion || 0}`;
+  if($("stickyWfRev")) $("stickyWfRev").textContent = `V${wf.revision || 0} · PMO #${wf.pmoSyncVersion || 0}`;
+  if($("histCountWf")) $("histCountWf").textContent = String(histLen);
+  if($("tabBadgeHist")) $("tabBadgeHist").textContent = String(histLen);
 
   // Texte contextuel
   const metaParts = [];
@@ -3062,16 +3417,20 @@ function renderWorkflowBar(metrics, catalog){
   } else if(effStatus === "desynchronisee"){
     metaParts.push("Ta Feuille de route ou tes charges ont été modifiées depuis la validation : prépare un avenant V+1.");
   }
-  $("wfMetaText").textContent = metaParts.join(" · ");
+  if($("wfMetaText")) $("wfMetaText").textContent = metaParts.join(" · ");
 
-  // Visibilité des boutons d'action
+  // Visibilité des boutons d'action (barre complète + barre sticky compacte)
   const isDraft = effStatus === "brouillon";
   const canSubmit = effStatus === "brouillon" || effStatus === "desynchronisee";
   const showReopen = effStatus === "validee" || effStatus === "soumise" || effStatus === "desynchronisee";
 
-  $("btnSaveDraft").style.display = isDraft ? "inline-flex" : "none";
-  $("btnSubmitPmo").style.display = canSubmit ? "inline-flex" : "none";
-  $("btnReopenDraft").style.display = showReopen ? "inline-flex" : "none";
+  if($("btnSaveDraft")) $("btnSaveDraft").style.display = isDraft ? "inline-flex" : "none";
+  if($("btnSubmitPmo")) $("btnSubmitPmo").style.display = canSubmit ? "inline-flex" : "none";
+  if($("btnReopenDraft")) $("btnReopenDraft").style.display = showReopen ? "inline-flex" : "none";
+
+  if($("btnStickySaveDraft")) $("btnStickySaveDraft").style.display = isDraft ? "inline-flex" : "none";
+  if($("btnStickySubmitPmo")) $("btnStickySubmitPmo").style.display = canSubmit ? "inline-flex" : "none";
+  if($("btnStickyReopenDraft")) $("btnStickyReopenDraft").style.display = showReopen ? "inline-flex" : "none";
 
   // Surligner l'étape active dans le Guide rapide (frise 4 temps)
   const stepMap = { brouillon: "1", soumise: "2", revision_proposee: "4", validee: "4", desynchronisee: "1" };
@@ -3095,6 +3454,7 @@ function renderPmoReturnBanner(catalog){
 
   // Cas 1 : Validée avec notification non lue
   if(effStatus === "validee" && wf.reponseNonLue){
+    if($("pmoEmptySection")) $("pmoEmptySection").style.display = "none";
     sec.style.display = "block";
     box.className = "pmo-return-banner ret-ok";
     box.innerHTML = `
@@ -3138,6 +3498,7 @@ function renderPmoReturnBanner(catalog){
       `;
     }).join("");
 
+    if($("pmoEmptySection")) $("pmoEmptySection").style.display = "none";
     sec.style.display = "block";
     box.className = "pmo-return-banner";
     box.innerHTML = `
@@ -3181,6 +3542,20 @@ function renderPmoReturnBanner(catalog){
   }
 
   sec.style.display = "none";
+  const emptySec = $("pmoEmptySection");
+  const emptyBox = $("pmoEmptyBox");
+  if(emptySec && emptyBox){
+    emptySec.style.display = "block";
+    if(effStatus === "validee"){
+      emptyBox.innerHTML = `🟢 <b>Demande V${wf.revision} validée en revue PMO</b>${wf.revueLe ? " le " + fmtDateTimeFR(wf.revueLe) : ""} (Socle PMO #${wf.pmoSyncVersion}). Aucune action PMO en attente.`;
+    } else if(effStatus === "soumise"){
+      emptyBox.innerHTML = `📤 <b>Demande V${wf.revision} soumise</b>${wf.soumiseLe ? " le " + fmtDateTimeFR(wf.soumiseLe) : ""}. En attente du retour de la revue de projet PMO (importe le fichier <span class="mono">.json</span> mis à jour depuis Teams dès qu'il est disponible).`;
+    } else if(effStatus === "desynchronisee"){
+      emptyBox.innerHTML = `⚠️ <b>Dérive détectée depuis la validation V${wf.revision}</b> : ta Feuille de route ou tes charges ont changé. Prépare un avenant (V+1) puis soumets-le au PMO.`;
+    } else {
+      emptyBox.innerHTML = `📝 <b>Aucune réponse PMO en attente</b> : termine ta saisie dans l'onglet <b>📋 Saisie</b>, vérifie la Vigie ci-dessous, puis clique sur <b>📤 Acquitter &amp; soumettre au PMO</b>.`;
+    }
+  }
 }
 
 function acknowledgePmoValidation(){
@@ -3352,11 +3727,142 @@ function confirmSubmitToPmo(){
   toast(`Demande V${cp.workflow.revision} acquittée et prête pour Teams 📤`, "#16a34a");
 }
 
-function openHistoryModal(){
+function switchMainTab(tabName){
+  const validTabs = ["saisie", "synthese", "revue", "historique", "demarche"];
+  if(!validTabs.includes(tabName)) tabName = "saisie";
+  activeMainTab = tabName;
+
+  document.querySelectorAll(".main-tab-btn").forEach(btn => {
+    const isAct = btn.getAttribute("data-tab") === tabName;
+    btn.classList.toggle("active", isAct);
+    btn.setAttribute("aria-selected", String(isAct));
+  });
+  document.querySelectorAll(".tab-panel").forEach(panel => {
+    panel.classList.toggle("active", panel.id === `tab-${tabName}`);
+  });
+  if(tabName === "historique") renderHistoryTab();
+}
+
+function updateTabBadges(catalog){
+  if(!pivotModel) return;
+  const wf = pivotModel?.chargesProjet?.workflow || {};
+  const demandes = pivotModel?.chargesProjet?.demandes || [];
+  const hist = pivotModel?.chargesProjet?.historique || [];
+  const effStatus = getEffectiveWorkflowStatus(pivotModel);
+
+  if($("tabBadgeSaisie")) $("tabBadgeSaisie").textContent = String(demandes.length);
+  if($("tabBadgeHist")) $("tabBadgeHist").textContent = String(hist.length);
+
+  // Badge onglet Contrôles & Revue PMO
+  const alerts = computeVigieAlerts(pivotModel, catalog);
+  const badCnt = alerts.filter(a => a.lvl === "bad").length;
+  const warnCnt = alerts.filter(a => a.lvl === "warn").length;
+  const revBadge = $("tabBadgeRevue");
+  if(revBadge){
+    revBadge.className = "tab-badge";
+    if(effStatus === "revision_proposee"){
+      revBadge.style.display = "inline-flex";
+      revBadge.classList.add("tb-alert");
+      revBadge.textContent = "🔔";
+    } else if(effStatus === "validee" && wf.reponseNonLue){
+      revBadge.style.display = "inline-flex";
+      revBadge.classList.add("tb-ok");
+      revBadge.textContent = "🔔";
+    } else if(badCnt > 0){
+      revBadge.style.display = "inline-flex";
+      revBadge.classList.add("tb-bad");
+      revBadge.textContent = String(badCnt);
+    } else if(warnCnt > 0){
+      revBadge.style.display = "inline-flex";
+      revBadge.classList.add("tb-alert");
+      revBadge.textContent = String(warnCnt);
+    } else {
+      revBadge.style.display = "none";
+    }
+  }
+
+  // Bandeau alerte 1 ligne sur l'onglet Saisie (alerte discrète avec raccourci vers l'onglet Revue PMO)
+  const saSec = $("saisieAlertSection");
+  const saStrip = $("saisieAlertStrip");
+  if(saSec && saStrip){
+    if(effStatus === "revision_proposee"){
+      const nbShift = demandes.filter(d => d.decisionPMO && d.decisionPMO.statut === "decalage_propose").length;
+      saSec.style.display = "block";
+      saStrip.className = "saisie-alert-strip visible";
+      saStrip.innerHTML = `<span>🔔 <b>Retour de revue PMO :</b> ${nbShift} proposition(s) de décalage de dates en attente de ta réponse.</span>` +
+        `<button type="button" class="btn small warn-act" onclick="switchMainTab('revue')">Voir la réponse PMO ➔</button>`;
+    } else if(effStatus === "validee" && wf.reponseNonLue){
+      saSec.style.display = "block";
+      saStrip.className = "saisie-alert-strip visible sa-ok";
+      saStrip.innerHTML = `<span>🎉 <b>Revue PMO réalisée :</b> ta demande V${wf.revision} est confirmée !</span>` +
+        `<button type="button" class="btn small submit-pmo" onclick="switchMainTab('revue')">Voir la confirmation ➔</button>`;
+    } else if(effStatus === "desynchronisee"){
+      saSec.style.display = "block";
+      saStrip.className = "saisie-alert-strip visible sa-bad";
+      saStrip.innerHTML = `<span>⚠️ <b>Avenant requis :</b> ta Feuille de route ou tes charges ont changé depuis la validation V${wf.revision}.</span>` +
+        `<button type="button" class="btn small" onclick="switchMainTab('revue')">Gérer l'avenant ➔</button>`;
+    } else {
+      saSec.style.display = "none";
+      saStrip.className = "saisie-alert-strip";
+    }
+  }
+}
+
+function renderHistoryTab(){
   if(!pivotModel) return;
   ensureChargesProjetStructure(pivotModel);
-  const hist = pivotModel.chargesProjet.historique || [];
-  const cont = $("historyTimelineContainer");
+  const cp = pivotModel.chargesProjet;
+  const wf = cp.workflow;
+  const hist = cp.historique || [];
+  const cont = $("historyPageContainer");
+  const tabPanel = $("tab-historique");
+  if(!cont) return;
+
+  if(tabPanel) tabPanel.classList.toggle("has-print-history", hist.length > 0);
+
+  const subCnt = hist.filter(h => h.action === "soumission").length;
+  const pmoCnt = hist.filter(h => h.auteur === "PMO").length;
+  const actCnt = hist.filter(h => h.auteur !== "PMO" && h.action !== "soumission").length;
+
+  if($("hCntAll")) $("hCntAll").textContent = String(hist.length);
+  if($("hCntSub")) $("hCntSub").textContent = String(subCnt);
+  if($("hCntPmo")) $("hCntPmo").textContent = String(pmoCnt);
+  if($("hCntAct")) $("hCntAct").textContent = String(actCnt);
+  if($("histPageSubtitle")) $("histPageSubtitle").textContent = `${hist.length} événement(s) tracé(s) · Socle PMO #${wf.pmoSyncVersion || 0}`;
+
+  const lastPmo = hist.slice().reverse().find(h => h.auteur === "PMO");
+  const kpiStrip = $("histKpiStrip");
+  if(kpiStrip){
+    kpiStrip.innerHTML = `
+      <div class="hist-kpi">
+        <div class="hk-lbl">Révision courante</div>
+        <div class="hk-val mono">V${wf.revision || 0}</div>
+      </div>
+      <div class="hist-kpi">
+        <div class="hk-lbl">Socle arbitrage PMO</div>
+        <div class="hk-val mono">PMO #${wf.pmoSyncVersion || 0}</div>
+      </div>
+      <div class="hist-kpi">
+        <div class="hk-lbl">Soumissions / Revues</div>
+        <div class="hk-val mono">${subCnt} / ${pmoCnt}</div>
+      </div>
+      <div class="hist-kpi">
+        <div class="hk-lbl">Dernière revue PMO</div>
+        <div class="hk-val mono" style="font-size:13px;">${lastPmo ? toFR(lastPmo.date.slice(0, 10)) : "Aucune"}</div>
+      </div>
+    `;
+  }
+
+  document.querySelectorAll("#histFilters .hist-filter-btn").forEach(btn => {
+    btn.classList.toggle("active", btn.getAttribute("data-hflt") === activeHistFilter);
+  });
+
+  const filtered = hist.filter(h => {
+    if(activeHistFilter === "cdp_sub") return h.action === "soumission";
+    if(activeHistFilter === "pmo") return h.auteur === "PMO";
+    if(activeHistFilter === "cdp_act") return h.auteur !== "PMO" && h.action !== "soumission";
+    return true;
+  });
 
   const actionLabels = {
     soumission:       "📤 Soumission CDP",
@@ -3366,43 +3872,47 @@ function openHistoryModal(){
     reouverture_cdp:  "✏️ Réouverture en brouillon (avenant)"
   };
 
-  if(hist.length === 0){
-    cont.innerHTML = `<div style="padding:20px; text-align:center; color:var(--muted);">Aucun événement enregistré pour l'instant. L'historique démarre dès ta première soumission au PMO.</div>`;
-  } else {
-    cont.innerHTML = hist.slice().reverse().map(h => {
-      const cls = h.auteur === "PMO"
-        ? (h.statutResultant === "validee" ? "h-pmo-ok" : "h-pmo-rev")
-        : "h-cdp";
-      const actLbl = actionLabels[h.action] || h.action;
-      const detailsHtml = (h.details && h.details.length)
-        ? `<ul class="hist-details">${h.details.map(d => `<li>${escapeHtml(d)}</li>`).join("")}</ul>`
-        : "";
-      return `
-        <div class="hist-item ${cls}">
-          <div class="hist-top">
-            <span class="hist-title">${actLbl} — V${h.revision} ${h.pmoSyncVersion ? `(Socle PMO #${h.pmoSyncVersion})` : ""}</span>
-            <span class="hist-date mono">${fmtDateTimeFR(h.date)} · ${escapeHtml(h.auteur)}</span>
-          </div>
-          <div style="font-size:12px; color:#1e293b;">${escapeHtml(h.resume || "—")}</div>
-          <div class="hist-poles">
-            <span class="badge mono"><b>Total : ${fmtJ(h.totalJours)}</b></span>
-            <span class="badge b-etudes mono">ETUDES ${fmtJ(h.parPole?.ETUDES || 0)}</span>
-            <span class="badge b-piia mono">PIIA ${fmtJ(h.parPole?.PIIA || 0)}</span>
-            <span class="badge b-tirs mono">TIRS ${fmtJ(h.parPole?.TIRS || 0)}</span>
-            <span class="badge b-ssi mono">SSI ${fmtJ(h.parPole?.SSI || 0)}</span>
-          </div>
-          ${detailsHtml}
-        </div>
-      `;
-    }).join("");
+  if(filtered.length === 0){
+    cont.innerHTML = hist.length === 0
+      ? `<div class="pmo-empty-box" style="text-align:center;">Aucun événement enregistré pour l'instant. L'historique démarre automatiquement dès ta première soumission au PMO (<b>📤 Acquitter &amp; soumettre</b>).</div>`
+      : `<div class="pmo-empty-box" style="text-align:center;">Aucun événement dans ce filtre.</div>`;
+    return;
   }
 
-  $("historyFooterMeta").textContent = `${hist.length} événement(s) tracé(s) · Socle PMO #${pivotModel.chargesProjet.workflow.pmoSyncVersion || 0}`;
-  $("historyModal").classList.add("open");
+  cont.innerHTML = filtered.slice().reverse().map(h => {
+    const cls = h.auteur === "PMO"
+      ? (h.statutResultant === "validee" ? "h-pmo-ok" : "h-pmo-rev")
+      : "h-cdp";
+    const actLbl = actionLabels[h.action] || h.action;
+    const detailsHtml = (h.details && h.details.length)
+      ? `<ul class="hist-details">${h.details.map(d => `<li>${escapeHtml(d)}</li>`).join("")}</ul>`
+      : "";
+    return `
+      <div class="hist-item ${cls}">
+        <div class="hist-top">
+          <span class="hist-title">${actLbl} — V${h.revision} ${h.pmoSyncVersion ? `(Socle PMO #${h.pmoSyncVersion})` : ""}</span>
+          <span class="hist-date mono">${fmtDateTimeFR(h.date)} · ${escapeHtml(h.auteur)}</span>
+        </div>
+        <div style="font-size:12px; color:#1e293b;">${escapeHtml(h.resume || "—")}</div>
+        <div class="hist-poles">
+          <span class="badge mono"><b>Total : ${fmtJ(h.totalJours)}</b></span>
+          <span class="badge b-etudes mono">ETUDES ${fmtJ(h.parPole?.ETUDES || 0)}</span>
+          <span class="badge b-piia mono">PIIA ${fmtJ(h.parPole?.PIIA || 0)}</span>
+          <span class="badge b-tirs mono">TIRS ${fmtJ(h.parPole?.TIRS || 0)}</span>
+          <span class="badge b-ssi mono">SSI ${fmtJ(h.parPole?.SSI || 0)}</span>
+        </div>
+        ${detailsHtml}
+      </div>
+    `;
+  }).join("");
+}
+
+function openHistoryModal(){
+  switchMainTab("historique");
 }
 
 function closeHistoryModal(){
-  $("historyModal").classList.remove("open");
+  // L'historique est désormais un onglet pleine page dédié (V2.1)
 }
 
 function renderYearFilterOptions(metrics){
@@ -3420,6 +3930,13 @@ function renderYearFilterOptions(metrics){
   sel.innerHTML = `<option value="all">📅 Toutes les années (Total projet)</option>` +
     years.map(yr => `<option value="${yr}">📅 Exercice ${yr}</option>`).join("");
   sel.value = activeYearFilter;
+
+  const selSaisie = $("filterYearSaisie");
+  if(selSaisie){
+    selSaisie.innerHTML = `<option value="all">📅 Toutes années</option>` +
+      years.map(yr => `<option value="${yr}">📅 ${yr}</option>`).join("");
+    selSaisie.value = activeYearFilter;
+  }
 
   const printBadge = $("printYearBadge");
   if(printBadge){
@@ -3858,6 +4375,7 @@ function handleQuickCellInput(inp, commitNow=false){
 
   refreshLiveMetricsInPlace(catalog);
   renderWorkflowBar(computeTemporalMetrics(pivotModel), catalog);
+  updateTabBadges(catalog);
 }
 
 function renderMatrix(catalog){
@@ -4747,15 +5265,36 @@ document.addEventListener("DOMContentLoaded", () => {
   $("btnSaveDraft").addEventListener("click", saveDraftAndDownload);
   $("btnSubmitPmo").addEventListener("click", openSubmitModal);
   $("btnReopenDraft").addEventListener("click", reopenForRevision);
-  $("btnOpenHistoryTop").addEventListener("click", openHistoryModal);
-  $("btnOpenHistoryWf").addEventListener("click", openHistoryModal);
+  $("btnStickySaveDraft").addEventListener("click", saveDraftAndDownload);
+  $("btnStickySubmitPmo").addEventListener("click", openSubmitModal);
+  $("btnStickyReopenDraft").addEventListener("click", reopenForRevision);
+  $("btnOpenHistoryWf").addEventListener("click", () => switchMainTab("historique"));
   $("btnSubmitClose").addEventListener("click", closeSubmitModal);
   $("btnSubmitCancel").addEventListener("click", closeSubmitModal);
   $("btnSubmitConfirm").addEventListener("click", confirmSubmitToPmo);
   $("submitModal").addEventListener("click", e => { if(e.target === $("submitModal")) closeSubmitModal(); });
-  $("btnHistoryClose").addEventListener("click", closeHistoryModal);
-  $("btnHistoryCloseFoot").addEventListener("click", closeHistoryModal);
-  $("historyModal").addEventListener("click", e => { if(e.target === $("historyModal")) closeHistoryModal(); });
+
+  // Navigation des 5 onglets principaux (V2.1)
+  document.querySelectorAll(".main-tab-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      flushQuickSaveNow();
+      switchMainTab(btn.getAttribute("data-tab"));
+    });
+  });
+
+  // Filtres de l'onglet Historique
+  document.querySelectorAll("#histFilters .hist-filter-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      activeHistFilter = btn.getAttribute("data-hflt") || "all";
+      renderHistoryTab();
+    });
+  });
+
+  // Sélecteur année sur l'onglet Saisie synchronisé avec Synthèse
+  $("filterYearSaisie").addEventListener("change", e => {
+    activeYearFilter = e.target.value;
+    if(pivotModel) renderAll();
+  });
   $("btnPdf").addEventListener("click", () => window.print());
   $("btnRefresh").addEventListener("click", () => {
     pivotModel = loadProjectPivot();
@@ -4840,18 +5379,7 @@ document.addEventListener("DOMContentLoaded", () => {
   $("demandModal").addEventListener("click", e => {
     if(e.target === $("demandModal")) closeModal();
   });
-  // Tiroir Guide rapide (replié par défaut)
-  const toggleGuide = (forceState) => {
-    const sec = $("quickGuideSection");
-    const btn = $("btnToggleGuide");
-    if(!sec || !btn) return;
-    const isOpen = (typeof forceState === "boolean") ? forceState : (sec.style.display === "none");
-    sec.style.display = isOpen ? "block" : "none";
-    btn.setAttribute("aria-expanded", String(isOpen));
-    btn.textContent = isOpen ? "❓ Masquer le guide" : "❓ Démarche & Guide";
-  };
-  $("btnToggleGuide").addEventListener("click", () => toggleGuide());
-  $("btnCloseGuide").addEventListener("click", () => toggleGuide(false));
+  // Onglet Démarche accessible directement depuis la barre d'onglets (V2.1)
 
   // Popover d'aide interactif ⓘ (survol PC + clic/tap tactile, anti-débordement écran)
   let activeTipBtn = null;
@@ -4930,7 +5458,6 @@ document.addEventListener("DOMContentLoaded", () => {
       if(activeTipBtn) hideHelpPopover();
       if($("demandModal").classList.contains("open")) closeModal();
       if($("submitModal").classList.contains("open")) closeSubmitModal();
-      if($("historyModal").classList.contains("open")) closeHistoryModal();
     }
   });
 });
