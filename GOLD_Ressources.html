@@ -4,7 +4,7 @@
 <link rel="icon" type="image/png" href="./icon.png" />
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Demande de Ressources DNSI — V2.2 (GOLD)</title>
+<title>Demande de Ressources DNSI — V2.4 (GOLD)</title>
 <link rel="manifest" href="./manifest.json" />
 <link rel="apple-touch-icon" href="./icon.png" />
 <meta name="theme-color" content="#C00000" />
@@ -2058,6 +2058,185 @@ table.pmo-diff-table tr:last-child td{border-bottom:none;}
   align-items:center;
 }
 
+
+/* === STYLES V2.3 : VERROUILLAGE LECTURE SEULE, RAPPEL & RÉINITIALISATION BROUILLON === */
+.btn.danger-outline{
+  background:#fff;
+  color:#b91c1c;
+  border:1px solid #fca5a5;
+  box-shadow:none;
+}
+.btn.danger-outline:hover{
+  background:#fef2f2;
+  border-color:#ef4444;
+}
+.btn.recall-act{
+  background:#2563eb;
+  color:#fff;
+  box-shadow:0 3px 10px rgba(37,99,235,.22);
+}
+.btn[disabled]{
+  opacity:.48;
+  cursor:not-allowed;
+  filter:none !important;
+  transform:none !important;
+}
+.saisie-alert-strip.sa-info{
+  border-color:#93c5fd;
+  border-left-color:#2563eb;
+  background:#eff6ff;
+  color:#1e3a8a;
+}
+.quick-cell.is-locked{
+  background:#f8fafc;
+  border-style:solid;
+  border-color:#e2e8f0;
+  opacity:.92;
+}
+.quick-cell.is-locked .quick-input{
+  color:#475569;
+  cursor:default;
+}
+.cell-locked-empty{
+  min-height:38px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#cbd5e1;
+  font-size:12px;
+  font-weight:700;
+  border:1px solid #f1f5f9;
+  border-radius:9px;
+  background:#fbfcfd;
+  user-select:none;
+}
+.modal-lock-banner{
+  display:none;
+  margin-top:10px;
+  padding:9px 12px;
+  border-radius:11px;
+  background:#eff6ff;
+  border:1px solid #93c5fd;
+  border-left:4px solid #2563eb;
+  color:#1e3a8a;
+  font-size:12px;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.modal-lock-banner.visible{display:flex;}
+.modal input:disabled, .modal select:disabled, .modal textarea:disabled{
+  background:#f1f5f9 !important;
+  color:#475569 !important;
+  cursor:not-allowed;
+  opacity:.88;
+}
+
+
+/* === STYLES V2.4 : BLOCAGE HORS FDR, COPIE MÉTIER & MÉMO PMO PERSISTANT EN BROUILLON === */
+.pmo-fdr-lock-box{
+  margin-top:10px;
+  padding:9px 12px;
+  border-radius:10px;
+  background:#fef2f2;
+  border:1px solid #fca5a5;
+  border-left:4px solid #dc2626;
+  color:#991b1b;
+  font-size:12px;
+  line-height:1.45;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.pmo-memo-box{
+  border-radius:14px;
+  border:1px solid #fdba74;
+  border-left:5px solid #ea580c;
+  background:#fffaf5;
+  padding:10px 13px;
+  box-shadow:0 4px 12px rgba(234,88,12,.08);
+}
+.pmo-memo-box.memo-all-done{
+  border-color:#86efac;
+  border-left-color:#16a34a;
+  background:#f4fdf7;
+}
+.pmo-memo-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.pmo-memo-title{
+  font-weight:900;
+  font-size:13px;
+  color:#9a3412;
+  display:flex;
+  align-items:center;
+  gap:7px;
+  flex-wrap:wrap;
+}
+.pmo-memo-box.memo-all-done .pmo-memo-title{
+  color:#166534;
+}
+.pmo-memo-actions{
+  display:flex;
+  align-items:center;
+  gap:5px;
+  flex-wrap:wrap;
+}
+.pmo-memo-body{
+  margin-top:9px;
+}
+.pmo-memo-list{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+.pmo-memo-row{
+  background:#fff;
+  border:1px solid #fed7aa;
+  border-radius:10px;
+  padding:8px 10px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+  font-size:11.5px;
+}
+.pmo-memo-row.is-done{
+  border-color:#bbf7d0;
+  background:#f8fffb;
+}
+.pmo-memo-row-info{
+  flex:1;
+  min-width:230px;
+  line-height:1.4;
+}
+.pmo-memo-row-btns{
+  display:flex;
+  align-items:center;
+  gap:5px;
+  flex-wrap:wrap;
+  flex-shrink:0;
+}
+.memo-status-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:3px;
+  padding:1px 7px;
+  border-radius:999px;
+  font-size:10px;
+  font-weight:900;
+}
+.ms-todo{background:#ffedd5; color:#9a3412; border:1px solid #fdba74;}
+.ms-done{background:#dcfce7; color:#166534; border:1px solid #86efac;}
+
 /* Impression PDF A4 Paysage */
 @page{ size: A4 landscape; margin: 9mm; }
 @media print{
@@ -2110,7 +2289,7 @@ table.pmo-diff-table tr:last-child td{border-bottom:none;}
           <div class="name" id="hdrProjectTitle">&lt;Aucun projet chargé&gt;</div>
           <div class="meta-line" id="hdrMeta">Importez un JSON pivot projet ou ouvrez depuis la Fiche projet</div>
         </div>
-        <div class="ver">V2.2 (GOLD)</div>
+        <div class="ver">V2.4 (GOLD)</div>
       </div>
     </div>
 
@@ -2119,7 +2298,7 @@ table.pmo-diff-table tr:last-child td{border-bottom:none;}
       <button type="button" class="btn secondary" id="btnResyncDates" title="Réaligne automatiquement les dates de tes demandes si tu as déplacé un chantier dans la Feuille de route">📅 Resynchroniser dates FDR</button>
       <button type="button" class="btn secondary" id="btnSaveJson" title="Télécharge le JSON pivot complet (avec chargesProjet.demandes[] et totaux recalculés) prêt pour le PPM">💾 Sauvegarder pivot (.json)</button>
       <button type="button" class="btn secondary" id="btnImportJson" title="Charger un fichier JSON pivot projet (ex. GOLD_Pivot_SIGF.json)">📥 Importer pivot (.json)</button>
-      <button type="button" class="btn outline" id="btnOpenDraftsLib" style="display:none;" title="Retrouver et rouvrir un brouillon ou projet déjà enregistré dans la mémoire locale de ce navigateur">📂 Brouillons en mémoire (<span id="draftsLibCount">0</span>)</button>
+      <button type="button" class="btn outline" id="btnOpenDraftsLib" style="display:none;" title="Basculer vers un autre projet déjà enregistré dans la mémoire locale de ce navigateur">📂 Projets en mémoire (<span id="draftsLibCount">0</span>)</button>
       <button type="button" class="btn secondary" id="btnRefresh" title="Recharger les dernières modifications depuis la mémoire locale partagée">🔄 Réactualiser</button>
       <button type="button" class="btn dark" id="btnPdf" title="Imprimer ou enregistrer en PDF A4 Paysage (Synthèse + Saisie + Revue)">🖨️ Export PDF (A4)</button>
       <input type="file" id="importInput" accept=".json,application/json" style="display:none" />
@@ -2162,7 +2341,7 @@ table.pmo-diff-table tr:last-child td{border-bottom:none;}
     </p>
     <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
       <button type="button" class="btn" id="btnEmptyImport">📥 Importer un JSON pivot projet</button>
-      <button type="button" class="btn outline" id="btnEmptyDraftsLib" style="display:none;">📂 Reprendre un brouillon en mémoire (<span id="emptyDraftsLibCount">0</span>)</button>
+      <button type="button" class="btn outline" id="btnEmptyDraftsLib" style="display:none;">📂 Ouvrir un projet en mémoire (<span id="emptyDraftsLibCount">0</span>)</button>
     </div>
   </section>
 
@@ -2178,7 +2357,9 @@ table.pmo-diff-table tr:last-child td{border-bottom:none;}
         </div>
         <div class="sticky-wf-actions">
           <button type="button" class="btn small outline" id="btnStickySaveDraft" title="Enregistrer ta saisie en brouillon dans ce navigateur et télécharger le fichier .json pour reprendre plus tard">💾 Enregistrer en brouillon</button>
+          <button type="button" class="btn small danger-outline" id="btnStickyResetDraft" style="display:none;" title="Vider toute la saisie du brouillon et revenir à l'enveloppe macro initiale (l'historique des revues est conservé)">🗑️ Réinitialiser le brouillon</button>
           <button type="button" class="btn small submit-pmo" id="btnStickySubmitPmo" title="Acquitter et soumettre la demande au PMO">📤 Acquitter &amp; soumettre</button>
+          <button type="button" class="btn small recall-act" id="btnStickyRecallDraft" style="display:none;" title="Rappeler la demande soumise en brouillon pour la modifier ou la réinitialiser avant la revue PMO">↩️ Rappeler en brouillon</button>
           <button type="button" class="btn small warn-act" id="btnStickyReopenDraft" style="display:none;" title="Préparer une nouvelle révision en brouillon (avenant V+1)">✏️ Avenant V+1</button>
         </div>
       </div>
@@ -2213,6 +2394,11 @@ table.pmo-diff-table tr:last-child td{border-bottom:none;}
       <!-- Bandeau alerte 1 ligne si retour PMO ou désynchronisation -->
       <section class="section no-print" id="saisieAlertSection" style="display:none;">
         <div class="saisie-alert-strip" id="saisieAlertStrip"></div>
+      </section>
+
+      <!-- Mémo PMO persistant & repliable en mode Brouillon V+1 (V2.4) -->
+      <section class="section no-print" id="pmoMemoSection" style="display:none;">
+        <div class="pmo-memo-box" id="pmoMemoBox"></div>
       </section>
 
       <!-- Barre Compte à rebours d'enveloppe (uniquement là où tu saisis) -->
@@ -2354,7 +2540,9 @@ table.pmo-diff-table tr:last-child td{border-bottom:none;}
           </div>
           <div class="wf-actions no-print" id="wfActions">
             <button type="button" class="btn small outline" id="btnSaveDraft" title="Enregistre ta saisie en brouillon dans ce navigateur et télécharge le fichier .json pour reprendre plus tard">💾 Enregistrer en brouillon</button>
+            <button type="button" class="btn small danger-outline" id="btnResetDraft" style="display:none;" title="Vide toute la saisie du brouillon et restaure l'enveloppe macro initiale (l'historique des revues est conservé)">🗑️ Réinitialiser le brouillon</button>
             <button type="button" class="btn small submit-pmo" id="btnSubmitPmo" title="Acquitte formellement ta demande de ressources, fige une version dans l'historique et prépare l'export JSON pour Teams">📤 Acquitter &amp; soumettre au PMO</button>
+            <button type="button" class="btn small recall-act" id="btnRecallDraft" style="display:none;" title="Rappelle ta demande soumise en brouillon pour la modifier ou la réinitialiser avant la revue PMO">↩️ Rappeler en brouillon</button>
             <button type="button" class="btn small warn-act" id="btnReopenDraft" style="display:none;" title="Ouvre une nouvelle révision en brouillon (avenant) pour modifier tes sollicitations et repasser en revue PMO">✏️ Préparer un avenant (V+1)</button>
             <button type="button" class="btn small secondary" id="btnOpenHistoryWf" title="Afficher l'onglet Historique complet">📜 Voir l'historique (<span id="histCountWf">0</span>)</button>
           </div>
@@ -2437,7 +2625,7 @@ table.pmo-diff-table tr:last-child td{border-bottom:none;}
             </div>
             <div class="gc-step" data-gc="4">
               <div class="gc-step-title"><span>4. 🔔 Réponse &amp; Calage FDR</span><span class="gc-cur-tag" style="display:none;">En cours</span></div>
-              Récupère ton <span class="mono">.json</span> mis à jour dans Teams : l'outil t'alerte sur la décision PMO et sur les impacts Feuille de route. Accepte le décalage ou prépare une révision V+1.
+              Récupère ton <span class="mono">.json</span> dans Teams : impossible d'accepter un décalage hors Feuille de route. Copie le récapitulatif pour ton métier, ajuste ta Feuille de route puis valide — ou révise en brouillon V+1 avec le mémo PMO épinglé.
             </div>
           </div>
           <div class="guide-steps">
@@ -2468,12 +2656,13 @@ table.pmo-diff-table tr:last-child td{border-bottom:none;}
             </div>
 
             <div class="algo-box draft-box">
-              <h4>💾 Comment enregistrer et retrouver mon brouillon ?</h4>
+              <h4>💾 Brouillon unique, réinitialisation &amp; rappel avant revue</h4>
               <ul>
-                <li><b>Sur ce même poste / navigateur :</b> chaque frappe est automatiquement sauvegardée en mémoire locale. Quand tu rouvres la Fiche projet ou Ressources, ton brouillon revient tel quel. Tu peux aussi basculer entre tes projets locaux via <b>📂 Brouillons en mémoire</b>.</li>
-                <li><b>Sur un autre poste (PC ↔ Fold 8) :</b> clique sur <b>💾 Enregistrer en brouillon</b>. Un fichier <span class="mono">GOLD_Pivot_&lt;ID&gt;_BROUILLON_&lt;date&gt;.json</span> est téléchargé.</li>
-                <li><b>Pour le reprendre :</b> sur l'autre appareil, clique sur <b>📥 Importer pivot (.json)</b> et sélectionne ce fichier brouillon.</li>
-                <li><b>Prêt pour la revue PMO ?</b> Clique sur <b>📤 Acquitter &amp; soumettre</b> : ton dossier passe en statut <i>Soumise</i> et génère le fichier <span class="mono">_Vx_SOUMISE.json</span> à déposer dans Teams.</li>
+                <li><b>Un seul brouillon actif par projet :</b> chaque frappe est automatiquement enregistrée en mémoire locale. Clique sur <b>💾 Enregistrer en brouillon</b> pour exporter un fichier <span class="mono">_BROUILLON.json</span> et le reprendre sur un autre poste (PC ↔ Fold 8) via <b>📥 Importer pivot (.json)</b>. Pour changer de projet sur le même navigateur, utilise <b>📂 Projets en mémoire</b>.</li>
+                <li><b>Repartir de zéro :</b> tant que tu es en brouillon (même avant de l'avoir enregistré), <b>🗑️ Réinitialiser le brouillon</b> vide la grille et restaure l'enveloppe initiale sans toucher à l'historique des revues.</li>
+                <li><b>Verrouillage après acquittement :</b> dès que tu cliques sur <b>📤 Acquitter &amp; soumettre</b>, la grille passe en lecture seule pour sécuriser la version transmise sur Teams.</li>
+                <li><b>Modifier ou supprimer une demande non encore arbitrée :</b> clique sur <b>↩️ Rappeler en brouillon</b> (pense à retirer ou remplacer le <span class="mono">.json</span> dans Teams), puis modifie ou réinitialise librement. Après validation PMO, toute évolution passe par <b>✏️ Préparer un avenant (V+1)</b>.</li>
+                <li><b>Règle Feuille de route (arbitrage PMO) :</b> impossible d'accepter un décalage PMO s'il déborde d'un chantier de ta Feuille de route. Seul le CDP (avec son métier) ajuste <b>GOLD_FeuilleDeRoute</b> ; en passant en brouillon V+1, le <b>mémo PMO reste affiché au-dessus de la grille</b> pour guider tes ajustements.</li>
               </ul>
             </div>
           </div>
@@ -2496,7 +2685,7 @@ table.pmo-diff-table tr:last-child td{border-bottom:none;}
   </div>
 </div>
 
-<div class="page-ver">GOLD_Ressources V2.2</div>
+<div class="page-ver">GOLD_Ressources V2.4</div>
 
 <!-- MODAL ÉDITION DÉTAILLÉE D'UNE SOLLICITATION -->
 <div class="modal-backdrop no-print" id="demandModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
@@ -2508,6 +2697,9 @@ table.pmo-diff-table tr:last-child td{border-bottom:none;}
       </div>
       <button type="button" class="btn small secondary" id="btnModalClose" aria-label="Fermer">✕</button>
     </div>
+
+    <!-- Bandeau lecture seule si dossier soumis / validé (V2.3) -->
+    <div class="modal-lock-banner" id="modalLockBanner"></div>
 
     <!-- Si plusieurs sollicitations existent déjà sur cette case (ex. scission 2026/2027 ou 2 compétences) -->
     <div id="existingInCellWrap" style="display:none;">
@@ -2644,8 +2836,8 @@ table.pmo-diff-table tr:last-child td{border-bottom:none;}
   <div class="modal" style="width:min(700px, 100%);">
     <div class="modal-head">
       <div>
-        <h3 class="modal-title" id="draftsLibTitle">📂 Brouillons &amp; projets en mémoire dans ce navigateur</h3>
-        <div class="modal-sub">Reprends instantanément un projet déjà sauvegardé localement, ou importe un fichier <span class="mono">_BROUILLON.json</span> depuis un autre appareil.</div>
+        <h3 class="modal-title" id="draftsLibTitle">📂 Projets en mémoire dans ce navigateur</h3>
+        <div class="modal-sub">Chaque projet ne possède qu'un seul brouillon actif. Bascule ici entre tes projets enregistrés localement, ou importe un fichier <span class="mono">.json</span> depuis un autre appareil.</div>
       </div>
       <button type="button" class="btn small secondary" id="btnDraftsLibClose" aria-label="Fermer">✕</button>
     </div>
@@ -2664,7 +2856,7 @@ table.pmo-diff-table tr:last-child td{border-bottom:none;}
 </div>
 
 <script>
-const APP_VERSION = "V2.2";
+const APP_VERSION = "V2.4";
 const STORAGE_KEY = "currentProjectJson";
 const LIBRARY_KEY = "GOLD_PROJECTS_LIBRARY";
 const SYNC_CHANNEL = "gold-project-sync";
@@ -2685,6 +2877,7 @@ let hideMilestones = false;
 let fastEntryMode = true;
 let quickSaveTimer = null;
 let assistantDismissed = false;
+let memoPmoCollapsed = false;
 let editingDemandId = null;
 let currentCellContext = null; // { scopeKey, pole }
 
@@ -2963,7 +3156,27 @@ function ensureChargesProjetStructure(model){
     revuePar: String(rawWf.revuePar || ""),
     commentaireRevue: String(rawWf.commentaireRevue || ""),
     reponseNonLue: !!rawWf.reponseNonLue,
-    fingerprintValide: String(rawWf.fingerprintValide || "")
+    fingerprintValide: String(rawWf.fingerprintValide || ""),
+    memoRevue: (rawWf.memoRevue && typeof rawWf.memoRevue === "object" && Array.isArray(rawWf.memoRevue.items) && rawWf.memoRevue.items.length > 0)
+      ? {
+          pmoSyncVersion: Math.max(0, parseInt(rawWf.memoRevue.pmoSyncVersion ?? 0, 10) || 0),
+          revueLe: String(rawWf.memoRevue.revueLe || ""),
+          commentaireRevue: String(rawWf.memoRevue.commentaireRevue || ""),
+          items: rawWf.memoRevue.items.map(it => ({
+            demandId: String(it.demandId || ""),
+            scope: it.scope === "transverse" ? "transverse" : "chantier",
+            phase: String(it.phase || ""),
+            chantierTitle: String(it.chantierTitle || ""),
+            pole: String(it.pole || "ETUDES").toUpperCase(),
+            joursDemandes: round1(it.joursDemandes ?? 0),
+            startDemande: String(it.startDemande || "").slice(0, 10),
+            endDemande: String(it.endDemande || "").slice(0, 10),
+            startPropose: String(it.startPropose || "").slice(0, 10),
+            endPropose: String(it.endPropose || "").slice(0, 10),
+            motif: String(it.motif || "")
+          }))
+        }
+      : null
   };
 
   cp.historique = Array.isArray(cp.historique) ? cp.historique.map((h, i) => ({
@@ -3014,6 +3227,11 @@ function getEffectiveWorkflowStatus(model){
     if(curFp !== wf.fingerprintValide) return "desynchronisee";
   }
   return wf.statut || "brouillon";
+}
+
+function isEditableDraft(model){
+  if(!model || !model.project) return false;
+  return getEffectiveWorkflowStatus(model) === "brouillon";
 }
 
 function getPoleTotalsMap(model){
@@ -3514,6 +3732,7 @@ function renderAll(){
 
   renderWorkflowBar(metrics, catalog);
   renderPmoReturnBanner(catalog);
+  renderPmoMemoPanel(catalog);
   renderHistoryTab();
   renderYearFilterOptions(metrics);
   updateDemandsBadge();
@@ -3577,24 +3796,49 @@ function renderWorkflowBar(metrics, catalog){
   if(effStatus === "brouillon"){
     metaParts.push("Sauvegarde en brouillon pour reprendre plus tard, ou acquitte ta demande pour la revue PMO.");
   } else if(effStatus === "soumise"){
-    metaParts.push("Dépose le fichier .json dans Teams pour que le PMO l'intègre dans le Portefeuille avant la revue.");
+    metaParts.push("Grille verrouillée (lecture seule) · dépose le .json dans Teams. Besoin de corriger ou supprimer ? Clique sur « ↩️ Rappeler en brouillon ».");
   } else if(effStatus === "desynchronisee"){
     metaParts.push("Ta Feuille de route ou tes charges ont été modifiées depuis la validation : prépare un avenant V+1.");
   }
   if($("wfMetaText")) $("wfMetaText").textContent = metaParts.join(" · ");
 
-  // Visibilité des boutons d'action (barre complète + barre sticky compacte)
-  const isDraft = effStatus === "brouillon";
-  const canSubmit = effStatus === "brouillon" || effStatus === "desynchronisee";
-  const showReopen = effStatus === "validee" || effStatus === "soumise" || effStatus === "desynchronisee";
+  // Visibilité des boutons d'action (workflow verrouillé V2.3 : 1 seul brouillon par projet)
+  const demandesCount = (pivotModel?.chargesProjet?.demandes || []).length;
+  const isDraft    = effStatus === "brouillon";
+  const isSoumise  = effStatus === "soumise";
+  const canReset   = isDraft && demandesCount > 0;
+  const canSubmit  = isDraft;
+  const showRecall = isSoumise;
+  const showAvenant = effStatus === "validee" || effStatus === "desynchronisee";
 
-  if($("btnSaveDraft")) $("btnSaveDraft").style.display = isDraft ? "inline-flex" : "none";
-  if($("btnSubmitPmo")) $("btnSubmitPmo").style.display = canSubmit ? "inline-flex" : "none";
-  if($("btnReopenDraft")) $("btnReopenDraft").style.display = showReopen ? "inline-flex" : "none";
+  if($("btnSaveDraft"))   $("btnSaveDraft").style.display   = isDraft     ? "inline-flex" : "none";
+  if($("btnResetDraft"))  $("btnResetDraft").style.display  = canReset    ? "inline-flex" : "none";
+  if($("btnSubmitPmo"))   $("btnSubmitPmo").style.display   = canSubmit   ? "inline-flex" : "none";
+  if($("btnRecallDraft")) $("btnRecallDraft").style.display = showRecall  ? "inline-flex" : "none";
+  if($("btnReopenDraft")) $("btnReopenDraft").style.display = showAvenant ? "inline-flex" : "none";
 
-  if($("btnStickySaveDraft")) $("btnStickySaveDraft").style.display = isDraft ? "inline-flex" : "none";
-  if($("btnStickySubmitPmo")) $("btnStickySubmitPmo").style.display = canSubmit ? "inline-flex" : "none";
-  if($("btnStickyReopenDraft")) $("btnStickyReopenDraft").style.display = showReopen ? "inline-flex" : "none";
+  if($("btnStickySaveDraft"))   $("btnStickySaveDraft").style.display   = isDraft     ? "inline-flex" : "none";
+  if($("btnStickyResetDraft"))  $("btnStickyResetDraft").style.display  = canReset    ? "inline-flex" : "none";
+  if($("btnStickySubmitPmo"))   $("btnStickySubmitPmo").style.display   = canSubmit   ? "inline-flex" : "none";
+  if($("btnStickyRecallDraft")) $("btnStickyRecallDraft").style.display = showRecall  ? "inline-flex" : "none";
+  if($("btnStickyReopenDraft")) $("btnStickyReopenDraft").style.display = showAvenant ? "inline-flex" : "none";
+
+  // Verrouillage des outils globaux de modification quand le dossier n'est pas en Brouillon
+  const lockMsg = isSoumise
+    ? "Dossier soumis en lecture seule : clique sur « ↩️ Rappeler en brouillon » pour modifier ou supprimer."
+    : "Dossier verrouillé en lecture seule : passe par « ✏️ Avenant V+1 » ou traite le retour PMO pour modifier.";
+  if($("btnAddDemand")){
+    $("btnAddDemand").disabled = !isDraft;
+    $("btnAddDemand").title = isDraft
+      ? "Créer directement une sollicitation datée (tâche, pôle, compétence, acteur) sans chercher sa case dans la grille"
+      : lockMsg;
+  }
+  if($("btnResyncDates")){
+    $("btnResyncDates").disabled = !isDraft;
+    $("btnResyncDates").title = isDraft
+      ? "Réaligne automatiquement les dates de tes demandes si tu as déplacé un chantier dans la Feuille de route"
+      : lockMsg;
+  }
 
   // Surligner l'étape active dans le Guide rapide (frise 4 temps)
   const stepMap = { brouillon: "1", soumise: "2", revision_proposee: "4", validee: "4", desynchronisee: "1" };
@@ -3641,7 +3885,8 @@ function renderPmoReturnBanner(catalog){
   if(effStatus === "revision_proposee"){
     const shifted = demandes.filter(d => d.decisionPMO && d.decisionPMO.statut === "decalage_propose");
     const acceptedCount = demandes.filter(d => d.decisionPMO && d.decisionPMO.statut === "acceptee").length;
-    const fdrBadCount = shifted.filter(d => computeFdrImpactForProposal(d, catalog).lvl === "bad").length;
+    const fdrBlocking = shifted.filter(d => computeFdrImpactForProposal(d, catalog).lvl !== "ok");
+    const isBlockedByFdr = fdrBlocking.length > 0;
 
     const rowsHtml = shifted.map(d => {
       const imp = computeFdrImpactForProposal(d, catalog);
@@ -3662,6 +3907,16 @@ function renderPmoReturnBanner(catalog){
       `;
     }).join("");
 
+    const lockNoticeHtml = isBlockedByFdr ? `
+      <div class="pmo-fdr-lock-box no-print">
+        <div>
+          <b>🔒 Acceptation bloquée :</b> ${fdrBlocking.length} décalage(s) proposé(s) sort(ent) des dates actuelles de ta Feuille de route.
+          Échange avec ton métier puis ajuste les chantiers dans <b>GOLD_FeuilleDeRoute</b> (le bouton d'acceptation se débloquera automatiquement), ou passe en <b>brouillon V+1</b> avec le mémo PMO épinglé.
+        </div>
+        <button type="button" class="btn small dark" id="btnOpenFdrFromPmo" title="Ouvrir GOLD_FeuilleDeRoute pour ajuster tes chantiers avec le métier">📅 Ouvrir la Feuille de route</button>
+      </div>
+    ` : "";
+
     if($("pmoEmptySection")) $("pmoEmptySection").style.display = "none";
     sec.style.display = "block";
     box.className = "pmo-return-banner";
@@ -3672,7 +3927,7 @@ function renderPmoReturnBanner(catalog){
           <div style="font-size:12px; color:#7c2d12; margin-top:3px;">
             Revue du <b>${fmtDateTimeFR(wf.revueLe)}</b>${wf.revuePar ? ` (${escapeHtml(wf.revuePar)})` : ""} · Socle PMO #${wf.pmoSyncVersion} ·
             <b>${acceptedCount}</b> ligne(s) déjà confirmée(s), <b>${shifted.length}</b> décalage(s) proposé(s) à charge constante
-            ${fdrBadCount > 0 ? ` · <b style="color:#b91c1c;">⚠️ ${fdrBadCount} impact(s) Feuille de route détecté(s)</b>` : ""}.
+            ${isBlockedByFdr ? ` · <b style="color:#b91c1c;">🔒 ${fdrBlocking.length} hors Feuille de route</b>` : ` · <b style="color:#166534;">✅ 100 % compatible Feuille de route</b>`}.
           </div>
         </div>
       </div>
@@ -3695,13 +3950,17 @@ function renderPmoReturnBanner(catalog){
           </table>
         </div>
       ` : ""}
+      ${lockNoticeHtml}
       <div class="pmo-return-actions no-print">
-        <button type="button" class="btn submit-pmo" id="btnAcceptPmoProp" title="Applique les dates proposées par le PMO sur tes sollicitations et valide le dossier">✅ Accepter les dates proposées</button>
-        <button type="button" class="btn warn-act" id="btnRevisePmoProp" title="Repasse le dossier en brouillon V+1 pour ajuster ton calendrier ou tes charges avant nouvelle soumission">✏️ Réviser &amp; préparer V+1</button>
+        <button type="button" class="btn submit-pmo" id="btnAcceptPmoProp" ${isBlockedByFdr ? "disabled" : ""} title="${isBlockedByFdr ? "Bloqué : ajuste d'abord ta Feuille de route pour que toutes les propositions soient compatibles" : "Applique les dates proposées par le PMO sur tes sollicitations et valide le dossier"}">✅ Accepter les dates proposées</button>
+        <button type="button" class="btn warn-act" id="btnRevisePmoProp" title="Repasse le dossier en brouillon V+1 en gardant le mémo PMO épinglé au-dessus de ta grille de saisie">✏️ Réviser en brouillon (V+1)</button>
+        <button type="button" class="btn outline" id="btnCopyMoaRecap" title="Copie un récapitulatif clair prêt à coller dans Teams ou par mail pour discuter avec ton métier (MOA)">📋 Copier le récapitulatif métier</button>
       </div>
     `;
     $("btnAcceptPmoProp")?.addEventListener("click", acceptPmoProposal);
     $("btnRevisePmoProp")?.addEventListener("click", reopenForRevision);
+    $("btnCopyMoaRecap")?.addEventListener("click", copyPmoRecapForMoa);
+    $("btnOpenFdrFromPmo")?.addEventListener("click", () => openSupport("GOLD_FeuilleDeRoute.html"));
     return;
   }
 
@@ -3736,15 +3995,21 @@ function acceptPmoProposal(){
   const cp = pivotModel.chargesProjet;
   const catalog = getChantierCatalog(pivotModel);
   const shifted = cp.demandes.filter(d => d.decisionPMO && d.decisionPMO.statut === "decalage_propose");
-  const impacts = shifted.filter(d => computeFdrImpactForProposal(d, catalog).lvl === "bad");
+  const blocking = shifted.filter(d => computeFdrImpactForProposal(d, catalog).lvl !== "ok");
 
-  const warnFdr = impacts.length > 0
-    ? `
+  if(blocking.length > 0){
+    alert(
+      `🔒 Impossible d'accepter les dates proposées : ${blocking.length} décalage(s) sort(ent) actuellement de ta Feuille de route.
 
-⚠️ Attention : ${impacts.length} décalage(s) dépassent actuellement les dates de ta Feuille de route. Pense ensuite à ajuster tes chantiers dans GOLD_FeuilleDeRoute.`
-    : "";
+` +
+      `1) Discute avec ton métier (bouton « 📋 Copier le récapitulatif métier ») et ajuste ta Feuille de route dans GOLD_FeuilleDeRoute : le bouton d'acceptation se débloquera automatiquement.
+` +
+      `2) Ou clique sur « ✏️ Réviser en brouillon (V+1) » pour réajuster ta demande avec le mémo PMO épinglé.`
+    );
+    return;
+  }
 
-  if(!confirm(`Appliquer les ${shifted.length} décalage(s) de dates proposés par le PMO et passer ta demande au statut Validée ?${warnFdr}`)) return;
+  if(!confirm(`Appliquer les ${shifted.length} décalage(s) de dates proposés par le PMO (100 % compatibles avec ta Feuille de route) et passer ta demande au statut Validée ?`)) return;
 
   const details = [];
   shifted.forEach(d => {
@@ -3757,6 +4022,7 @@ function acceptPmoProposal(){
 
   cp.workflow.statut = "validee";
   cp.workflow.reponseNonLue = false;
+  cp.workflow.memoRevue = null;
   recalcTeamsFromDemandes(pivotModel);
   cp.workflow.fingerprintValide = computeDemandesFingerprint(pivotModel);
 
@@ -3770,7 +4036,7 @@ function acceptPmoProposal(){
 
   saveProjectPivot(pivotModel);
   renderAll();
-  toast("Proposition PMO acceptée et intégrée ✅" + (impacts.length ? " (pense à recaler ta Feuille de route)" : ""), "#16a34a");
+  toast("Proposition PMO acceptée et intégrée ✅", "#16a34a");
 }
 
 function reopenForRevision(){
@@ -3778,8 +4044,40 @@ function reopenForRevision(){
   ensureChargesProjetStructure(pivotModel);
   const cp = pivotModel.chargesProjet;
   const prevStat = getEffectiveWorkflowStatus(pivotModel);
+  const fromRevision = prevStat === "revision_proposee";
 
-  if(!confirm("Repasser ce dossier en mode Brouillon pour préparer une révision (V+1) à soumettre à la prochaine revue PMO ?")) return;
+  const msg = fromRevision
+    ? "Repasser ce dossier en mode Brouillon (V+1) pour réajuster ta demande ?
+
+📌 Le mémo des décalages proposés par le PMO restera épinglé au-dessus de ta grille de saisie pour te guider."
+    : "Repasser ce dossier en mode Brouillon pour préparer une révision (V+1) à soumettre à la prochaine revue PMO ?";
+
+  if(!confirm(msg)) return;
+
+  if(fromRevision){
+    const shifted = (cp.demandes || []).filter(d => d.decisionPMO && d.decisionPMO.statut === "decalage_propose");
+    if(shifted.length > 0){
+      cp.workflow.memoRevue = {
+        pmoSyncVersion: cp.workflow.pmoSyncVersion || 0,
+        revueLe: cp.workflow.revueLe || "",
+        commentaireRevue: cp.workflow.commentaireRevue || "",
+        items: shifted.map(d => ({
+          demandId: d.id,
+          scope: d.scope,
+          phase: d.phase,
+          chantierTitle: d.chantierTitle,
+          pole: d.pole,
+          joursDemandes: round1(d.joursDemandes),
+          startDemande: d.start,
+          endDemande: d.end,
+          startPropose: d.decisionPMO.startPropose,
+          endPropose: d.decisionPMO.endPropose,
+          motif: d.decisionPMO.motif || ""
+        }))
+      };
+      memoPmoCollapsed = false;
+    }
+  }
 
   cp.workflow.statut = "brouillon";
   cp.workflow.reponseNonLue = false;
@@ -3792,11 +4090,336 @@ function reopenForRevision(){
 
   saveProjectPivot(pivotModel);
   renderAll();
-  toast("Dossier ouvert en Brouillon pour révision V+1 ✏️", "#2563eb");
+  if(fromRevision) switchMainTab("saisie");
+  toast(fromRevision ? "Brouillon V+1 ouvert avec le mémo PMO épinglé 📌" : "Dossier ouvert en Brouillon pour révision V+1 ✏️", "#2563eb");
+}
+
+function findLiveDemandForMemoItem(item){
+  const list = pivotModel?.chargesProjet?.demandes || [];
+  let found = item.demandId ? list.find(d => d.id === item.demandId) : null;
+  if(!found){
+    const k = item.scope === "transverse" ? "transverse" : makeChantierKey(item.phase, item.chantierTitle);
+    found = list.find(d => {
+      const dk = d.scope === "transverse" ? "transverse" : makeChantierKey(d.phase, d.chantierTitle);
+      return dk === k && d.pole === item.pole;
+    });
+  }
+  return found || null;
+}
+
+function isMemoItemAdjusted(item){
+  const cur = findLiveDemandForMemoItem(item);
+  if(!cur) return true;
+  if(cur.start !== item.startDemande || cur.end !== item.endDemande) return true;
+  if(round1(cur.joursDemandes) !== round1(item.joursDemandes)) return true;
+  return false;
+}
+
+function applyMemoSlotToDemand(demandId, idx){
+  if(!pivotModel || !isEditableDraft(pivotModel)) return;
+  const memo = pivotModel.chargesProjet?.workflow?.memoRevue;
+  const item = memo?.items?.[idx];
+  if(!item) return;
+  const cur = findLiveDemandForMemoItem(item);
+  if(!cur){
+    toast("Cette sollicitation n'existe plus dans le brouillon.", "#b45309");
+    return;
+  }
+  if(item.startPropose) cur.start = item.startPropose;
+  if(item.endPropose)   cur.end   = item.endPropose;
+  if(cur.decisionPMO) cur.decisionPMO.statut = "acceptee";
+
+  recalcTeamsFromDemandes(pivotModel);
+  saveProjectPivot(pivotModel);
+  renderAll();
+  toast(`Créneau PMO appliqué sur « ${item.chantierTitle} [${item.pole}] » 📅`, "#16a34a");
+}
+
+function dismissPmoMemo(){
+  if(!pivotModel?.chargesProjet?.workflow) return;
+  if(!confirm("Masquer définitivement ce mémo PMO pour ce brouillon ? (L'historique des revues reste intact dans l'onglet Historique.)")) return;
+  pivotModel.chargesProjet.workflow.memoRevue = null;
+  saveProjectPivot(pivotModel);
+  renderAll();
+  toast("Mémo PMO fermé.");
+}
+
+function buildMoaRecapText(catalog){
+  const proj = pivotModel?.project || {};
+  const cp = pivotModel?.chargesProjet || {};
+  const wf = cp.workflow || {};
+  const effStatus = getEffectiveWorkflowStatus(pivotModel);
+
+  let items = [];
+  if(effStatus === "revision_proposee"){
+    items = (cp.demandes || [])
+      .filter(d => d.decisionPMO && d.decisionPMO.statut === "decalage_propose")
+      .map(d => ({
+        scope: d.scope,
+        phase: d.phase,
+        chantierTitle: d.chantierTitle,
+        pole: d.pole,
+        joursDemandes: d.joursDemandes,
+        startDemande: d.start,
+        endDemande: d.end,
+        startPropose: d.decisionPMO.startPropose,
+        endPropose: d.decisionPMO.endPropose,
+        motif: d.decisionPMO.motif || ""
+      }));
+  } else if(wf.memoRevue && Array.isArray(wf.memoRevue.items)){
+    items = wf.memoRevue.items;
+  }
+
+  const lines = [
+    `Bonjour,`,
+    ``,
+    `Suite à la revue de projet DNSI (PMO #${wf.pmoSyncVersion || 1}${wf.revueLe ? " du " + toFR(wf.revueLe.slice(0, 10)) : ""}) concernant le projet « ${proj.title || proj.id || "Projet"} » (Demande V${wf.revision || 1}), les équipes DNSI confirment les charges demandées mais signalent des contraintes de disponibilité sur ${items.length} sollicitation(s) :`,
+    ``
+  ];
+
+  items.forEach((it, i) => {
+    const imp = computeFdrImpactForProposal({
+      scope: it.scope,
+      phase: it.phase,
+      chantierTitle: it.chantierTitle,
+      start: it.startDemande,
+      end: it.endDemande,
+      decisionPMO: { startPropose: it.startPropose, endPropose: it.endPropose }
+    }, catalog);
+    lines.push(`${i + 1}. [${it.pole}] ${it.chantierTitle} (${it.phase}) — ${fmtJ(it.joursDemandes)} (charge maintenue)`);
+    lines.push(`   • Créneau demandé : ${toFR(it.startDemande)} au ${toFR(it.endDemande)}`);
+    lines.push(`   • Créneau disponible PMO : ${toFR(it.startPropose)} au ${toFR(it.endPropose)}`);
+    lines.push(`   • Impact Feuille de route : ${imp.label}`);
+    if(it.motif) lines.push(`   • Motif DNSI : ${it.motif}`);
+    lines.push(``);
+  });
+
+  if(wf.commentaireRevue){
+    lines.push(`Synthèse de séance PMO : ${wf.commentaireRevue}`);
+    lines.push(``);
+  }
+  lines.push(`Pouvons-nous faire un point rapide pour caler ensemble l'ajustement de la Feuille de route ou définir une alternative avant la prochaine revue ?`);
+  return lines.join("
+");
+}
+
+function copyPmoRecapForMoa(){
+  if(!pivotModel) return;
+  const catalog = getChantierCatalog(pivotModel);
+  const txt = buildMoaRecapText(catalog);
+
+  const fallbackCopy = () => {
+    try{
+      const ta = document.createElement("textarea");
+      ta.value = txt;
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      ta.remove();
+      toast("Récapitulatif métier copié dans le presse-papiers 📋", "#16a34a");
+    }catch(e){
+      prompt("Copie ce récapitulatif pour ton métier (Ctrl+C) :", txt);
+    }
+  };
+
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt)
+      .then(() => toast("Récapitulatif métier copié dans le presse-papiers 📋", "#16a34a"))
+      .catch(fallbackCopy);
+  } else {
+    fallbackCopy();
+  }
+}
+
+function renderPmoMemoPanel(catalog){
+  const sec = $("pmoMemoSection");
+  const box = $("pmoMemoBox");
+  if(!sec || !box || !pivotModel){
+    if(sec) sec.style.display = "none";
+    return;
+  }
+
+  const wf = pivotModel?.chargesProjet?.workflow;
+  const effStatus = getEffectiveWorkflowStatus(pivotModel);
+  const memo = wf?.memoRevue;
+
+  if(effStatus !== "brouillon" || !memo || !Array.isArray(memo.items) || memo.items.length === 0){
+    sec.style.display = "none";
+    return;
+  }
+
+  const totalItems = memo.items.length;
+  const doneCount = memo.items.filter(isMemoItemAdjusted).length;
+  const allDone = doneCount === totalItems;
+
+  const rowsHtml = memo.items.map((it, idx) => {
+    const adjusted = isMemoItemAdjusted(it);
+    const cur = findLiveDemandForMemoItem(it);
+    const pMeta = POLES.find(p => p.code === it.pole) || POLES[0];
+    const imp = computeFdrImpactForProposal({
+      scope: it.scope,
+      phase: it.phase,
+      chantierTitle: it.chantierTitle,
+      start: it.startDemande,
+      end: it.endDemande,
+      decisionPMO: { startPropose: it.startPropose, endPropose: it.endPropose }
+    }, catalog);
+    const scopeKey = it.scope === "transverse" ? "transverse" : makeChantierKey(it.phase, it.chantierTitle);
+    const alreadyOnProposed = cur && cur.start === it.startPropose && cur.end === it.endPropose;
+
+    return `
+      <div class="pmo-memo-row ${adjusted ? "is-done" : ""}">
+        <div class="pmo-memo-row-info">
+          <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+            <span class="memo-status-pill ${adjusted ? "ms-done" : "ms-todo"}">${adjusted ? "🟢 Ajusté" : "🟠 À ajuster"}</span>
+            <span class="badge ${pMeta.bCls}">${pMeta.icon} ${it.pole}</span>
+            <b>${escapeHtml(it.chantierTitle)}</b>
+            <span class="mono muted">(${fmtJ(it.joursDemandes)})</span>
+            <span class="fdr-impact-badge imp-${imp.lvl}">${escapeHtml(imp.label)}</span>
+          </div>
+          <div style="margin-top:3px; color:#334155;">
+            Demandé : <span class="mono">${toFR(it.startDemande)} ➔ ${toFR(it.endDemande)}</span> ·
+            <b>Créneau PMO : <span class="mono" style="color:#9a3412;">${toFR(it.startPropose)} ➔ ${toFR(it.endPropose)}</span></b>
+            ${cur && adjusted ? ` · <b style="color:#166534;">Actuel : <span class="mono">${toFR(cur.start)} ➔ ${toFR(cur.end)}</span> (${fmtJ(cur.joursDemandes)})</b>` : ""}
+          </div>
+          ${it.motif ? `<div class="muted" style="font-size:11px; margin-top:2px;">💬 ${escapeHtml(it.motif)}</div>` : ""}
+        </div>
+        <div class="pmo-memo-row-btns">
+          ${(cur && !alreadyOnProposed) ? `<button type="button" class="btn small outline" data-apply-memo="${idx}" title="Applique directement les dates proposées par le PMO sur cette sollicitation dans le brouillon">📅 Appliquer créneau PMO</button>` : ""}
+          <button type="button" class="btn small secondary" data-edit-memo-key="${escapeHtml(scopeKey)}" data-edit-memo-pole="${it.pole}" title="Ouvrir la fiche détaillée de cette sollicitation">⚙️ Éditer</button>
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  sec.style.display = "block";
+  box.className = `pmo-memo-box ${allDone ? "memo-all-done" : ""}`;
+  box.innerHTML = `
+    <div class="pmo-memo-head">
+      <div class="pmo-memo-title">
+        <span>📌 Points de la revue PMO #${memo.pmoSyncVersion || 1} à prendre en compte</span>
+        <span class="badge mono">${doneCount} / ${totalItems} ajusté(s)</span>
+      </div>
+      <div class="pmo-memo-actions">
+        <button type="button" class="btn small outline" id="btnMemoCopyMoa" title="Copier le récapitulatif pour le métier (MOA)">📋 Copier métier</button>
+        <button type="button" class="btn small dark" id="btnMemoOpenFdr" title="Ouvrir GOLD_FeuilleDeRoute pour ajuster les chantiers">📅 Ouvrir FDR</button>
+        <button type="button" class="btn small secondary" id="btnMemoToggle">${memoPmoCollapsed ? "▸ Déplier" : "▾ Réduire"}</button>
+        <button type="button" class="btn small secondary" id="btnMemoDismiss" title="Fermer ce mémo">✕</button>
+      </div>
+    </div>
+    <div class="pmo-memo-body" style="display:${memoPmoCollapsed ? "none" : "block"};">
+      ${memo.commentaireRevue ? `<div class="pmo-return-comment" style="margin-top:0; margin-bottom:8px;"><b>💬 Synthèse PMO :</b> ${escapeHtml(memo.commentaireRevue)}</div>` : ""}
+      <div class="pmo-memo-list">${rowsHtml}</div>
+    </div>
+  `;
+
+  $("btnMemoCopyMoa")?.addEventListener("click", copyPmoRecapForMoa);
+  $("btnMemoOpenFdr")?.addEventListener("click", () => openSupport("GOLD_FeuilleDeRoute.html"));
+  $("btnMemoToggle")?.addEventListener("click", () => {
+    memoPmoCollapsed = !memoPmoCollapsed;
+    renderPmoMemoPanel(catalog);
+  });
+  $("btnMemoDismiss")?.addEventListener("click", dismissPmoMemo);
+
+  box.querySelectorAll("[data-apply-memo]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const idx = Number(btn.getAttribute("data-apply-memo"));
+      applyMemoSlotToDemand(null, idx);
+    });
+  });
+  box.querySelectorAll("[data-edit-memo-key]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      flushQuickSaveNow();
+      openCellModal(btn.getAttribute("data-edit-memo-key"), btn.getAttribute("data-edit-memo-pole"));
+    });
+  });
+}
+
+
+function recallSubmissionToDraft(){
+  if(!pivotModel) return;
+  ensureChargesProjetStructure(pivotModel);
+  const cp = pivotModel.chargesProjet;
+  if(getEffectiveWorkflowStatus(pivotModel) !== "soumise"){
+    toast("Seule une demande soumise (non arbitrée) peut être rappelée en brouillon.", "#b45309");
+    return;
+  }
+  const rev = cp.workflow.revision || 1;
+  if(!confirm(
+    `Rappeler la demande V${rev} en brouillon pour la modifier ou la réinitialiser ?\n\n` +
+    `💡 Si tu avais déjà déposé le fichier .json dans Teams, pense à le retirer ou à le remplacer après modification.`
+  )) return;
+
+  cp.workflow.statut = "brouillon";
+  cp.workflow.reponseNonLue = false;
+  (cp.demandes || []).forEach(d => {
+    if(d.decisionPMO && d.decisionPMO.statut === "en_attente"){
+      d.decisionPMO = null;
+    }
+  });
+
+  appendWorkflowHistory(pivotModel, {
+    auteur: "CDP",
+    action: "retrait_cdp",
+    statutResultant: "brouillon",
+    resume: `Demande V${rev} rappelée en brouillon par le CDP avant la revue PMO`
+  });
+
+  saveProjectPivot(pivotModel);
+  renderAll();
+  toast(`Demande V${rev} rappelée en brouillon (modifiable ou réinitialisable) ↩️`, "#2563eb");
+}
+
+function resetDraftDemands(){
+  if(!pivotModel) return;
+  ensureChargesProjetStructure(pivotModel);
+  if(!isEditableDraft(pivotModel)){
+    alert("Le dossier est verrouillé : rappelle d'abord la demande en brouillon pour pouvoir la réinitialiser.");
+    return;
+  }
+  const cp = pivotModel.chargesProjet;
+  const nb = (cp.demandes || []).length;
+  if(nb === 0){
+    toast("Le brouillon est déjà vide.");
+    return;
+  }
+  const tot = round1(cp.demandes.reduce((s, d) => s + getEffectiveDays(d), 0));
+  const hasEnv = !!(cp.initialEnvelope && POLES.some(p => safeNum(cp.initialEnvelope[p.code], 0) > 0));
+  const envMsg = hasEnv
+    ? "L'enveloppe macro initiale de la Fiche projet sera restaurée."
+    : "Les compteurs des 4 équipes repartiront à 0 j.";
+
+  if(!confirm(
+    `Réinitialiser tout le brouillon en cours ?\n\n` +
+    `• ${nb} sollicitation(s) (${fmtJ(tot)}) seront effacées.\n` +
+    `• ${envMsg}\n` +
+    `• L'historique des revues précédentes reste conservé.`
+  )) return;
+
+  cp.demandes = [];
+  cp.byYear = {};
+  if(cp.initialEnvelope){
+    POLES.forEach(p => {
+      const team = cp.teams.find(t => String(t.code || "").toUpperCase() === p.code);
+      if(team) team.estimated = round1(cp.initialEnvelope[p.code] || 0);
+    });
+  } else {
+    cp.teams.forEach(t => { t.estimated = 0; });
+  }
+  cp.totalEstimated = round1(cp.teams.reduce((s, t) => s + safeNum(t.estimated, 0), 0));
+  cp.workflow.statut = "brouillon";
+  cp.workflow.reponseNonLue = false;
+  cp.workflow.memoRevue = null;
+
+  saveProjectPivot(pivotModel);
+  renderAll();
+  toast("Brouillon réinitialisé 🗑️", "#334155");
 }
 
 function resetRowDemands(scopeKey, title){
-  if(!pivotModel || !scopeKey) return;
+  if(!pivotModel || !scopeKey || !isEditableDraft(pivotModel)) return;
   const list = pivotModel.chargesProjet?.demandes || [];
   const matching = list.filter(d => {
     const k = d.scope === "transverse" ? "transverse" : makeChantierKey(d.phase, d.chantierTitle);
@@ -3979,6 +4602,7 @@ function confirmSubmitToPmo(){
   cp.workflow.soumiseLe = new Date().toISOString();
   cp.workflow.noteSoumission = note;
   cp.workflow.reponseNonLue = false;
+  cp.workflow.memoRevue = null;
 
   // Remet les décisions en attente pour la nouvelle revue
   cp.demandes.forEach(d => {
@@ -4078,6 +4702,16 @@ function updateTabBadges(catalog){
       saStrip.className = "saisie-alert-strip visible sa-bad";
       saStrip.innerHTML = `<span>⚠️ <b>Avenant requis :</b> ta Feuille de route ou tes charges ont changé depuis la validation V${wf.revision}.</span>` +
         `<button type="button" class="btn small" onclick="switchMainTab('revue')">Gérer l'avenant ➔</button>`;
+    } else if(effStatus === "soumise"){
+      saSec.style.display = "block";
+      saStrip.className = "saisie-alert-strip visible sa-info";
+      saStrip.innerHTML = `<span>🔒 <b>Demande V${wf.revision} soumise au PMO (lecture seule) :</b> pour modifier ou réinitialiser avant la revue, rappelle-la en brouillon.</span>` +
+        `<button type="button" class="btn small recall-act" onclick="recallSubmissionToDraft()">↩️ Rappeler en brouillon</button>`;
+    } else if(effStatus === "validee"){
+      saSec.style.display = "block";
+      saStrip.className = "saisie-alert-strip visible sa-ok";
+      saStrip.innerHTML = `<span>🔒 <b>Demande V${wf.revision} validée en revue PMO (lecture seule) :</b> pour faire évoluer tes besoins, ouvre un avenant.</span>` +
+        `<button type="button" class="btn small warn-act" onclick="reopenForRevision()">✏️ Préparer un avenant (V+1)</button>`;
     } else {
       saSec.style.display = "none";
       saStrip.className = "saisie-alert-strip";
@@ -4146,6 +4780,7 @@ function renderHistoryTab(){
     validation_pmo:   "🟢 Validation Revue PMO",
     proposition_pmo:  "🟠 Proposition de décalage PMO",
     acceptation_cdp:  "✅ Acceptation décalage par le CDP",
+    retrait_cdp:      "↩️ Retrait avant revue (retour brouillon)",
     reouverture_cdp:  "✏️ Réouverture en brouillon (avenant)"
   };
 
@@ -4387,7 +5022,7 @@ function renderCountdownBar(metrics){
 }
 
 function adoptCurrentAsEnvelope(){
-  if(!pivotModel) return;
+  if(!pivotModel || !isEditableDraft(pivotModel)) return;
   ensureChargesProjetStructure(pivotModel);
   const demandes = pivotModel.chargesProjet.demandes || [];
   if(demandes.length === 0) return;
@@ -4430,13 +5065,14 @@ function renderAssistantBanner(metrics){
 
   banner.classList.add("visible");
   $("assistTotalInit").textContent = initTotal.toLocaleString("fr-FR");
-  $("btnBootstrapTransverse").style.display = demandes.length === 0 ? "inline-flex" : "none";
+  const editable = isEditableDraft(pivotModel);
+  $("btnBootstrapTransverse").style.display = (editable && demandes.length === 0) ? "inline-flex" : "none";
 
   const hasDiff = demandes.length > 0 && POLES.some(p =>
     Math.abs(round1(metrics.byPole[p.code].effective) - round1(env[p.code] || 0)) >= 0.05
   );
   const adoptBtn = $("btnAdoptEnvelope");
-  if(adoptBtn) adoptBtn.style.display = hasDiff ? "inline-flex" : "none";
+  if(adoptBtn) adoptBtn.style.display = (editable && hasDiff) ? "inline-flex" : "none";
 
   $("assistantGrid").innerHTML = POLES.map(p => {
     const target = round1(env[p.code] || 0);
@@ -4590,7 +5226,7 @@ function refreshLiveMetricsInPlace(catalog){
 }
 
 function handleQuickCellInput(inp, commitNow=false){
-  if(!pivotModel) return;
+  if(!pivotModel || !isEditableDraft(pivotModel)) return;
   const scopeKey = inp.getAttribute("data-q-key");
   const poleCode = inp.getAttribute("data-q-pole");
   const demandId = inp.getAttribute("data-q-id") || "";
@@ -4662,12 +5298,25 @@ function handleQuickCellInput(inp, commitNow=false){
 
   refreshLiveMetricsInPlace(catalog);
   renderWorkflowBar(computeTemporalMetrics(pivotModel), catalog);
+  renderPmoMemoPanel(catalog);
   updateTabBadges(catalog);
 }
 
 function renderMatrix(catalog){
   const visiblePoles = activePoleFilter === "all" ? POLES : POLES.filter(p => p.code === activePoleFilter);
   const isYear = activeYearFilter !== "all";
+  const isEditable = isEditableDraft(pivotModel);
+  const hintEl = $("matrixHintText");
+  if(hintEl){
+    if(!isEditable){
+      hintEl.innerHTML = `🔒 <b>Mode lecture seule :</b> clique sur une case chiffrée pour consulter son détail (dates, compétence, commentaire, décision PMO).`;
+    } else if(fastEntryMode){
+      hintEl.innerHTML = `💡 <b>Mode tableur actif :</b> tape tes jours directement dans les cases (<b>Tab</b> = pôle suivant, <b>Entrée</b> = ligne suivante, <b>0</b> = vérifié non sollicité) et clique sur <b>⚙️</b> pour le détail (compétence, acteur, dates, commentaire justificatif, scission annuelle).`;
+    } else {
+      hintEl.innerHTML = `💡 Clique sur une case <b>Tâche × Pôle</b> pour ouvrir la fiche détaillée (jours, dates, compétence, acteur ou <b>0 j</b> vérifié).`;
+    }
+  }
+  if($("chkFastEntry")) $("chkFastEntry").disabled = !isEditable;
   const poleTotals = { ETUDES: 0, PIIA: 0, TIRS: 0, SSI: 0 };
   let grandTotal = 0;
 
@@ -4731,10 +5380,10 @@ function renderMatrix(catalog){
       const list = getDemandesForCell(item.key, p.code);
       const cellAll = getAllDemandesForCellUnfiltered(item.key, p.code);
 
-      // Saisie rapide directe sur toute case vide ou mono-ligne (les cases multi-lignes / proratas annuels ouvrent la modale pour éviter tout écrasement)
+      // Saisie rapide directe uniquement en mode Brouillon sur case vide ou mono-ligne (en lecture seule, on bascule sur les boutons consultables)
       const single = cellAll.length === 1 ? cellAll[0] : null;
       const singleMultiYear = single && getSpanningYears(single.start, single.end).length > 1;
-      const canQuickEdit = fastEntryMode
+      const canQuickEdit = isEditable && fastEntryMode
         && !(isYear && (itemMultiYear || singleMultiYear))
         && (cellAll.length === 0 || !!single);
 
@@ -4790,8 +5439,11 @@ function renderMatrix(catalog){
         `;
       }
 
-      // Mode bouton classique ou case multi-lignes / vue annuelle proratisée
+      // Mode bouton classique, case multi-lignes / vue annuelle proratisée ou mode lecture seule
       if(list.length === 0){
+        if(!isEditable){
+          return `<td class="pole-col"><div class="cell-locked-empty" title="Dossier en lecture seule">—</div></td>`;
+        }
         return `
           <td class="pole-col">
             <button type="button" class="cell-btn" data-cell-key="${escapeHtml(item.key)}" data-cell-pole="${p.code}">
@@ -4861,7 +5513,7 @@ function renderMatrix(catalog){
         <td class="mono" style="text-align:right; font-weight:900; white-space:nowrap;">
           <div class="row-total-wrap">
             <span data-row-total>${fmtJ(rowTotal)}</span>
-            <button type="button" class="btn-reset-row no-print" data-reset-row="${escapeHtml(item.key)}" data-reset-title="${escapeHtml(item.title)}" style="display:${itemHasAnyDemand(item) ? "inline-flex" : "none"};" title="Réinitialiser toutes les sollicitations de cette ligne (${isJalon ? "jalon" : "chantier"})">♻️</button>
+            <button type="button" class="btn-reset-row no-print" data-reset-row="${escapeHtml(item.key)}" data-reset-title="${escapeHtml(item.title)}" style="display:${(isEditable && itemHasAnyDemand(item)) ? "inline-flex" : "none"};" title="Réinitialiser toutes les sollicitations de cette ligne (${isJalon ? "jalon" : "chantier"})">♻️</button>
           </div>
         </td>
       </tr>
@@ -5103,8 +5755,42 @@ function loadDemandIntoForm(d, catalog){
       pmoBox.innerHTML = "";
     }
   }
+  const editable = isEditableDraft(pivotModel);
+  ["mPole", "mScopeTarget", "mStart", "mEnd", "mJoursDem", "mActor", "mCompetence", "mComment"].forEach(id => {
+    if($(id)) $(id).disabled = !editable;
+  });
+  if($("btnModalSave")) $("btnModalSave").style.display = editable ? "inline-flex" : "none";
+  if($("btnModalDelete")) $("btnModalDelete").style.display = (editable && d) ? "inline-flex" : "none";
+  if($("btnAddAnotherInCell")) $("btnAddAnotherInCell").style.display = editable ? "inline-flex" : "none";
+  if($("btnModalCancel")) $("btnModalCancel").textContent = editable ? "Annuler" : "Fermer";
+
+  const lockBanner = $("modalLockBanner");
+  if(lockBanner){
+    if(!editable){
+      const st = getEffectiveWorkflowStatus(pivotModel);
+      lockBanner.className = "modal-lock-banner visible";
+      if(st === "soumise"){
+        lockBanner.innerHTML = `<span>🔒 <b>Consultation seule :</b> cette demande est soumise au PMO.</span>` +
+          `<button type="button" class="btn small recall-act" id="btnModalRecall">↩️ Rappeler en brouillon</button>`;
+        $("btnModalRecall")?.addEventListener("click", () => { closeModal(); recallSubmissionToDraft(); });
+      } else {
+        lockBanner.innerHTML = `<span>🔒 <b>Consultation seule :</b> dossier verrouillé (statut « ${escapeHtml(st)} »).</span>` +
+          `<button type="button" class="btn small warn-act" id="btnModalAvenant">✏️ Préparer un avenant (V+1)</button>`;
+        $("btnModalAvenant")?.addEventListener("click", () => { closeModal(); reopenForRevision(); });
+      }
+      if($("modalTitle") && d) $("modalTitle").textContent = `Détail de la sollicitation (${d.id}) — Lecture seule`;
+    } else {
+      lockBanner.className = "modal-lock-banner";
+      lockBanner.innerHTML = "";
+    }
+  }
+
   updateSplitYearBanner();
   updateModalQuotaBox();
+  if(!editable){
+    if($("splitYearBanner")) $("splitYearBanner").classList.remove("visible");
+    if($("btnFillSolde")) $("btnFillSolde").style.display = "none";
+  }
 }
 
 function getModalQuotaState(){
@@ -5212,7 +5898,7 @@ function updateSplitYearBanner(){
 }
 
 function splitModalDemandByYear(){
-  if(!pivotModel) return;
+  if(!pivotModel || !isEditableDraft(pivotModel)) return;
   const catalog = getChantierCatalog(pivotModel);
   const scopeKey = $("mScopeTarget").value;
   const catItem = catalog.find(c => c.key === scopeKey) || catalog[0];
@@ -5333,6 +6019,7 @@ function openCellModal(scopeKey, poleCode){
 }
 
 function openNewDemandModal(){
+  if(!isEditableDraft(pivotModel)){ toast("Dossier verrouillé : rappelle en brouillon ou prépare un avenant pour ajouter une ligne.", "#2563eb"); return; }
   const catalog = getChantierCatalog(pivotModel);
   populateModalSelects(catalog);
   currentCellContext = { scopeKey: catalog[0]?.key || "transverse", pole: "ETUDES" };
@@ -5349,6 +6036,7 @@ function closeModal(){
 }
 
 function saveModalDemand(){
+  if(!isEditableDraft(pivotModel)) return;
   const catalog = getChantierCatalog(pivotModel);
   const scopeKey = $("mScopeTarget").value;
   const catItem = catalog.find(c => c.key === scopeKey) || catalog[0];
@@ -5401,7 +6089,7 @@ function saveModalDemand(){
 }
 
 function deleteModalDemand(){
-  if(!editingDemandId) return;
+  if(!editingDemandId || !isEditableDraft(pivotModel)) return;
   if(!confirm(`Supprimer la sollicitation ${editingDemandId} ?`)) return;
   pivotModel.chargesProjet.demandes = pivotModel.chargesProjet.demandes.filter(x => x.id !== editingDemandId);
   markWorkflowEditedByCdp();
@@ -5416,7 +6104,7 @@ function deleteModalDemand(){
    Actions globales (Resync FDR, Bootstrap, Import/Export)
 ========================================================= */
 function resyncDatesFromFdr(){
-  if(!pivotModel) return;
+  if(!pivotModel || !isEditableDraft(pivotModel)) return;
   const catalog = getChantierCatalog(pivotModel);
   const catMap = new Map(catalog.map(c => [c.key, c]));
   const bounds = getProjectDateBounds(pivotModel);
@@ -5453,7 +6141,7 @@ function resyncDatesFromFdr(){
 }
 
 function bootstrapTransverseFromEnvelope(){
-  if(!pivotModel) return;
+  if(!pivotModel || !isEditableDraft(pivotModel)) return;
   ensureChargesProjetStructure(pivotModel);
   const env = pivotModel.chargesProjet.initialEnvelope;
   if(!env) return;
@@ -5579,6 +6267,10 @@ document.addEventListener("DOMContentLoaded", () => {
   $("btnStickySaveDraft").addEventListener("click", saveDraftAndDownload);
   $("btnStickySubmitPmo").addEventListener("click", openSubmitModal);
   $("btnStickyReopenDraft").addEventListener("click", reopenForRevision);
+  $("btnRecallDraft").addEventListener("click", recallSubmissionToDraft);
+  $("btnStickyRecallDraft").addEventListener("click", recallSubmissionToDraft);
+  $("btnResetDraft").addEventListener("click", resetDraftDemands);
+  $("btnStickyResetDraft").addEventListener("click", resetDraftDemands);
   $("btnOpenHistoryWf").addEventListener("click", () => switchMainTab("historique"));
   $("btnSubmitClose").addEventListener("click", closeSubmitModal);
   $("btnSubmitCancel").addEventListener("click", closeSubmitModal);
