@@ -4,7 +4,7 @@
 <link rel="icon" type="image/png" href="./icon.png" />
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Demande de Ressources DNSI — V2.1 (GOLD)</title>
+<title>Demande de Ressources DNSI — V2.2 (GOLD)</title>
 <link rel="manifest" href="./manifest.json" />
 <link rel="apple-touch-icon" href="./icon.png" />
 <meta name="theme-color" content="#C00000" />
@@ -1943,6 +1943,121 @@ table.pmo-diff-table tr:last-child td{border-bottom:none;}
   #matrixContainer.matrix-scroll-wrap{max-height:76vh;}
 }
 
+
+/* === STYLES V2.2 : RÉINITIALISATION LIGNE/JALON, BROUILLONS LOCAUX & ALGO PÉDAGOGIE === */
+.row-total-wrap{
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  gap:6px;
+}
+.btn-reset-row{
+  border:1px solid #fecaca;
+  background:#fff5f5;
+  color:#b91c1c;
+  width:24px;
+  height:24px;
+  border-radius:999px;
+  font-size:12px;
+  line-height:1;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:0;
+  flex-shrink:0;
+  transition:all .15s ease;
+}
+.btn-reset-row:hover{
+  background:#fee2e2;
+  border-color:#ef4444;
+  transform:scale(1.08);
+}
+.ms-kept-note{
+  font-size:10.5px;
+  font-weight:800;
+  color:#b45309;
+  margin-left:3px;
+}
+
+/* Cartes pédagogie Algorithme & Brouillons dans onglet Démarche */
+.algo-grid{
+  display:grid;
+  grid-template-columns:1.25fr 1fr;
+  gap:10px;
+  margin-top:12px;
+}
+@media (max-width: 860px){ .algo-grid{grid-template-columns:1fr;} }
+.algo-box{
+  background:#f8fafc;
+  border:1px solid #cbd5e1;
+  border-left:4px solid #0f172a;
+  border-radius:12px;
+  padding:11px 13px;
+  font-size:12px;
+  line-height:1.45;
+  color:#1e293b;
+}
+.algo-box.draft-box{
+  border-left-color:#16a34a;
+  background:#f4fdf7;
+  border-color:#bbf7d0;
+}
+.algo-box h4{
+  margin:0 0 6px 0;
+  font-size:12.5px;
+  font-weight:900;
+  color:#0f172a;
+}
+.algo-box ul{
+  margin:0;
+  padding-left:17px;
+}
+.algo-box li{
+  margin-bottom:4px;
+}
+
+/* Liste brouillons en mémoire locale */
+.draft-lib-list{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  margin-top:10px;
+}
+.draft-lib-item{
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:10px 12px;
+  background:#f8fafc;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.draft-lib-item.is-current{
+  border-color:var(--brand);
+  background:#fff5f5;
+}
+.draft-lib-info{
+  min-width:200px;
+  flex:1;
+}
+.draft-lib-title{
+  font-weight:900;
+  font-size:13px;
+  color:#0f172a;
+}
+.draft-lib-meta{
+  font-size:11px;
+  color:var(--muted);
+  margin-top:3px;
+  display:flex;
+  gap:6px;
+  flex-wrap:wrap;
+  align-items:center;
+}
+
 /* Impression PDF A4 Paysage */
 @page{ size: A4 landscape; margin: 9mm; }
 @media print{
@@ -1952,7 +2067,7 @@ table.pmo-diff-table tr:last-child td{border-bottom:none;}
     background:#fff !important;
     padding:0 !important; margin:0 0 8px 0 !important;
   }
-  .toolbar, .support-section, .no-print, .modal-backdrop, .toast, .page-ver, .view-tabs .tab-group, .help-tip, .help-popover, .bulk-bar, .chk-col, .inline-status-select, .btn-submit-drafts, .countdown-bar, .cell-gear-btn, .fast-entry-toggle, .wf-actions, .pmo-return-actions, .sticky-tab-bar, .saisie-alert-strip, .hist-filters, #tab-demarche{
+  .toolbar, .support-section, .no-print, .modal-backdrop, .toast, .page-ver, .view-tabs .tab-group, .help-tip, .help-popover, .bulk-bar, .chk-col, .inline-status-select, .btn-submit-drafts, .countdown-bar, .cell-gear-btn, .fast-entry-toggle, .wf-actions, .pmo-return-actions, .sticky-tab-bar, .saisie-alert-strip, .hist-filters, #tab-demarche, .btn-reset-row{
     display:none !important;
   }
   #tab-synthese, #tab-saisie, #tab-revue{
@@ -1995,7 +2110,7 @@ table.pmo-diff-table tr:last-child td{border-bottom:none;}
           <div class="name" id="hdrProjectTitle">&lt;Aucun projet chargé&gt;</div>
           <div class="meta-line" id="hdrMeta">Importez un JSON pivot projet ou ouvrez depuis la Fiche projet</div>
         </div>
-        <div class="ver">V2.1 (GOLD)</div>
+        <div class="ver">V2.2 (GOLD)</div>
       </div>
     </div>
 
@@ -2004,6 +2119,7 @@ table.pmo-diff-table tr:last-child td{border-bottom:none;}
       <button type="button" class="btn secondary" id="btnResyncDates" title="Réaligne automatiquement les dates de tes demandes si tu as déplacé un chantier dans la Feuille de route">📅 Resynchroniser dates FDR</button>
       <button type="button" class="btn secondary" id="btnSaveJson" title="Télécharge le JSON pivot complet (avec chargesProjet.demandes[] et totaux recalculés) prêt pour le PPM">💾 Sauvegarder pivot (.json)</button>
       <button type="button" class="btn secondary" id="btnImportJson" title="Charger un fichier JSON pivot projet (ex. GOLD_Pivot_SIGF.json)">📥 Importer pivot (.json)</button>
+      <button type="button" class="btn outline" id="btnOpenDraftsLib" style="display:none;" title="Retrouver et rouvrir un brouillon ou projet déjà enregistré dans la mémoire locale de ce navigateur">📂 Brouillons en mémoire (<span id="draftsLibCount">0</span>)</button>
       <button type="button" class="btn secondary" id="btnRefresh" title="Recharger les dernières modifications depuis la mémoire locale partagée">🔄 Réactualiser</button>
       <button type="button" class="btn dark" id="btnPdf" title="Imprimer ou enregistrer en PDF A4 Paysage (Synthèse + Saisie + Revue)">🖨️ Export PDF (A4)</button>
       <input type="file" id="importInput" accept=".json,application/json" style="display:none" />
@@ -2044,7 +2160,10 @@ table.pmo-diff-table tr:last-child td{border-bottom:none;}
     <p>
       Ouvre cet écran depuis le bouton <b>👥 Ressources DNSI</b> de la <b>Fiche projet</b>, ou importe directement un fichier JSON pivot (ex. <span class="mono">GOLD_Pivot_SIGF.json</span>) pour planifier tes sollicitations sur les 4 pôles DNSI.
     </p>
-    <button type="button" class="btn" id="btnEmptyImport">📥 Importer un JSON pivot projet</button>
+    <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+      <button type="button" class="btn" id="btnEmptyImport">📥 Importer un JSON pivot projet</button>
+      <button type="button" class="btn outline" id="btnEmptyDraftsLib" style="display:none;">📂 Reprendre un brouillon en mémoire (<span id="emptyDraftsLibCount">0</span>)</button>
+    </div>
   </section>
 
   <!-- CONTENU PRINCIPAL STRUCTURÉ EN 5 ONGLETS -->
@@ -2058,7 +2177,7 @@ table.pmo-diff-table tr:last-child td{border-bottom:none;}
           <span class="badge mono" id="stickyWfRev">V0 · PMO #0</span>
         </div>
         <div class="sticky-wf-actions">
-          <button type="button" class="btn small outline" id="btnStickySaveDraft" title="Enregistrer en brouillon et télécharger le JSON">💾 Brouillon</button>
+          <button type="button" class="btn small outline" id="btnStickySaveDraft" title="Enregistrer ta saisie en brouillon dans ce navigateur et télécharger le fichier .json pour reprendre plus tard">💾 Enregistrer en brouillon</button>
           <button type="button" class="btn small submit-pmo" id="btnStickySubmitPmo" title="Acquitter et soumettre la demande au PMO">📤 Acquitter &amp; soumettre</button>
           <button type="button" class="btn small warn-act" id="btnStickyReopenDraft" style="display:none;" title="Préparer une nouvelle révision en brouillon (avenant V+1)">✏️ Avenant V+1</button>
         </div>
@@ -2142,11 +2261,11 @@ table.pmo-diff-table tr:last-child td{border-bottom:none;}
                   <button type="button" class="help-tip" data-tip-title="Saisie rapide (façon tableur)" data-tip="Permet de taper tes jours directement dans la grille sans ouvrir de fenêtre à chaque case, tout en voyant la barre compte à rebours décroître. Les cases multi-lignes (ex. scindées 2026/2027) ouvrent la fiche détaillée pour éviter tout écrasement." aria-label="Aide Saisie rapide">i</button>
                 </div>
                 <div style="display:inline-flex; align-items:center; gap:4px;">
-                  <label class="milestone-toggle" id="milestoneToggleWrap" title="Masque les dates ponctuelles d'un jour (jalons) qui ne portent aucune charge pour se concentrer sur les chantiers">
+                  <label class="milestone-toggle" id="milestoneToggleWrap" title="Masque les jalons d'un jour (dates clés) qui n'ont pas de charge > 0 j pour ne garder que tes vrais chantiers">
                     <input type="checkbox" id="chkHideMilestones" />
-                    <span>◆ Masquer les jalons ponctuels (<span id="milestonesCount">0</span>)</span>
+                    <span>◆ Masquer les jalons (1 jour) (<span id="milestonesCount">0</span>)<span id="milestonesKeptNote" class="ms-kept-note"></span></span>
                   </label>
-                  <button type="button" class="help-tip" data-tip-title="Jalons ponctuels (1 jour)" data-tip="Les jalons (début = fin, ex. Lancement ou Démarrage) proviennent de ta Feuille de route. Coche cette case pour alléger la grille et n'afficher que tes vrais chantiers. Garde-fou : si un jalon porte déjà des jours saisis, il reste toujours affiché." aria-label="Aide Jalons ponctuels">i</button>
+                  <button type="button" class="help-tip" data-tip-title="Masquer les jalons (1 jour)" data-tip="Les jalons sont les dates clés d'un seul jour de ta Feuille de route (début = fin, ex. COPIL, MEP). Cocher cette case les masque pour alléger la grille. Garde-fou : si tu as saisi une charge > 0 j sur un jalon, il reste affiché pour ne rien cacher — clique sur ♻️ au bout de sa ligne pour le réinitialiser et le masquer." aria-label="Aide Masquer les jalons">i</button>
                 </div>
               </div>
             </div>
@@ -2234,7 +2353,7 @@ table.pmo-diff-table tr:last-child td{border-bottom:none;}
             <div class="wf-meta" id="wfMetaText">En cours de préparation : sauvegarde en brouillon pour reprendre plus tard, ou acquitte ta demande pour la revue PMO.</div>
           </div>
           <div class="wf-actions no-print" id="wfActions">
-            <button type="button" class="btn small outline" id="btnSaveDraft" title="Enregistre ton travail en brouillon local et télécharge le pivot JSON pour reprendre plus tard">💾 Sauvegarder brouillon</button>
+            <button type="button" class="btn small outline" id="btnSaveDraft" title="Enregistre ta saisie en brouillon dans ce navigateur et télécharge le fichier .json pour reprendre plus tard">💾 Enregistrer en brouillon</button>
             <button type="button" class="btn small submit-pmo" id="btnSubmitPmo" title="Acquitte formellement ta demande de ressources, fige une version dans l'historique et prépare l'export JSON pour Teams">📤 Acquitter &amp; soumettre au PMO</button>
             <button type="button" class="btn small warn-act" id="btnReopenDraft" style="display:none;" title="Ouvre une nouvelle révision en brouillon (avenant) pour modifier tes sollicitations et repasser en revue PMO">✏️ Préparer un avenant (V+1)</button>
             <button type="button" class="btn small secondary" id="btnOpenHistoryWf" title="Afficher l'onglet Historique complet">📜 Voir l'historique (<span id="histCountWf">0</span>)</button>
@@ -2336,6 +2455,29 @@ table.pmo-diff-table tr:last-child td{border-bottom:none;}
             </div>
           </div>
 
+          <div class="algo-grid">
+            <div class="algo-box">
+              <h4>⚙️ Comment calcule la saisie rapide (algorithme) ?</h4>
+              <ul>
+                <li><b>Héritage des dates :</b> chaque nombre tapé dans une case hérite automatiquement des dates début / fin du chantier issu de ta Feuille de route.</li>
+                <li><b>Prorata en jours ouvrés (Lun → Ven) :</b> la charge est ventilée automatiquement mois par mois et année par année selon les jours ouvrés de la période (ex. une tâche à cheval sur 2026 et 2027).</li>
+                <li><b>Recalcul en cascade :</b> chaque saisie met à jour instantanément les 4 équipes (<span class="mono">teams[]</span>), la synthèse annuelle (<span class="mono">byYear</span>), les KPIs, la Heatmap mensuelle et le compte à rebours d'enveloppe.</li>
+                <li><b>Règle du « 0 j » &amp; réinitialisation :</b> taper <b>0</b> acte « équipe vérifiée, non concernée » ; vider la case ou cliquer sur <b>♻️</b> en bout de ligne efface les sollicitations de la ligne.</li>
+                <li><b>Sécurité multi-lignes :</b> si une case contient plusieurs tranches (ex. scindée par année via <b>⚙️</b>), la saisie directe se verrouille sur cette case pour éviter tout écrasement involontaire.</li>
+              </ul>
+            </div>
+
+            <div class="algo-box draft-box">
+              <h4>💾 Comment enregistrer et retrouver mon brouillon ?</h4>
+              <ul>
+                <li><b>Sur ce même poste / navigateur :</b> chaque frappe est automatiquement sauvegardée en mémoire locale. Quand tu rouvres la Fiche projet ou Ressources, ton brouillon revient tel quel. Tu peux aussi basculer entre tes projets locaux via <b>📂 Brouillons en mémoire</b>.</li>
+                <li><b>Sur un autre poste (PC ↔ Fold 8) :</b> clique sur <b>💾 Enregistrer en brouillon</b>. Un fichier <span class="mono">GOLD_Pivot_&lt;ID&gt;_BROUILLON_&lt;date&gt;.json</span> est téléchargé.</li>
+                <li><b>Pour le reprendre :</b> sur l'autre appareil, clique sur <b>📥 Importer pivot (.json)</b> et sélectionne ce fichier brouillon.</li>
+                <li><b>Prêt pour la revue PMO ?</b> Clique sur <b>📤 Acquitter &amp; soumettre</b> : ton dossier passe en statut <i>Soumise</i> et génère le fichier <span class="mono">_Vx_SOUMISE.json</span> à déposer dans Teams.</li>
+              </ul>
+            </div>
+          </div>
+
           <div class="teams-flow-box">
             <b>🔄 Circuit collaboratif Teams (zéro serveur, zéro doublon)</b>
             <div>Les fichiers JSON projets sont déposés dans le dossier Teams de la revue projet, importés une seule fois dans <b>2. Portefeuille</b>, arbitrés dans <b>4. Revue Ressources</b> puis redéposés dans Teams pour les CDP.</div>
@@ -2354,7 +2496,7 @@ table.pmo-diff-table tr:last-child td{border-bottom:none;}
   </div>
 </div>
 
-<div class="page-ver">GOLD_Ressources V2.1</div>
+<div class="page-ver">GOLD_Ressources V2.2</div>
 
 <!-- MODAL ÉDITION DÉTAILLÉE D'UNE SOLLICITATION -->
 <div class="modal-backdrop no-print" id="demandModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
@@ -2497,6 +2639,24 @@ table.pmo-diff-table tr:last-child td{border-bottom:none;}
   </div>
 </div>
 
+<!-- MODAL BROUILLONS & PROJETS EN MÉMOIRE LOCALE (V2.2) -->
+<div class="modal-backdrop no-print" id="draftsLibModal" role="dialog" aria-modal="true" aria-labelledby="draftsLibTitle">
+  <div class="modal" style="width:min(700px, 100%);">
+    <div class="modal-head">
+      <div>
+        <h3 class="modal-title" id="draftsLibTitle">📂 Brouillons &amp; projets en mémoire dans ce navigateur</h3>
+        <div class="modal-sub">Reprends instantanément un projet déjà sauvegardé localement, ou importe un fichier <span class="mono">_BROUILLON.json</span> depuis un autre appareil.</div>
+      </div>
+      <button type="button" class="btn small secondary" id="btnDraftsLibClose" aria-label="Fermer">✕</button>
+    </div>
+    <div id="draftsLibList" class="draft-lib-list"></div>
+    <div class="modal-foot">
+      <button type="button" class="btn small outline" id="btnDraftsLibImportFile">📥 Importer un fichier .json…</button>
+      <button type="button" class="btn secondary" id="btnDraftsLibCloseFoot">Fermer</button>
+    </div>
+  </div>
+</div>
+
 <!-- POPOVER D'AIDE INTERACTIF FLOTTANT (PC survol + Mobile/Tablette clic) -->
 <div class="help-popover no-print" id="helpPopover" role="tooltip" aria-hidden="true">
   <div class="hp-title" id="hpTitle"></div>
@@ -2504,7 +2664,7 @@ table.pmo-diff-table tr:last-child td{border-bottom:none;}
 </div>
 
 <script>
-const APP_VERSION = "V2.1";
+const APP_VERSION = "V2.2";
 const STORAGE_KEY = "currentProjectJson";
 const LIBRARY_KEY = "GOLD_PROJECTS_LIBRARY";
 const SYNC_CHANNEL = "gold-project-sync";
@@ -2652,7 +2812,8 @@ function getFdrPhases(model){
         title: a.label || a.title || "",
         start: a.start ? (a.start.length === 7 ? a.start + "-01" : a.start) : "",
         end:   a.end   ? (a.end.length === 7   ? a.end + "-28"   : a.end)   : "",
-        isKey: !!a.isKey
+        isKey: !!a.isKey,
+        type:  a.type || ""
       }))
     }];
   }
@@ -2698,7 +2859,8 @@ function getChantierCatalog(model){
         title,
         start: String(t.start || "").slice(0, 10),
         end: String(t.end || t.start || "").slice(0, 10),
-        isKey: !!t.isKey
+        isKey: !!t.isKey,
+        taskType: String(t.type || "").toLowerCase()
       });
     });
   });
@@ -3323,6 +3485,7 @@ function renderAll(){
     $("syncStatus").textContent = "Aucun projet en mémoire";
     $("sentinellePill").style.display = "none";
     $("countdownBar").classList.remove("visible");
+    updateDraftsLibCounters();
     return;
   }
 
@@ -3361,6 +3524,7 @@ function renderAll(){
   renderMatrix(catalog);
   renderHeatmap(metrics);
   updateTabBadges(catalog);
+  updateDraftsLibCounters();
 }
 
 
@@ -3631,6 +3795,119 @@ function reopenForRevision(){
   toast("Dossier ouvert en Brouillon pour révision V+1 ✏️", "#2563eb");
 }
 
+function resetRowDemands(scopeKey, title){
+  if(!pivotModel || !scopeKey) return;
+  const list = pivotModel.chargesProjet?.demandes || [];
+  const matching = list.filter(d => {
+    const k = d.scope === "transverse" ? "transverse" : makeChantierKey(d.phase, d.chantierTitle);
+    return k === scopeKey;
+  });
+  if(matching.length === 0) return;
+
+  const totalRow = round1(matching.reduce((s, d) => s + getEffectiveDays(d), 0));
+  if(!confirm(`Réinitialiser « ${title || "cette ligne"} » ?\n\n${matching.length} sollicitation(s) (${fmtJ(totalRow)}) seront effacées sur les 4 équipes.`)) return;
+
+  pivotModel.chargesProjet.demandes = list.filter(d => {
+    const k = d.scope === "transverse" ? "transverse" : makeChantierKey(d.phase, d.chantierTitle);
+    return k !== scopeKey;
+  });
+  markWorkflowEditedByCdp();
+  recalcTeamsFromDemandes(pivotModel);
+  saveProjectPivot(pivotModel);
+  renderAll();
+  toast(`Ligne « ${title || "sélectionnée"} » réinitialisée ♻️`, "#334155");
+}
+
+function getLocalDraftsLibrary(){
+  try{
+    const raw = localStorage.getItem(LIBRARY_KEY);
+    const parsed = raw ? JSON.parse(raw) : {};
+    if(!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return [];
+    return Object.entries(parsed)
+      .filter(([id, obj]) => obj && typeof obj === "object" && obj.project)
+      .map(([id, obj]) => ({ id, model: obj }))
+      .sort((a, b) => String(b.model?.project?.updatedAt || "").localeCompare(String(a.model?.project?.updatedAt || "")));
+  }catch(e){
+    return [];
+  }
+}
+
+function updateDraftsLibCounters(){
+  const items = getLocalDraftsLibrary();
+  const cnt = items.length;
+  const topBtn = $("btnOpenDraftsLib");
+  const empBtn = $("btnEmptyDraftsLib");
+  if($("draftsLibCount")) $("draftsLibCount").textContent = String(cnt);
+  if($("emptyDraftsLibCount")) $("emptyDraftsLibCount").textContent = String(cnt);
+  if(topBtn) topBtn.style.display = cnt > 0 ? "inline-flex" : "none";
+  if(empBtn) empBtn.style.display = cnt > 0 ? "inline-flex" : "none";
+}
+
+function openDraftsLibModal(){
+  const items = getLocalDraftsLibrary();
+  const cont = $("draftsLibList");
+  const curId = String(pivotModel?.project?.id || "").trim();
+
+  const stLabels = {
+    brouillon:         "📝 Brouillon",
+    soumise:           "📤 Soumise PMO",
+    validee:           "🟢 Validée",
+    revision_proposee: "🟠 Révision PMO",
+    desynchronisee:    "⚠️ Avenant requis"
+  };
+
+  if(items.length === 0){
+    cont.innerHTML = `<div class="pmo-empty-box" style="text-align:center;">Aucun projet n'est encore enregistré dans la mémoire locale de ce navigateur. Utilise <b>📥 Importer un fichier .json…</b> pour charger un brouillon.</div>`;
+  } else {
+    cont.innerHTML = items.map(({ id, model }) => {
+      const isCur = curId && curId === String(id);
+      const cp = model.chargesProjet || {};
+      const wf = cp.workflow || { statut: "brouillon", revision: 0 };
+      const totJ = round1(cp.totalEstimated ?? (cp.teams || []).reduce((s, t) => s + safeNum(t.estimated, 0), 0));
+      const nbDem = Array.isArray(cp.demandes) ? cp.demandes.length : 0;
+      const upd = model.project?.updatedAt ? fmtDateTimeFR(model.project.updatedAt) : "—";
+      const stTxt = stLabels[wf.statut] || "📝 Brouillon";
+      return `
+        <div class="draft-lib-item ${isCur ? "is-current" : ""}">
+          <div class="draft-lib-info">
+            <div class="draft-lib-title">${escapeHtml(model.project?.title || id)} ${isCur ? `<span class="badge" style="margin-left:4px; border-color:var(--brand); color:var(--brand);">Ouvert</span>` : ""}</div>
+            <div class="draft-lib-meta">
+              <span class="mono"><b>${escapeHtml(id)}</b></span>
+              <span class="badge">${stTxt}${wf.revision ? " V" + wf.revision : ""}</span>
+              <span class="mono">${fmtJ(totJ)} (${nbDem} lig.)</span>
+              <span>MAJ : ${escapeHtml(upd)}</span>
+            </div>
+          </div>
+          <div>
+            <button type="button" class="btn small ${isCur ? "secondary" : ""}" data-load-draft-id="${escapeHtml(id)}">${isCur ? "🔄 Recharger" : "📂 Reprendre"}</button>
+          </div>
+        </div>
+      `;
+    }).join("");
+
+    cont.querySelectorAll("[data-load-draft-id]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const targetId = btn.getAttribute("data-load-draft-id");
+        const found = items.find(x => String(x.id) === String(targetId));
+        if(!found) return;
+        flushQuickSaveNow();
+        pivotModel = JSON.parse(JSON.stringify(found.model));
+        assistantDismissed = false;
+        ensureChargesProjetStructure(pivotModel);
+        saveProjectPivot(pivotModel, { broadcast: true });
+        closeDraftsLibModal();
+        renderAll();
+        toast(`Projet « ${pivotModel.project?.title || targetId} » chargé 📂`, "#1BAE70");
+      });
+    });
+  }
+  $("draftsLibModal").classList.add("open");
+}
+
+function closeDraftsLibModal(){
+  $("draftsLibModal").classList.remove("open");
+}
+
 function saveDraftAndDownload(){
   if(!pivotModel) return;
   flushQuickSaveNow();
@@ -3640,7 +3917,7 @@ function saveDraftAndDownload(){
   saveProjectPivot(pivotModel);
   downloadPivotJson("BROUILLON");
   renderAll();
-  toast("Brouillon enregistré et téléchargé 💾", "#334155");
+  toast("Enregistré en brouillon local + fichier _BROUILLON.json téléchargé 💾", "#334155");
 }
 
 function openSubmitModal(){
@@ -3948,6 +4225,8 @@ function renderYearFilterOptions(metrics){
 
 function isMilestoneItem(item){
   if(!item || item.scope === "transverse") return false;
+  const t = String(item.taskType || "").toLowerCase();
+  if(t === "milestone" || t === "jalon") return true;
   if(!parseIsoDate(item.start) || !parseIsoDate(item.end)) return false;
   return item.start === item.end;
 }
@@ -4281,6 +4560,14 @@ function refreshLiveMetricsInPlace(catalog){
     grandTotal = round1(grandTotal + rowSum);
     const rtEl = tr.querySelector("[data-row-total]");
     if(rtEl) rtEl.textContent = fmtJ(rowSum);
+    const rstBtn = tr.querySelector(".btn-reset-row");
+    if(rstBtn){
+      const hasAnyOnRow = (pivotModel?.chargesProjet?.demandes || []).some(d => {
+        const k = d.scope === "transverse" ? "transverse" : makeChantierKey(d.phase, d.chantierTitle);
+        return k === key;
+      });
+      rstBtn.style.display = hasAnyOnRow ? "inline-flex" : "none";
+    }
   });
 
   const initEnv = pivotModel?.chargesProjet?.initialEnvelope || null;
@@ -4397,16 +4684,27 @@ function renderMatrix(catalog){
     const k = d.scope === "transverse" ? "transverse" : makeChantierKey(d.phase, d.chantierTitle);
     return k === item.key;
   });
+  const itemHasPositiveDemand = (item) => allDemandes.some(d => {
+    const k = d.scope === "transverse" ? "transverse" : makeChantierKey(d.phase, d.chantierTitle);
+    return k === item.key && getEffectiveDays(d) > 0;
+  });
 
   const milestonesInCatalog = yearCatalog.filter(isMilestoneItem);
+  const keptChargedMilestones = milestonesInCatalog.filter(itemHasPositiveDemand);
   const msCountEl = $("milestonesCount");
   if(msCountEl) msCountEl.textContent = String(milestonesInCatalog.length);
+  const msKeptEl = $("milestonesKeptNote");
+  if(msKeptEl){
+    msKeptEl.textContent = (hideMilestones && keptChargedMilestones.length > 0)
+      ? `· ${keptChargedMilestones.length} chiffré(s) conservé(s)`
+      : "";
+  }
   const msWrap = $("milestoneToggleWrap");
   if(msWrap) msWrap.style.display = milestonesInCatalog.length > 0 ? "inline-flex" : "none";
 
-  // Garde-fou : si un jalon porte déjà des sollicitations saisies, il reste visible même si la case est cochée
+  // Garde-fou V2.2 : un jalon masqué n'est conservé affiché que s'il porte une charge > 0 j (les jalons vides ou à 0 j sont bien masqués)
   const visibleCatalog = hideMilestones
-    ? yearCatalog.filter(item => !isMilestoneItem(item) || itemHasAnyDemand(item))
+    ? yearCatalog.filter(item => !isMilestoneItem(item) || itemHasPositiveDemand(item))
     : yearCatalog;
 
   let bodyHtml = "";
@@ -4560,7 +4858,12 @@ function renderMatrix(catalog){
           <div class="chantier-dates mono">${datesHtml}</div>
         </td>
         ${poleCells}
-        <td class="mono" data-row-total style="text-align:right; font-weight:900; white-space:nowrap;">${fmtJ(rowTotal)}</td>
+        <td class="mono" style="text-align:right; font-weight:900; white-space:nowrap;">
+          <div class="row-total-wrap">
+            <span data-row-total>${fmtJ(rowTotal)}</span>
+            <button type="button" class="btn-reset-row no-print" data-reset-row="${escapeHtml(item.key)}" data-reset-title="${escapeHtml(item.title)}" style="display:${itemHasAnyDemand(item) ? "inline-flex" : "none"};" title="Réinitialiser toutes les sollicitations de cette ligne (${isJalon ? "jalon" : "chantier"})">♻️</button>
+          </div>
+        </td>
       </tr>
     `;
   });
@@ -4609,6 +4912,14 @@ function renderMatrix(catalog){
     btn.addEventListener("click", () => {
       flushQuickSaveNow();
       openCellModal(btn.getAttribute("data-cell-key"), btn.getAttribute("data-cell-pole"));
+    });
+  });
+
+  // Clic sur ♻️ => réinitialise toutes les sollicitations de la ligne / du jalon (V2.2)
+  $("matrixContainer").querySelectorAll(".btn-reset-row").forEach(btn => {
+    btn.addEventListener("click", () => {
+      flushQuickSaveNow();
+      resetRowDemands(btn.getAttribute("data-reset-row"), btn.getAttribute("data-reset-title"));
     });
   });
 
@@ -5305,6 +5616,12 @@ document.addEventListener("DOMContentLoaded", () => {
   const openPicker = () => { $("importInput").value = ""; $("importInput").click(); };
   $("btnImportJson").addEventListener("click", openPicker);
   $("btnEmptyImport").addEventListener("click", openPicker);
+  $("btnOpenDraftsLib").addEventListener("click", openDraftsLibModal);
+  $("btnEmptyDraftsLib").addEventListener("click", openDraftsLibModal);
+  $("btnDraftsLibClose").addEventListener("click", closeDraftsLibModal);
+  $("btnDraftsLibCloseFoot").addEventListener("click", closeDraftsLibModal);
+  $("btnDraftsLibImportFile").addEventListener("click", () => { closeDraftsLibModal(); openPicker(); });
+  $("draftsLibModal").addEventListener("click", e => { if(e.target === $("draftsLibModal")) closeDraftsLibModal(); });
   $("importInput").addEventListener("change", e => importPivotFile(e.target.files?.[0]));
 
   $("btnBootstrapTransverse").addEventListener("click", bootstrapTransverseFromEnvelope);
@@ -5458,6 +5775,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if(activeTipBtn) hideHelpPopover();
       if($("demandModal").classList.contains("open")) closeModal();
       if($("submitModal").classList.contains("open")) closeSubmitModal();
+      if($("draftsLibModal").classList.contains("open")) closeDraftsLibModal();
     }
   });
 });
