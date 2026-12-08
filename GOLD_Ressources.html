@@ -4,7 +4,7 @@
 <link rel="icon" type="image/png" href="./icon.png" />
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Demande de Ressources DNSI — V2.4 (GOLD)</title>
+<title>Demande de Ressources DNSI — V2.4.1 (GOLD)</title>
 <link rel="manifest" href="./manifest.json" />
 <link rel="apple-touch-icon" href="./icon.png" />
 <meta name="theme-color" content="#C00000" />
@@ -2289,7 +2289,7 @@ table.pmo-diff-table tr:last-child td{border-bottom:none;}
           <div class="name" id="hdrProjectTitle">&lt;Aucun projet chargé&gt;</div>
           <div class="meta-line" id="hdrMeta">Importez un JSON pivot projet ou ouvrez depuis la Fiche projet</div>
         </div>
-        <div class="ver">V2.4 (GOLD)</div>
+        <div class="ver">V2.4.1 (GOLD)</div>
       </div>
     </div>
 
@@ -2685,7 +2685,7 @@ table.pmo-diff-table tr:last-child td{border-bottom:none;}
   </div>
 </div>
 
-<div class="page-ver">GOLD_Ressources V2.4</div>
+<div class="page-ver">GOLD_Ressources V2.4.1</div>
 
 <!-- MODAL ÉDITION DÉTAILLÉE D'UNE SOLLICITATION -->
 <div class="modal-backdrop no-print" id="demandModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
@@ -2856,7 +2856,7 @@ table.pmo-diff-table tr:last-child td{border-bottom:none;}
 </div>
 
 <script>
-const APP_VERSION = "V2.4";
+const APP_VERSION = "V2.4.1";
 const STORAGE_KEY = "currentProjectJson";
 const LIBRARY_KEY = "GOLD_PROJECTS_LIBRARY";
 const SYNC_CHANNEL = "gold-project-sync";
@@ -3999,11 +3999,8 @@ function acceptPmoProposal(){
 
   if(blocking.length > 0){
     alert(
-      `🔒 Impossible d'accepter les dates proposées : ${blocking.length} décalage(s) sort(ent) actuellement de ta Feuille de route.
-
-` +
-      `1) Discute avec ton métier (bouton « 📋 Copier le récapitulatif métier ») et ajuste ta Feuille de route dans GOLD_FeuilleDeRoute : le bouton d'acceptation se débloquera automatiquement.
-` +
+      `🔒 Impossible d'accepter les dates proposées : ${blocking.length} décalage(s) sort(ent) actuellement de ta Feuille de route.\n\n` +
+      `1) Discute avec ton métier (bouton « 📋 Copier le récapitulatif métier ») et ajuste ta Feuille de route dans GOLD_FeuilleDeRoute : le bouton d'acceptation se débloquera automatiquement.\n` +
       `2) Ou clique sur « ✏️ Réviser en brouillon (V+1) » pour réajuster ta demande avec le mémo PMO épinglé.`
     );
     return;
@@ -4047,9 +4044,7 @@ function reopenForRevision(){
   const fromRevision = prevStat === "revision_proposee";
 
   const msg = fromRevision
-    ? "Repasser ce dossier en mode Brouillon (V+1) pour réajuster ta demande ?
-
-📌 Le mémo des décalages proposés par le PMO restera épinglé au-dessus de ta grille de saisie pour te guider."
+    ? "Repasser ce dossier en mode Brouillon (V+1) pour réajuster ta demande ?\n\n📌 Le mémo des décalages proposés par le PMO restera épinglé au-dessus de ta grille de saisie pour te guider."
     : "Repasser ce dossier en mode Brouillon pour préparer une révision (V+1) à soumettre à la prochaine revue PMO ?";
 
   if(!confirm(msg)) return;
@@ -4199,8 +4194,7 @@ function buildMoaRecapText(catalog){
     lines.push(``);
   }
   lines.push(`Pouvons-nous faire un point rapide pour caler ensemble l'ajustement de la Feuille de route ou définir une alternative avant la prochaine revue ?`);
-  return lines.join("
-");
+  return lines.join("\n");
 }
 
 function copyPmoRecapForMoa(){
