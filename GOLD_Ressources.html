@@ -4,7 +4,7 @@
 <link rel="icon" type="image/png" href="./icon.png" />
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Demande de Ressources DNSI — V2.4.1 (GOLD)</title>
+<title>Demande de Ressources DNSI — V2.5 (GOLD)</title>
 <link rel="manifest" href="./manifest.json" />
 <link rel="apple-touch-icon" href="./icon.png" />
 <meta name="theme-color" content="#C00000" />
@@ -1262,53 +1262,59 @@ table.matrix-table thead th{
   accent-color:#2563eb;
 }
 
-/* Cellules tableur Saisie rapide */
+/* Cellules tableur Saisie directe (V2.5 : vrai champ encadré immédiatement identifiable) */
 .quick-cell{
   position:relative;
   width:100%;
-  min-height:42px;
-  border:1px dashed #cbd5e1;
-  border-radius:9px;
-  background:#fafafa;
+  min-height:44px;
+  border:1px solid #e2e8f0;
+  border-radius:10px;
+  background:#f8fafc;
   padding:4px 6px 3px;
   display:flex;
   flex-direction:column;
   align-items:center;
   justify-content:center;
   gap:2px;
+  cursor:text;
   transition:border-color .15s ease, background .15s ease, box-shadow .15s ease;
 }
+.quick-cell:hover{
+  border-color:#94a3b8;
+  background:#f1f5f9;
+}
 .quick-cell:focus-within{
-  border-style:solid;
   border-color:#2563eb !important;
   box-shadow:0 0 0 3px rgba(37,99,235,.16);
-  background:#fff !important;
+  background:#eff6ff !important;
 }
-.quick-cell.has-val{border-style:solid; border-color:#93c5fd; background:#f8fbff;}
-.quick-cell.st-zero{border-style:solid; border-color:#cbd5e1; background:#f8fafc;}
+.quick-cell.has-val{border-color:#93c5fd; background:#f0f7ff;}
+.quick-cell.st-zero{border-color:#cbd5e1; background:#f8fafc;}
 
 .qc-input-row{
   display:flex;
   align-items:center;
   justify-content:center;
-  gap:3px;
+  gap:4px;
   width:100%;
-  padding-right:16px;
-  padding-left:6px;
+  padding-right:18px;
+  padding-left:4px;
 }
 .quick-input{
-  width:62px;
-  border:1px solid transparent;
-  border-radius:6px;
-  background:transparent;
+  width:68px;
+  border:1px solid #cbd5e1;
+  border-radius:7px;
+  background:#ffffff;
   color:#0f172a;
   font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-size:13px;
   font-weight:900;
   text-align:right;
-  padding:2px 4px;
+  padding:3px 6px;
   outline:none;
+  box-shadow:inset 0 1px 2px rgba(15,23,42,.06);
   -moz-appearance:textfield;
+  transition:border-color .15s ease, box-shadow .15s ease;
 }
 .quick-input::-webkit-outer-spin-button,
 .quick-input::-webkit-inner-spin-button{
@@ -1316,12 +1322,16 @@ table.matrix-table thead th{
   margin:0;
 }
 .quick-input::placeholder{
-  color:#cbd5e1;
-  font-weight:700;
+  color:#94a3b8;
+  font-weight:600;
 }
-.quick-input:hover, .quick-input:focus{
-  background:rgba(255,255,255,.85);
-  border-color:#cbd5e1;
+.quick-input:hover{
+  border-color:#64748b;
+}
+.quick-input:focus{
+  background:#ffffff;
+  border-color:#2563eb;
+  box-shadow:0 0 0 2px rgba(37,99,235,.18);
 }
 .qc-unit{
   font-size:11px;
@@ -2237,6 +2247,92 @@ table.pmo-diff-table tr:last-child td{border-bottom:none;}
 .ms-todo{background:#ffedd5; color:#9a3412; border:1px solid #fdba74;}
 .ms-done{background:#dcfce7; color:#166534; border:1px solid #86efac;}
 
+
+/* === STYLES V2.5 : PRÉ-REMPLISSAGE AUTOMATIQUE MODIFIABLE === */
+.btn-prefill-grid{
+  border:1px solid #7c3aed;
+  background:#f5f3ff;
+  color:#6d28d9;
+  border-radius:999px;
+  padding:4px 12px;
+  font-size:11.5px;
+  font-weight:800;
+  cursor:pointer;
+  font-family:inherit;
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  transition:all .15s ease;
+}
+.btn-prefill-grid:hover{
+  background:#ede9fe;
+  border-color:#6d28d9;
+}
+.btn-prefill-grid[disabled]{
+  opacity:.45;
+  cursor:not-allowed;
+}
+.prefill-rule-box{
+  margin-top:10px;
+  padding:9px 12px;
+  border-radius:11px;
+  background:#f5f3ff;
+  border:1px solid #ddd6fe;
+  border-left:4px solid #7c3aed;
+  color:#4c1d95;
+  font-size:12px;
+  line-height:1.45;
+}
+.prefill-table{
+  width:100%;
+  border-collapse:collapse;
+  margin-top:10px;
+  font-size:12px;
+}
+.prefill-table th, .prefill-table td{
+  padding:7px 8px;
+  border-bottom:1px solid #f1f5f9;
+  vertical-align:middle;
+}
+.prefill-table th{
+  background:#f8fafc;
+  color:var(--muted);
+  font-size:10.5px;
+  text-transform:uppercase;
+  letter-spacing:.35px;
+  font-weight:800;
+  text-align:left;
+  border-bottom:2px solid var(--border);
+}
+.prefill-table input[type="number"]{
+  width:84px;
+  border:1px solid #cbd5e1;
+  border-radius:8px;
+  padding:5px 7px;
+  font-size:12.5px;
+  font-weight:800;
+  text-align:right;
+  background:#fff;
+  font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+.prefill-table input[type="number"]:focus{
+  border-color:#7c3aed;
+  outline:none;
+  box-shadow:0 0 0 2px rgba(124,58,237,.16);
+}
+.prefill-warn-box{
+  display:none;
+  margin-top:10px;
+  padding:8px 11px;
+  border-radius:10px;
+  background:#fffbeb;
+  border:1px solid #fcd34d;
+  color:#92400e;
+  font-size:11.5px;
+  font-weight:700;
+}
+.prefill-warn-box.visible{display:block;}
+
 /* Impression PDF A4 Paysage */
 @page{ size: A4 landscape; margin: 9mm; }
 @media print{
@@ -2289,7 +2385,7 @@ table.pmo-diff-table tr:last-child td{border-bottom:none;}
           <div class="name" id="hdrProjectTitle">&lt;Aucun projet chargé&gt;</div>
           <div class="meta-line" id="hdrMeta">Importez un JSON pivot projet ou ouvrez depuis la Fiche projet</div>
         </div>
-        <div class="ver">V2.4.1 (GOLD)</div>
+        <div class="ver">V2.5 (GOLD)</div>
       </div>
     </div>
 
@@ -2436,15 +2532,19 @@ table.pmo-diff-table tr:last-child td{border-bottom:none;}
           <div id="viewMatrix">
             <div class="matrix-subbar no-print">
               <div style="font-size:11.5px; color:var(--muted);" id="matrixHintText">
-                💡 <b>Mode tableur actif :</b> tape tes jours directement dans les cases (<b>Tab</b> = pôle suivant, <b>Entrée</b> = ligne suivante, <b>0</b> = vérifié non sollicité) et clique sur <b>⚙️</b> pour le détail (compétence, acteur, dates, commentaire justificatif, scission annuelle).
+                💡 <b>Saisie directe (tableur) :</b> clique dans un champ blanc pour taper tes jours (<b>Tab</b> = équipe suivante, <b>Entrée</b> = ligne suivante, <b>0</b> = vérifié) ou utilise <b>✨ Pré-remplir la grille</b> pour générer une première proposition modifiable. <b>⚙️</b> ouvre le détail.
               </div>
               <div style="display:inline-flex; align-items:center; gap:8px; flex-wrap:wrap;">
                 <div style="display:inline-flex; align-items:center; gap:4px;">
-                  <label class="fast-entry-toggle" title="Active ou désactive la saisie directe façon tableur dans chaque case">
+                  <button type="button" class="btn-prefill-grid" id="btnPrefillGrid" title="Répartit automatiquement ton enveloppe initiale sur les chantiers datés (hors jalons) pour générer un premier brouillon modifiable">✨ Pré-remplir la grille</button>
+                  <button type="button" class="help-tip" data-tip-title="Pré-remplissage automatique modifiable" data-tip="Génère un premier brouillon chiffré à partir de ton enveloppe initiale : exclut les jalons ponctuels (1 jour), place une part configurable en Pilotage &amp; Transverse (25 % par défaut sur ETUDES, 0 % sur les autres équipes) et répartit le solde sur les vrais chantiers au prorata de leurs jours ouvrés (arrondi exact au 0,5 j). Tout reste 100 % modifiable ensuite." aria-label="Aide Pré-remplissage automatique">i</button>
+                </div>
+                <div style="display:inline-flex; align-items:center; gap:4px;">
+                  <label class="fast-entry-toggle" title="Active ou désactive la saisie directe dans les cases blanches du tableau">
                     <input type="checkbox" id="chkFastEntry" checked />
-                    <span>⚡ Saisie rapide</span>
+                    <span>⌨️ Saisie directe (tableur)</span>
                   </label>
-                  <button type="button" class="help-tip" data-tip-title="Saisie rapide (façon tableur)" data-tip="Permet de taper tes jours directement dans la grille sans ouvrir de fenêtre à chaque case, tout en voyant la barre compte à rebours décroître. Les cases multi-lignes (ex. scindées 2026/2027) ouvrent la fiche détaillée pour éviter tout écrasement." aria-label="Aide Saisie rapide">i</button>
+                  <button type="button" class="help-tip" data-tip-title="Saisie directe (tableur)" data-tip="Mode d'édition manuelle : quand cette case est cochée, tu tapes tes jours directement dans les champs blancs du tableau (Tab = équipe suivante, Entrée = ligne suivante) sans ouvrir de fenêtre. Décoche-la si tu préfères ouvrir la fiche détaillée (+ Saisir) sur chaque case." aria-label="Aide Saisie directe">i</button>
                 </div>
                 <div style="display:inline-flex; align-items:center; gap:4px;">
                   <label class="milestone-toggle" id="milestoneToggleWrap" title="Masque les jalons d'un jour (dates clés) qui n'ont pas de charge > 0 j pour ne garder que tes vrais chantiers">
@@ -2630,8 +2730,8 @@ table.pmo-diff-table tr:last-child td{border-bottom:none;}
           </div>
           <div class="guide-steps">
             <div class="guide-step">
-              <div style="margin-bottom:4px;"><span class="guide-step-num">⚡</span><b>Saisie rapide tableur</b></div>
-              Dans l'onglet <b>📋 Saisie</b>, tape directement tes jours dans la grille (<b>Tab</b> = équipe suivante, <b>Entrée</b> = ligne suivante, <b>0</b> = vérifié non concerné). La barre compte à rebours suit ton enveloppe en direct.
+              <div style="margin-bottom:4px;"><span class="guide-step-num">✨</span><b>Pré-remplir puis ajuster</b></div>
+              Dans l'onglet <b>📋 Saisie</b>, clique sur <b>✨ Pré-remplir la grille</b> pour ventiler automatiquement ton enveloppe sur tes chantiers, puis ajuste librement chaque champ blanc en <b>⌨️ Saisie directe (tableur)</b>.
             </div>
             <div class="guide-step">
               <div style="margin-bottom:4px;"><span class="guide-step-num">💬</span><b>Justifier pour la revue</b></div>
@@ -2645,12 +2745,12 @@ table.pmo-diff-table tr:last-child td{border-bottom:none;}
 
           <div class="algo-grid">
             <div class="algo-box">
-              <h4>⚙️ Comment calcule la saisie rapide (algorithme) ?</h4>
+              <h4>⚙️ Comment calculent le pré-remplissage &amp; la saisie directe ?</h4>
               <ul>
-                <li><b>Héritage des dates :</b> chaque nombre tapé dans une case hérite automatiquement des dates début / fin du chantier issu de ta Feuille de route.</li>
-                <li><b>Prorata en jours ouvrés (Lun → Ven) :</b> la charge est ventilée automatiquement mois par mois et année par année selon les jours ouvrés de la période (ex. une tâche à cheval sur 2026 et 2027).</li>
-                <li><b>Recalcul en cascade :</b> chaque saisie met à jour instantanément les 4 équipes (<span class="mono">teams[]</span>), la synthèse annuelle (<span class="mono">byYear</span>), les KPIs, la Heatmap mensuelle et le compte à rebours d'enveloppe.</li>
-                <li><b>Règle du « 0 j » &amp; réinitialisation :</b> taper <b>0</b> acte « équipe vérifiée, non concernée » ; vider la case ou cliquer sur <b>♻️</b> en bout de ligne efface les sollicitations de la ligne.</li>
+                <li><b>Pré-remplissage automatique (✨) :</b> à partir de ton enveloppe initiale par équipe, exclut les <b>jalons ponctuels (1 jour)</b>, affecte une part configurable en <b>Pilotage &amp; Transverse</b> (par défaut <b>25 %</b> sur ETUDES, <b>0 %</b> sur PIIA / TIRS / SSI) et répartit le solde sur tes vrais chantiers datés au prorata de leurs jours ouvrés (arrondi exact au <b>0,5 j</b> pour tomber pile sur <span class="mono">reste 0 j</span>).</li>
+                <li><b>100 % modifiable &amp; réversible :</b> une fois générée, chaque case se corrige librement dans les champs blancs en <b>⌨️ Saisie directe (tableur)</b>, ou s'efface en 1 clic via <b>🗑️ Réinitialiser le brouillon</b>.</li>
+                <li><b>Héritage des dates &amp; prorata mensuel (Lun → Ven) :</b> chaque nombre saisi hérite des dates début / fin du chantier et se ventile mois par mois et année par année (<span class="mono">byYear</span>, KPIs, Heatmap) au prorata des jours ouvrés.</li>
+                <li><b>Règle du « 0 j » &amp; nettoyage par ligne :</b> taper <b>0</b> acte « équipe vérifiée, non concernée » ; vider la case ou cliquer sur <b>♻️</b> en bout de ligne efface les sollicitations de la ligne.</li>
                 <li><b>Sécurité multi-lignes :</b> si une case contient plusieurs tranches (ex. scindée par année via <b>⚙️</b>), la saisie directe se verrouille sur cette case pour éviter tout écrasement involontaire.</li>
               </ul>
             </div>
@@ -2685,7 +2785,7 @@ table.pmo-diff-table tr:last-child td{border-bottom:none;}
   </div>
 </div>
 
-<div class="page-ver">GOLD_Ressources V2.4.1</div>
+<div class="page-ver">GOLD_Ressources V2.5</div>
 
 <!-- MODAL ÉDITION DÉTAILLÉE D'UNE SOLLICITATION -->
 <div class="modal-backdrop no-print" id="demandModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
@@ -2849,6 +2949,55 @@ table.pmo-diff-table tr:last-child td{border-bottom:none;}
   </div>
 </div>
 
+<!-- MODAL PRÉ-REMPLISSAGE AUTOMATIQUE DE LA GRILLE (V2.5) -->
+<div class="modal-backdrop no-print" id="prefillModal" role="dialog" aria-modal="true" aria-labelledby="prefillModalTitle">
+  <div class="modal" style="width:min(720px, 100%);">
+    <div class="modal-head">
+      <div>
+        <h3 class="modal-title" id="prefillModalTitle">✨ Pré-remplir automatiquement la grille (brouillon modifiable)</h3>
+        <div class="modal-sub">Répartit ton enveloppe initiale sur tes chantiers datés au prorata de leurs jours ouvrés (arrondi exact au 0,5 j).</div>
+      </div>
+      <button type="button" class="btn small secondary" id="btnPrefillClose" aria-label="Fermer">✕</button>
+    </div>
+
+    <div class="prefill-rule-box" id="prefillScopeInfo">
+      Analyse des chantiers de la Feuille de route…
+    </div>
+
+    <table class="prefill-table">
+      <thead>
+        <tr>
+          <th>Équipe DNSI</th>
+          <th style="text-align:right;">Enveloppe à ventiler (j)</th>
+          <th style="text-align:right;">Part Transverse (%)</th>
+          <th style="text-align:right;">Pilotage &amp; Transverse</th>
+          <th style="text-align:right;">Ventilé sur chantiers</th>
+        </tr>
+      </thead>
+      <tbody id="prefillTableBody"></tbody>
+      <tfoot>
+        <tr style="background:#f8fafc; font-weight:900;">
+          <td>Σ TOTAL</td>
+          <td class="mono" style="text-align:right;" id="pfTotEnv">0 j</td>
+          <td></td>
+          <td class="mono" style="text-align:right;" id="pfTotTrans">0 j</td>
+          <td class="mono" style="text-align:right; color:#166534;" id="pfTotChantiers">0 j</td>
+        </tr>
+      </tfoot>
+    </table>
+
+    <div class="prefill-warn-box" id="prefillExistingWarn"></div>
+
+    <div class="modal-foot">
+      <div class="muted" style="font-size:11.5px;" id="prefillLinesPreview">0 ligne(s) générée(s)</div>
+      <div style="display:flex; gap:8px;">
+        <button type="button" class="btn secondary" id="btnPrefillCancel">Annuler</button>
+        <button type="button" class="btn" id="btnPrefillApply" style="background:#7c3aed;">✨ Générer la proposition</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- POPOVER D'AIDE INTERACTIF FLOTTANT (PC survol + Mobile/Tablette clic) -->
 <div class="help-popover no-print" id="helpPopover" role="tooltip" aria-hidden="true">
   <div class="hp-title" id="hpTitle"></div>
@@ -2856,7 +3005,7 @@ table.pmo-diff-table tr:last-child td{border-bottom:none;}
 </div>
 
 <script>
-const APP_VERSION = "V2.4.1";
+const APP_VERSION = "V2.5";
 const STORAGE_KEY = "currentProjectJson";
 const LIBRARY_KEY = "GOLD_PROJECTS_LIBRARY";
 const SYNC_CHANNEL = "gold-project-sync";
@@ -3837,6 +3986,12 @@ function renderWorkflowBar(metrics, catalog){
     $("btnResyncDates").disabled = !isDraft;
     $("btnResyncDates").title = isDraft
       ? "Réaligne automatiquement les dates de tes demandes si tu as déplacé un chantier dans la Feuille de route"
+      : lockMsg;
+  }
+  if($("btnPrefillGrid")){
+    $("btnPrefillGrid").disabled = !isDraft;
+    $("btnPrefillGrid").title = isDraft
+      ? "Répartit automatiquement ton enveloppe initiale sur les chantiers datés (hors jalons) pour générer un premier brouillon modifiable"
       : lockMsg;
   }
 
@@ -5305,9 +5460,9 @@ function renderMatrix(catalog){
     if(!isEditable){
       hintEl.innerHTML = `🔒 <b>Mode lecture seule :</b> clique sur une case chiffrée pour consulter son détail (dates, compétence, commentaire, décision PMO).`;
     } else if(fastEntryMode){
-      hintEl.innerHTML = `💡 <b>Mode tableur actif :</b> tape tes jours directement dans les cases (<b>Tab</b> = pôle suivant, <b>Entrée</b> = ligne suivante, <b>0</b> = vérifié non sollicité) et clique sur <b>⚙️</b> pour le détail (compétence, acteur, dates, commentaire justificatif, scission annuelle).`;
+      hintEl.innerHTML = `💡 <b>Saisie directe (tableur) :</b> clique dans un champ blanc pour taper tes jours (<b>Tab</b> = équipe suivante, <b>Entrée</b> = ligne suivante, <b>0</b> = vérifié) ou utilise <b>✨ Pré-remplir la grille</b> pour générer une première proposition modifiable. <b>⚙️</b> ouvre le détail.`;
     } else {
-      hintEl.innerHTML = `💡 Clique sur une case <b>Tâche × Pôle</b> pour ouvrir la fiche détaillée (jours, dates, compétence, acteur ou <b>0 j</b> vérifié).`;
+      hintEl.innerHTML = `💡 Clique sur <b>+ Saisir</b> dans une case pour ouvrir la fiche détaillée, ou clique sur <b>✨ Pré-remplir la grille</b> pour répartir ton enveloppe automatiquement.`;
     }
   }
   if($("chkFastEntry")) $("chkFastEntry").disabled = !isEditable;
@@ -5569,7 +5724,16 @@ function renderMatrix(catalog){
     });
   });
 
-  // Saisie rapide façon tableur : recalcul instantané au fil de la frappe + navigation Entrée
+  // Clic sur une cellule tableur (hors ⚙️) => focus direct dans le champ blanc (V2.5)
+  $("matrixContainer").querySelectorAll(".quick-cell").forEach(cell => {
+    cell.addEventListener("click", e => {
+      if(e.target && (e.target.closest(".cell-gear-btn") || e.target.classList.contains("quick-input"))) return;
+      const inp = cell.querySelector(".quick-input");
+      if(inp) inp.focus();
+    });
+  });
+
+  // Saisie directe façon tableur : recalcul instantané au fil de la frappe + navigation Entrée
   $("matrixContainer").querySelectorAll(".quick-input").forEach(inp => {
     inp.addEventListener("input", () => handleQuickCellInput(inp, false));
     inp.addEventListener("blur", () => handleQuickCellInput(inp, true));
@@ -6168,6 +6332,278 @@ function bootstrapTransverseFromEnvelope(){
   toast("Enveloppe initialisée sur la ligne Transverse ⚡", "#2563eb");
 }
 
+
+/* =========================================================
+   Pré-remplissage automatique modifiable (V2.5)
+   - Exclut les jalons ponctuels (1 jour)
+   - Part Pilotage & Transverse configurable (25 % ETUDES par défaut, 0 % autres)
+   - Ventilation du solde au prorata des jours ouvrés (Lun-Ven), arrondi exact au 0,5 j
+========================================================= */
+function countRangeWorkdays(startIso, endIso){
+  const wd = getDateRangeWorkdaysByYear(startIso, endIso);
+  return Math.max(0, safeNum(wd.total, 0));
+}
+
+function splitAmountHalfDay(total, weights){
+  const tot = Math.max(0, Math.round(safeNum(total, 0) * 2) / 2);
+  const n = weights.length;
+  if(n === 0) return [];
+  if(tot <= 0) return weights.map(() => 0);
+
+  const totalUnits = Math.round(tot * 2); // 1 unité = 0,5 j
+  const wSum = weights.reduce((a, b) => a + Math.max(0, safeNum(b, 0)), 0);
+  const normWeights = wSum > 0 ? weights.map(w => Math.max(0, safeNum(w, 0)) / wSum) : weights.map(() => 1 / n);
+
+  const exact = normWeights.map(w => totalUnits * w);
+  const floors = exact.map(x => Math.floor(x));
+  let remainder = totalUnits - floors.reduce((a, b) => a + b, 0);
+
+  // Méthode des plus forts restes (Hamilton) : garantit une somme strictement exacte au 0,5 j près
+  const order = exact.map((x, idx) => ({ idx, frac: x - floors[idx], weight: normWeights[idx] }))
+    .sort((a, b) => (b.frac - a.frac) || (b.weight - a.weight) || (a.idx - b.idx));
+
+  for(let i = 0; i < remainder && i < order.length; i++){
+    floors[order[i].idx] += 1;
+  }
+  return floors.map(u => u / 2);
+}
+
+function getEligibleChantiersForPrefill(model){
+  const catalog = getChantierCatalog(model);
+  return catalog.filter(item => {
+    if(item.scope === "transverse") return false;
+    if(item.orphanedFromFdr) return false;
+    if(isMilestoneItem(item)) return false;
+    const s = parseIsoDate(item.start);
+    const e = parseIsoDate(item.end || item.start);
+    if(!s || !e || e < s) return false;
+    return true;
+  }).map(item => ({
+    item,
+    workdays: Math.max(1, countRangeWorkdays(item.start, item.end || item.start))
+  }));
+}
+
+function getReferenceEnvelopeForPrefill(model){
+  const cp = model?.chargesProjet || {};
+  const env = cp.initialEnvelope || null;
+  const out = {};
+  const hasInitEnv = env && POLES.some(p => safeNum(env[p.code], 0) > 0);
+  POLES.forEach(p => {
+    if(hasInitEnv){
+      out[p.code] = Math.max(0, round1(env[p.code] || 0));
+    } else {
+      const team = (cp.teams || []).find(t => String(t.code || "").toUpperCase() === p.code);
+      out[p.code] = Math.max(0, round1(team ? team.estimated : 0));
+    }
+  });
+  return out;
+}
+
+function readPrefillModalConfig(){
+  const envByPole = {};
+  const transPctByPole = {};
+  POLES.forEach(p => {
+    const rawEnv = safeNum($(`pfEnv_${p.code}`)?.value, 0);
+    const rawPct = safeNum($(`pfPct_${p.code}`)?.value, p.code === "ETUDES" ? 25 : 0);
+    envByPole[p.code] = Math.max(0, Math.round(rawEnv * 2) / 2);
+    transPctByPole[p.code] = Math.max(0, Math.min(100, Math.round(rawPct)));
+  });
+  return { envByPole, transPctByPole };
+}
+
+function updatePrefillPreview(){
+  if(!pivotModel) return;
+  const eligible = getEligibleChantiersForPrefill(pivotModel);
+  const { envByPole, transPctByPole } = readPrefillModalConfig();
+  const weights = eligible.map(e => e.workdays);
+
+  let sumEnv = 0, sumTrans = 0, sumChant = 0, lineCount = 0;
+
+  POLES.forEach(p => {
+    const envVal = envByPole[p.code];
+    const pct = eligible.length === 0 ? 100 : transPctByPole[p.code];
+    const transJ = envVal > 0 ? Math.min(envVal, Math.round(envVal * (pct / 100) * 2) / 2) : 0;
+    const remJ = Math.max(0, Math.round((envVal - transJ) * 2) / 2);
+
+    sumEnv = round1(sumEnv + envVal);
+    sumTrans = round1(sumTrans + transJ);
+    sumChant = round1(sumChant + remJ);
+
+    if(transJ > 0) lineCount++;
+    if(remJ > 0 && eligible.length > 0){
+      const parts = splitAmountHalfDay(remJ, weights);
+      lineCount += parts.filter(v => v > 0).length;
+    }
+
+    if($(`pfTrans_${p.code}`)) $(`pfTrans_${p.code}`).textContent = fmtJ(transJ);
+    if($(`pfChant_${p.code}`)) $(`pfChant_${p.code}`).textContent = fmtJ(remJ);
+  });
+
+  if($("pfTotEnv")) $("pfTotEnv").textContent = fmtJ(sumEnv);
+  if($("pfTotTrans")) $("pfTotTrans").textContent = fmtJ(sumTrans);
+  if($("pfTotChantiers")) $("pfTotChantiers").textContent = fmtJ(sumChant);
+  if($("prefillLinesPreview")){
+    $("prefillLinesPreview").textContent = sumEnv > 0
+      ? `≈ ${lineCount} sollicitation(s) générée(s) · total exact ${fmtJ(sumEnv)} (reste 0 j)`
+      : "Saisis au moins une enveloppe > 0 j pour générer la proposition.";
+  }
+  if($("btnPrefillApply")){
+    $("btnPrefillApply").disabled = sumEnv <= 0;
+  }
+}
+
+function openPrefillModal(){
+  if(!pivotModel) return;
+  flushQuickSaveNow();
+  ensureChargesProjetStructure(pivotModel);
+  if(!isEditableDraft(pivotModel)){
+    toast("Dossier verrouillé : rappelle en brouillon ou prépare un avenant pour pré-remplir.", "#2563eb");
+    return;
+  }
+
+  const catalog = getChantierCatalog(pivotModel);
+  const eligible = getEligibleChantiersForPrefill(pivotModel);
+  const milestonesCount = catalog.filter(isMilestoneItem).length;
+  const env = getReferenceEnvelopeForPrefill(pivotModel);
+  const existingCount = (pivotModel.chargesProjet.demandes || []).length;
+
+  const infoEl = $("prefillScopeInfo");
+  if(infoEl){
+    if(eligible.length > 0){
+      infoEl.innerHTML = `<b>📊 Périmètre détecté :</b> <b>${eligible.length}</b> chantier(s) daté(s) retenu(s) pour la répartition au prorata des jours ouvrés` +
+        (milestonesCount > 0 ? ` · <b>${milestonesCount}</b> jalon(s) ponctuel(s) (1 jour) automatiquement exclu(s).` : ".") +
+        `<br/>Chaque case restera ensuite <b>100 % modifiable</b> dans la grille (ou effaçable via <b>🗑️ Réinitialiser le brouillon</b>).`;
+    } else {
+      infoEl.innerHTML = `<b>⚠️ Aucun chantier multi-jours daté trouvé dans la Feuille de route :</b> 100 % de l'enveloppe sera positionné sur <b>Pilotage &amp; Transverse</b> (tu pourras ensuite détailler tes chantiers).`;
+    }
+  }
+
+  const tbody = $("prefillTableBody");
+  if(tbody){
+    tbody.innerHTML = POLES.map(p => {
+      const defPct = eligible.length === 0 ? 100 : (p.code === "ETUDES" ? 25 : 0);
+      return `
+        <tr>
+          <td><span class="badge ${p.bCls}">${p.icon} ${p.code}</span> <span class="muted" style="font-size:11px;">${escapeHtml(p.label)}</span></td>
+          <td style="text-align:right;">
+            <input type="number" id="pfEnv_${p.code}" min="0" step="0.5" value="${env[p.code]}" aria-label="Enveloppe ${p.code} (jours)" />
+          </td>
+          <td style="text-align:right;">
+            <input type="number" id="pfPct_${p.code}" min="0" max="100" step="5" value="${defPct}" ${eligible.length === 0 ? "disabled" : ""} aria-label="Part transverse ${p.code} (%)" />
+          </td>
+          <td class="mono" style="text-align:right; font-weight:800;" id="pfTrans_${p.code}">0 j</td>
+          <td class="mono" style="text-align:right; font-weight:800; color:#166534;" id="pfChant_${p.code}">0 j</td>
+        </tr>
+      `;
+    }).join("");
+
+    POLES.forEach(p => {
+      $(`pfEnv_${p.code}`)?.addEventListener("input", updatePrefillPreview);
+      $(`pfPct_${p.code}`)?.addEventListener("input", updatePrefillPreview);
+    });
+  }
+
+  const warnEl = $("prefillExistingWarn");
+  if(warnEl){
+    if(existingCount > 0){
+      warnEl.classList.add("visible");
+      warnEl.textContent = `⚠️ Ta grille contient déjà ${existingCount} sollicitation(s) en brouillon : cliquer sur « ✨ Générer la proposition » les remplacera par cette nouvelle répartition (l'historique des revues reste intact).`;
+    } else {
+      warnEl.classList.remove("visible");
+      warnEl.textContent = "";
+    }
+  }
+
+  updatePrefillPreview();
+  $("prefillModal").classList.add("open");
+}
+
+function closePrefillModal(){
+  $("prefillModal").classList.remove("open");
+}
+
+function applyPrefillToGrid(){
+  if(!pivotModel || !isEditableDraft(pivotModel)) return;
+  ensureChargesProjetStructure(pivotModel);
+  const eligible = getEligibleChantiersForPrefill(pivotModel);
+  const bounds = getProjectDateBounds(pivotModel);
+  const { envByPole, transPctByPole } = readPrefillModalConfig();
+  const totalEnv = round1(POLES.reduce((s, p) => s + envByPole[p.code], 0));
+  if(totalEnv <= 0){
+    alert("Saisis au moins une enveloppe supérieure à 0 j.");
+    return;
+  }
+
+  const existingCount = (pivotModel.chargesProjet.demandes || []).length;
+  if(existingCount > 0){
+    if(!confirm(`Remplacer les ${existingCount} sollicitation(s) actuelles du brouillon par la proposition automatique (${fmtJ(totalEnv)}) ?`)) return;
+  }
+
+  const weights = eligible.map(e => e.workdays);
+  const generated = [];
+
+  POLES.forEach(p => {
+    const envVal = envByPole[p.code];
+    if(envVal <= 0) return;
+    const pct = eligible.length === 0 ? 100 : transPctByPole[p.code];
+    const transJ = Math.min(envVal, Math.round(envVal * (pct / 100) * 2) / 2);
+    const remJ = Math.max(0, Math.round((envVal - transJ) * 2) / 2);
+
+    if(transJ > 0){
+      generated.push({
+        id: nextDemandId(generated),
+        scope: "transverse",
+        phase: "Pilotage & Transverse",
+        chantierTitle: "Direction & pilotage continu du projet",
+        start: bounds.start,
+        end: bounds.end,
+        pole: p.code,
+        actorId: "",
+        competence: "",
+        joursDemandes: transJ,
+        joursAccordes: null,
+        statut: "demande",
+        comment: eligible.length > 0 ? `Pré-rempli automatiquement (${pct} % en transverse, modifiable)` : "Pré-rempli automatiquement en transverse (modifiable)",
+        decisionPMO: null
+      });
+    }
+
+    if(remJ > 0 && eligible.length > 0){
+      const parts = splitAmountHalfDay(remJ, weights);
+      eligible.forEach((entry, idx) => {
+        const val = parts[idx];
+        if(val <= 0) return;
+        generated.push({
+          id: nextDemandId(generated),
+          scope: "chantier",
+          phase: entry.item.phase,
+          chantierTitle: entry.item.title,
+          start: entry.item.start,
+          end: entry.item.end || entry.item.start,
+          pole: p.code,
+          actorId: "",
+          competence: "",
+          joursDemandes: val,
+          joursAccordes: null,
+          statut: "demande",
+          comment: "Pré-rempli automatiquement au prorata des durées (modifiable)",
+          decisionPMO: null
+        });
+      });
+    }
+  });
+
+  // Mettre à jour l'enveloppe de référence si elle n'existait pas ou a été ajustée dans la modale
+  pivotModel.chargesProjet.initialEnvelope = { ...envByPole };
+  pivotModel.chargesProjet.demandes = generated;
+  recalcTeamsFromDemandes(pivotModel);
+  saveProjectPivot(pivotModel);
+  closePrefillModal();
+  renderAll();
+  toast(`Grille pré-remplie (${generated.length} lignes · ${fmtJ(totalEnv)}) ✨ Ajuste librement tes cases !`, "#7c3aed");
+}
+
 function downloadPivotJson(suffix=""){
   if(!pivotModel){ alert("Aucun projet chargé à sauvegarder."); return; }
   recalcTeamsFromDemandes(pivotModel);
@@ -6333,8 +6769,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const hintEl = $("matrixHintText");
     if(hintEl){
       hintEl.innerHTML = fastEntryMode
-        ? `💡 <b>Mode tableur actif :</b> tape tes jours directement dans les cases (<b>Tab</b> = pôle suivant, <b>Entrée</b> = ligne suivante, <b>0</b> = vérifié non sollicité) et clique sur <b>⚙️</b> pour le détail (compétence, acteur, dates, scission annuelle).`
-        : `💡 Clique sur une case <b>Tâche × Pôle</b> pour ouvrir la fiche détaillée (jours, dates, compétence, acteur ou <b>0 j</b> vérifié).`;
+        ? `💡 <b>Saisie directe (tableur) :</b> clique dans un champ blanc pour taper tes jours (<b>Tab</b> = équipe suivante, <b>Entrée</b> = ligne suivante, <b>0</b> = vérifié) ou utilise <b>✨ Pré-remplir la grille</b> pour générer une première proposition modifiable. <b>⚙️</b> ouvre le détail.`
+        : `💡 Clique sur <b>+ Saisir</b> dans une case pour ouvrir la fiche détaillée, ou clique sur <b>✨ Pré-remplir la grille</b> pour répartir ton enveloppe automatiquement.`;
     }
     if(pivotModel){
       flushQuickSaveNow();
@@ -6349,6 +6785,11 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
   $("btnAdoptEnvelope").addEventListener("click", adoptCurrentAsEnvelope);
+  $("btnPrefillGrid").addEventListener("click", openPrefillModal);
+  $("btnPrefillClose").addEventListener("click", closePrefillModal);
+  $("btnPrefillCancel").addEventListener("click", closePrefillModal);
+  $("btnPrefillApply").addEventListener("click", applyPrefillToGrid);
+  $("prefillModal").addEventListener("click", e => { if(e.target === $("prefillModal")) closePrefillModal(); });
 
   // Modale : changement de tâche / dates / jours / pôle => maj bandeau Scinder par année & jauge enveloppe
   $("mScopeTarget").addEventListener("change", () => {
@@ -6462,6 +6903,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if($("demandModal").classList.contains("open")) closeModal();
       if($("submitModal").classList.contains("open")) closeSubmitModal();
       if($("draftsLibModal").classList.contains("open")) closeDraftsLibModal();
+      if($("prefillModal").classList.contains("open")) closePrefillModal();
     }
   });
 });
