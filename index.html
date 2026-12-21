@@ -4,7 +4,7 @@
 <link rel="icon" type="image/png" href="./icon.png" />
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Fiche projet — V2.0 (RESSOURCES DIRECT + SENTINELLE)</title>
+<title>Fiche projet — V2.1 (ONGLETS + PRÉ-SAISIE PHASES)</title>
 <link rel="manifest" href="./manifest.json" />
 <link rel="icon" type="image/png" href="./icon.png" />
 <link rel="apple-touch-icon" href="./icon.png" />
@@ -971,6 +971,246 @@ table.res-table tfoot td{
   color:#334155;
 }
 
+
+/* === V2.1 : ONGLETS INTERNES, STEPPER 3 ÉTAPES, ACCUEIL ÉPURÉ & PRÉ-SAISIE GRANDES PHASES === */
+.main-tabs-bar{
+  margin-top:8px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.main-tab-btn{
+  border:1px solid #d1d5db;
+  background:#fff;
+  color:#334155;
+  border-radius:12px;
+  padding:7px 15px;
+  font-size:13px;
+  font-weight:800;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  box-shadow:0 1px 3px rgba(15,23,42,.08);
+  transition:all .15s ease;
+}
+.main-tab-btn:hover{background:#f8fafc; border-color:#94a3b8;}
+.main-tab-btn.active{
+  background:#C00000;
+  color:#fff;
+  border-color:#C00000;
+  box-shadow:0 4px 12px rgba(192,0,0,.22);
+}
+.main-tab-btn.active .wf-chip-badge{
+  background:rgba(255,255,255,.22);
+  color:#fff;
+  border-color:rgba(255,255,255,.45);
+}
+.main-tab-hint{
+  margin-left:auto;
+  font-size:11px;
+  color:var(--muted);
+}
+
+/* Stepper 3 étapes */
+.res-stepper{
+  display:grid;
+  grid-template-columns:repeat(3, 1fr);
+  gap:8px;
+  margin-top:10px;
+}
+@media (max-width: 720px){ .res-stepper{grid-template-columns:1fr;} }
+.res-step{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  padding:8px 11px;
+  border-radius:11px;
+  border:1px solid #e2e8f0;
+  background:#f8fafc;
+  color:#64748b;
+  font-size:11.5px;
+}
+.res-step-num{
+  width:24px;
+  height:24px;
+  border-radius:999px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:900;
+  font-size:12px;
+  background:#e2e8f0;
+  color:#475569;
+  flex-shrink:0;
+}
+.res-step-lbl{font-weight:800; font-size:12px; color:#334155;}
+.res-step-sub{font-size:10.5px; color:#64748b; margin-top:1px;}
+.res-step.is-active{
+  background:#eff6ff;
+  border-color:#93c5fd;
+  color:#1e3a8a;
+}
+.res-step.is-active .res-step-num{background:#2563eb; color:#fff;}
+.res-step.is-active .res-step-lbl{color:#1e3a8a;}
+.res-step.is-done{
+  background:#ecfdf5;
+  border-color:#86efac;
+  color:#166534;
+}
+.res-step.is-done .res-step-num{background:#16a34a; color:#fff;}
+.res-step.is-done .res-step-lbl{color:#14532d;}
+.res-step.is-warn{
+  background:#fff7ed;
+  border-color:#fdba74;
+  color:#9a3412;
+}
+.res-step.is-warn .res-step-num{background:#ea580c; color:#fff;}
+.res-step.is-warn .res-step-lbl{color:#7c2d12;}
+
+/* Accueil épuré à vide */
+.res-empty-hero{
+  margin-top:14px;
+  padding:26px 20px;
+  border-radius:14px;
+  border:1.5px dashed #cbd5e1;
+  background:linear-gradient(180deg, #ffffff, #f8fafc);
+  text-align:center;
+}
+.res-empty-hero h3{
+  margin:6px 0 6px;
+  font-size:16px;
+  color:#0f172a;
+}
+.res-empty-hero p{
+  max-width:560px;
+  margin:0 auto 16px;
+  font-size:12.5px;
+  color:#475569;
+  line-height:1.45;
+}
+.res-hero-actions{
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.rbtn.lg{
+  padding:9px 18px;
+  font-size:13px;
+  box-shadow:0 3px 10px rgba(15,23,42,.12);
+}
+
+/* Formulaire simplifié 4 champs essentiels + détails optionnels */
+.res-form-essential{
+  display:grid;
+  grid-template-columns:1.1fr 1.6fr 0.7fr 0.9fr 0.9fr;
+  gap:8px 10px;
+}
+@media (max-width: 960px){ .res-form-essential{grid-template-columns:repeat(2, 1fr);} }
+@media (max-width: 520px){ .res-form-essential{grid-template-columns:1fr;} }
+.res-form-essential label{
+  display:block;
+  font-size:11px;
+  font-weight:700;
+  color:#475569;
+  margin-bottom:3px;
+}
+.res-form-essential input, .res-form-essential select{
+  width:100%;
+  border:1px solid #cbd5e1;
+  border-radius:8px;
+  padding:6px 8px;
+  font-size:12px;
+  background:#fff;
+  font-family:inherit;
+}
+.res-form-essential input:focus, .res-form-essential select:focus{
+  outline:none;
+  border-color:#2563eb;
+  box-shadow:0 0 0 2px rgba(37,99,235,.14);
+}
+.res-opt-details{
+  margin-top:9px;
+  padding:8px 10px;
+  border-radius:10px;
+  background:#fff;
+  border:1px solid #e2e8f0;
+}
+.res-opt-details summary{
+  cursor:pointer;
+  font-size:11.5px;
+  font-weight:700;
+  color:#475569;
+  user-select:none;
+}
+
+/* Assistant Pré-saisie par grandes phases */
+.res-wizard-box{
+  display:none;
+  margin-top:12px;
+  padding:13px 14px;
+  border-radius:13px;
+  background:#f8faff;
+  border:1px solid #93c5fd;
+  border-left:5px solid #2563eb;
+}
+.res-wizard-box.open{display:block;}
+.res-wizard-head{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-bottom:10px;
+}
+.res-wizard-controls{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+  padding:8px 10px;
+  border-radius:10px;
+  background:#fff;
+  border:1px solid #dbeafe;
+  margin-bottom:8px;
+  font-size:12px;
+}
+.res-wizard-controls select, .res-wizard-controls input[type="number"]{
+  border:1px solid #cbd5e1;
+  border-radius:8px;
+  padding:4px 8px;
+  font-size:12px;
+  font-family:inherit;
+  background:#f8fafc;
+}
+.res-wizard-env-note{
+  font-size:11.5px;
+  padding:6px 10px;
+  border-radius:8px;
+  background:#eff6ff;
+  border:1px solid #bfdbfe;
+  color:#1e3a8a;
+  margin-bottom:8px;
+}
+.wiz-inp{
+  border:1px solid #cbd5e1;
+  border-radius:6px;
+  padding:3px 6px;
+  font-size:11.5px;
+  font-family:inherit;
+  background:#fff;
+}
+.res-wizard-foot{
+  margin-top:10px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
 /* Éditeur Modal */
 .editor-backdrop{
   position:fixed; inset:0;
@@ -1144,8 +1384,13 @@ table.res-table tfoot td{
   .lists-grid > div { flex: 1; }
   .lists-grid strong { font-size: 12px !important; display: inline-block; margin-bottom: 2px !important; }
 
-  /* ================== PAGE 2 ================== */
+  /* Toujours imprimer l'onglet Fiche Projet et masquer l'atelier Ressources */
+  #viewFicheProjet { display: block !important; }
+  #viewRessources, .main-tabs-bar { display: none !important; }
+
+  /* ================== PAGE 2 (Planning puis Budget & Charges) ================== */
   .print-page-2 { page-break-before: always !important; break-before: page !important; margin-top: 0 !important; }
+  .budget-section { page-break-before: avoid !important; break-before: avoid !important; margin-top: 8px !important; }
 
   .bc-grid { gap: 8px !important; display: flex !important; }
   .bc-card { flex: 1; padding: 8px 12px !important; border: 1px solid #e0e0e0 !important; background: #fdfdfd !important; }
@@ -1155,7 +1400,6 @@ table.res-table tfoot td{
   .bc-note { font-size: 11px !important; margin-top: 4px !important; }
   .bc-pill { font-size: 11px !important; padding: 2px 6px !important; border: 1px solid #e0e0e0 !important; background: #fff !important; }
   
-  .planning-section { page-break-before: avoid !important; break-before: avoid !important; margin-top: 8px !important; }
   .timeline-card { padding: 6px !important; border: 1px solid var(--border) !important; }
   .gantt-wrap { padding: 0 !important; border: none !important; background: #fff !important; overflow: hidden !important; }
   
@@ -1228,7 +1472,7 @@ input:checked + .slider:before { transform: translateX(18px); }
             <span data-text="Phase_projet" data-ph="&lt;Phase du projet&gt;" class="ghost"></span>
           </div>
         </div>
-        <div class="ver">V2.0 (DIRECT PPM)</div>
+        <div class="ver">V2.1 (DIRECT PPM)</div>
       </div>
     </div>
 
@@ -1251,7 +1495,7 @@ input:checked + .slider:before { transform: translateX(18px); }
     </div>
     
     <div class="help">
-      Workflow recommandé : <b>1) Présentation du projet (ici)</b> → <b>2) Feuille de route</b> (chantiers) → <b>3) RACI</b> → <b>4) Ressources DNSI (intégré ci-dessous, synchro directe PPM)</b> → <b>5) Fiche météo</b>.
+      Workflow recommandé : <b>1) Présentation du projet</b> → <b>2) Feuille de route</b> (grandes phases) → <b>3) RACI</b> → <b>4) Onglet Ressources &amp; PMO</b> (synchro directe) → <b>5) Fiche météo</b>.
     </div>
 
     <div class="section support-section">
@@ -1284,9 +1528,23 @@ input:checked + .slider:before { transform: translateX(18px); }
         </div>
       </div>
     </div>
+
+    <!-- V2.1 : BASCULE 2 ONGLETS INTERNES (Synthèse concise vs Atelier Ressources & PMO) -->
+    <div class="main-tabs-bar no-print" role="tablist" aria-label="Vues de la fiche projet">
+      <button type="button" class="main-tab-btn active" id="mainTabBtnFiche" role="tab" aria-selected="true" onclick="setMainTab('fiche')">
+        📄 Fiche Projet
+      </button>
+      <button type="button" class="main-tab-btn" id="mainTabBtnRes" role="tab" aria-selected="false" onclick="setMainTab('ressources')">
+        👥 Ressources &amp; PMO <span id="mainTabResBadge" class="wf-chip-badge"></span>
+      </button>
+      <span class="main-tab-hint">La Fiche Projet reste concise · la gestion détaillée des ressources s'ouvre dans l'onglet dédié.</span>
+    </div>
   </div> 
 
-  <div class="page-ver">V2.0</div>
+  <div class="page-ver">V2.1</div>
+
+  <!-- ==================== ONGLET 1 : FICHE PROJET (SYNTHÈSE CONCISE) ==================== -->
+  <div id="viewFicheProjet">
 
   <div class="section">
     <div class="box">
@@ -1420,7 +1678,21 @@ input:checked + .slider:before { transform: translateX(18px); }
     </div>
   </div>
 
-  <div class="section print-page-2">
+  <div class="section planning-section print-page-2">
+    <div class="box">
+      <div class="sect">PLANNING</div>
+      <div class="timeline-card">
+        <div id="milestonesStrip" class="milestones-strip" style="display:none;"></div>
+        <div id="ganttContainer"></div>
+      </div>
+      <div class="info">
+        <b>Non modifiable ici :</b> ce planning vient de la feuille de route cible.  
+      </div>
+      <button class="btn link" onclick="openFeuilleDeRoute()">➡ <span class="no-print">Modifier le planning dans la feuille de route</span></button>
+    </div>
+  </div>
+
+  <div class="section budget-section">
     <div class="box">
       <div class="sect">BUDGET &amp; CHARGES PROJET</div>
       <div class="bc-grid">
@@ -1444,17 +1716,17 @@ input:checked + .slider:before { transform: translateX(18px); }
           <div id="chargesProjetDemandesMeta" class="no-print"></div>
           <div class="bc-note" id="chargesProjetAssumption"></div>
           <div class="no-print" style="margin-top:6px; display:flex; align-items:center; flex-wrap:wrap; gap:4px;">
-            <button class="btn link" onclick="openRessources()">➡ Déclarer / suivre les Ressources DNSI &amp; réponses PMO (ci-dessous)</button>
+            <button class="btn link" onclick="openRessources()">➡ Ouvrir l'onglet Ressources &amp; PMO</button>
             <button type="button" class="res-guide-toggle" id="btnToggleResGuide" onclick="toggleRessourcesGuide()">ⓘ Démarche</button>
           </div>
           <div id="ressourcesGuideInline" class="res-guide-box no-print">
             <b>Comment fonctionne le circuit direct Ressources (zéro fichier JSON) ?</b>
-            <div>Déclare tes besoins par équipe et par période directement dans le panneau <b>Ressources DNSI</b> ci-dessous, puis clique sur <b>Soumettre au PMO</b>. Le PMO voit ta demande en direct dans <b>4. Revue Ressources</b>, valide ou propose un décalage à charge constante, et sa réponse apparaît aussitôt ici avec tout l'historique.</div>
+            <div>Estime tes besoins par grande phase dans l'onglet <b>Ressources &amp; PMO</b>, puis soumets-les en 1 clic. Le PMO reçoit ta demande en direct dans <b>4. Revue Ressources</b>, valide ou propose un décalage à charge constante, et sa réponse remonte automatiquement ici.</div>
             <div class="res-guide-flow">
-              <span class="res-guide-step">1. 📝 Déclaration ici</span> ➜
-              <span class="res-guide-step">2. 📤 Soumission directe PPM</span> ➜
-              <span class="res-guide-step">3. ⚖️ Arbitrage PMO (4. Revue)</span> ➜
-              <span class="res-guide-step">4. 🔔 Réponse intégrée &amp; Historique</span>
+              <span class="res-guide-step">1. ✨ Pré-saisie par phases</span> ➜
+              <span class="res-guide-step">2. 📤 Soumission directe</span> ➜
+              <span class="res-guide-step">3. ⚖️ Arbitrage PMO</span> ➜
+              <span class="res-guide-step">4. 🔔 Accord &amp; Historique</span>
             </div>
           </div>
         </div>
@@ -1464,77 +1736,123 @@ input:checked + .slider:before { transform: translateX(18px); }
       </div>
     </div>
   </div>
+  </div> <!-- fin #viewFicheProjet -->
 
-
-  <!-- V2.0 : GESTION INTÉGRÉE DES RESSOURCES DNSI & RÉPONSES PMO (MASQUÉ EN PDF 2 PAGES) -->
-  <div class="section no-print" id="ressourcesPanel">
-    <div class="res-panel-box">
-      <div class="res-panel-head">
-        <div class="res-panel-title-grp">
-          <div class="sect" style="margin:0;">👥 GESTION DES RESSOURCES DNSI &amp; RÉPONSES PMO</div>
-          <span id="resPanelStatusBadge" class="wf-chip-badge"></span>
-          <span id="resPanelSyncChip" class="res-pmo-chip">PMO #0</span>
-          <span id="resLiveLinkBadge" class="res-sync-pill" title="Synchronisation directe avec GOUVERNANCE_JSON (même navigateur)">🔗 Synchro directe PPM</span>
-        </div>
-        <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-          <button type="button" class="rbtn sm" onclick="pullFromGouvernanceIfNewer(true, true)" title="Vérifier immédiatement si une réponse PMO est disponible">🔄 Vérifier retour PMO</button>
-          <button type="button" class="rbtn sm" id="btnToggleResBody" onclick="toggleResPanelCollapse()">▾ Réduire</button>
-        </div>
-      </div>
-
-      <div id="resPanelBody">
-        <!-- Bandeau dynamique Réponse PMO / Statut / Mémo -->
-        <div id="resPmoBanner"></div>
-
-        <!-- 3 Sous-onglets -->
-        <div class="res-tabs">
-          <div class="res-tabs-left">
-            <button type="button" class="res-tab-btn active" id="resTabBtnBesoins" onclick="setResSubTab('besoins')">
-              📋 Besoins déclarés <span class="res-tab-cnt" id="resTabCntBesoins">0</span>
-            </button>
-            <button type="button" class="res-tab-btn" id="resTabBtnMensuel" onclick="setResSubTab('mensuel')">
-              📆 Vue mensuelle
-            </button>
-            <button type="button" class="res-tab-btn" id="resTabBtnHist" onclick="setResSubTab('hist')">
-              📜 Historique échanges <span class="res-tab-cnt" id="resTabCntHist">0</span>
-            </button>
+  <!-- ==================== ONGLET 2 : RESSOURCES & PMO (ATELIER ÉPURÉ V2.1) ==================== -->
+  <div id="viewRessources" class="no-print" style="display:none;">
+    <div class="section" id="ressourcesPanel">
+      <div class="res-panel-box">
+        <div class="res-panel-head">
+          <div class="res-panel-title-grp">
+            <div class="sect" style="margin:0;">👥 RESSOURCES DNSI &amp; RÉPONSES PMO</div>
+            <span id="resPanelStatusBadge" class="wf-chip-badge"></span>
+            <span id="resPanelSyncChip" class="res-pmo-chip">PMO #0</span>
+            <span id="resLiveLinkBadge" class="res-sync-pill" title="Synchronisation directe avec GOUVERNANCE_JSON (même navigateur)">🔗 Synchro directe PPM</span>
           </div>
-          <div id="resDraftActions" style="display:flex; gap:6px; flex-wrap:wrap;">
-            <button type="button" class="rbtn blue sm" onclick="openResInlineForm(null)">➕ Ajouter un besoin</button>
-            <button type="button" class="rbtn sm" onclick="prefillResFromFdr()" title="Crée une ligne par chantier daté de la Feuille de route">⚡ Depuis Feuille de route</button>
-            <button type="button" class="rbtn sm" onclick="quickAddTransverse()" title="Ajouter une ligne de pilotage continu sur toute la durée du projet">+ Pilotage transverse</button>
+          <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="rbtn sm" onclick="pullFromGouvernanceIfNewer(true, true)" title="Vérifier immédiatement si une réponse PMO est disponible">🔄 Vérifier retour PMO</button>
+            <button type="button" class="rbtn sm" onclick="setMainTab('fiche')">← Retour Fiche Projet</button>
           </div>
         </div>
 
-        <!-- SOUS-ONGLET 1 : BESOINS DÉCLARÉS & SOUMISSION -->
-        <div id="resSubBesoins">
-          <!-- Formulaire inline Ajout / Modification -->
+        <!-- Stepper visuel 3 étapes -->
+        <div class="res-stepper" id="resStepper">
+          <div class="res-step" id="resStep1">
+            <div class="res-step-num">1</div>
+            <div>
+              <div class="res-step-lbl">Estimer les besoins</div>
+              <div class="res-step-sub" id="resStep1Sub">Par grande phase et par équipe</div>
+            </div>
+          </div>
+          <div class="res-step" id="resStep2">
+            <div class="res-step-num">2</div>
+            <div>
+              <div class="res-step-lbl">Soumettre au PMO</div>
+              <div class="res-step-sub" id="resStep2Sub">Envoi direct sans fichier JSON</div>
+            </div>
+          </div>
+          <div class="res-step" id="resStep3">
+            <div class="res-step-num">3</div>
+            <div>
+              <div class="res-step-lbl">Réponse &amp; Accord</div>
+              <div class="res-step-sub" id="resStep3Sub">Validation ou décalage de dates</div>
+            </div>
+          </div>
+        </div>
+
+        <div id="resPanelBody">
+          <!-- Bandeau dynamique Réponse PMO / Statut / Mémo -->
+          <div id="resPmoBanner"></div>
+
+          <!-- Accueil épuré lorsqu'aucun besoin n'est encore déclaré -->
+          <div id="resEmptyHero" class="res-empty-hero" style="display:none;">
+            <div style="font-size:32px; line-height:1;">👥</div>
+            <h3>Déclarer les besoins de ressources DNSI</h3>
+            <p>
+              Estime tes sollicitations par <b>grande phase</b> (Cadrage, Conception, Réalisation, Recette, Déploiement, Pilotage) et par équipe DNSI. Une fois prêtes, elles partent en direct vers <b>4. Revue Ressources</b>.
+            </p>
+            <div class="res-hero-actions">
+              <button type="button" class="rbtn primary lg" onclick="openPrefillWizard()">✨ Générer une pré-saisie (grandes phases)</button>
+              <button type="button" class="rbtn blue lg" onclick="openResInlineForm(null)">➕ Ajouter un besoin manuellement</button>
+            </div>
+            <div id="resEmptyHeroHistHint" style="margin-top:12px; display:none;">
+              <button type="button" class="btn link" onclick="setResSubTab('hist'); showResWorkArea(true);">📜 Consulter l'historique existant</button>
+            </div>
+          </div>
+
+          <!-- Assistant de pré-saisie intelligente par grandes phases (aperçu à cocher) -->
+          <div id="resPrefillWizard" class="res-wizard-box">
+            <div class="res-wizard-head">
+              <div>
+                <div style="font-weight:900; font-size:13.5px; color:#1e3a8a;">✨ Générateur de pré-saisie par grandes phases</div>
+                <div style="font-size:11.5px; color:#475569; margin-top:2px;">Coche les lignes utiles à ton projet, ajuste les jours si besoin, puis valide pour les ajouter à ton brouillon.</div>
+              </div>
+              <button type="button" class="rbtn sm" onclick="closePrefillWizard()">✕ Fermer</button>
+            </div>
+
+            <div class="res-wizard-controls">
+              <label for="wizSourceSel" style="font-weight:800; color:#334155;">Base de génération :</label>
+              <select id="wizSourceSel" onchange="buildPrefillProposal()">
+                <option value="fdr">📅 Phases de ma Feuille de route</option>
+                <option value="tpl_app">💻 Gabarit : Projet applicatif / progiciel</option>
+                <option value="tpl_infra">🖥️ Gabarit : Projet infrastructure / réseau</option>
+                <option value="tpl_fast">⚡ Gabarit : Évolution rapide / petit projet</option>
+              </select>
+              <span id="wizYearWrap" style="display:none; align-items:center; gap:5px;">
+                <label for="wizYearInput" style="font-weight:700; color:#475569;">Année :</label>
+                <input type="number" id="wizYearInput" min="2025" max="2035" style="width:74px;" onchange="buildPrefillProposal()" />
+              </span>
+              <span style="margin-left:auto; display:flex; gap:5px; flex-wrap:wrap;">
+                <button type="button" class="rbtn sm" onclick="toggleAllWizardRows(true)">☑ Tout cocher</button>
+                <button type="button" class="rbtn sm" onclick="toggleAllWizardRows(false)">☐ Tout décocher</button>
+              </span>
+            </div>
+
+            <div id="wizEnvelopeBanner" class="res-wizard-env-note" style="display:none;"></div>
+            <div id="wizPreviewTableWrap"></div>
+
+            <div class="res-wizard-foot">
+              <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                <span id="wizTotalSummary" class="res-mono" style="font-size:12px; font-weight:800; color:#1e3a8a;"></span>
+                <label id="wizReplaceWrap" style="display:none; align-items:center; gap:5px; font-size:11.5px; color:#475569; cursor:pointer;">
+                  <input type="checkbox" id="wizReplaceExisting" />
+                  <span>Remplacer le brouillon actuel</span>
+                </label>
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="button" class="rbtn" onclick="closePrefillWizard()">Annuler</button>
+                <button type="button" class="rbtn green" id="btnApplyWizard" onclick="applyPrefillWizard()">✅ Ajouter la sélection</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Formulaire simplifié Ajout / Modification (4 champs essentiels + détails optionnels) -->
           <div id="resInlineForm" class="res-inline-form">
-            <div style="font-weight:800; font-size:12px; color:#1e3a8a; margin-bottom:8px;" id="resFormTitle">➕ Nouvelle sollicitation d'équipe DNSI</div>
+            <div style="font-weight:800; font-size:12.5px; color:#1e3a8a; margin-bottom:8px;" id="resFormTitle">➕ Ajouter un besoin de ressource</div>
             <input type="hidden" id="rfEditId" value="" />
-            <div class="res-form-grid">
+            <div class="res-form-essential">
               <div>
-                <label for="rfScope">Type d'intervention</label>
-                <select id="rfScope" onchange="onRfScopeChange()">
-                  <option value="chantier">Chantier Feuille de route</option>
-                  <option value="transverse">Pilotage &amp; Transverse</option>
-                </select>
-              </div>
-              <div id="rfTaskSelectWrap">
-                <label for="rfTaskSelect">Chantier Feuille de route</label>
-                <select id="rfTaskSelect" onchange="onRfTaskPick()"></select>
-              </div>
-              <div>
-                <label for="rfPhase">Phase</label>
-                <input type="text" id="rfPhase" placeholder="Ex. Réalisation" />
-              </div>
-              <div>
-                <label for="rfTitle">Libellé du besoin *</label>
-                <input type="text" id="rfTitle" placeholder="Ex. Interfaces PES / SFTP" />
-              </div>
-
-              <div>
-                <label for="rfPole">Équipe DNSI *</label>
+                <label for="rfPole">1. Équipe DNSI *</label>
                 <select id="rfPole">
                   <option value="ETUDES">📐 ETUDES — Études / Pilotage</option>
                   <option value="PIIA">🔗 PIIA — Données / Interfaces</option>
@@ -1543,78 +1861,118 @@ input:checked + .slider:before { transform: translateX(18px); }
                 </select>
               </div>
               <div>
-                <label for="rfJours">Charge estimée (jours) *</label>
+                <label for="rfPhasePick">2. Grande phase du projet *</label>
+                <select id="rfPhasePick" onchange="onRfPhasePick()"></select>
+              </div>
+              <div>
+                <label for="rfJours">3. Jours *</label>
                 <input type="number" id="rfJours" min="0.5" step="0.5" value="5" />
               </div>
               <div>
-                <label for="rfStart">Début *</label>
+                <label for="rfStart">4. Début *</label>
                 <input type="date" id="rfStart" />
               </div>
               <div>
                 <label for="rfEnd">Fin *</label>
                 <input type="date" id="rfEnd" />
               </div>
-
-              <div>
-                <label for="rfComp">Compétence / Acteur (optionnel)</label>
-                <input type="text" id="rfComp" placeholder="Ex. API, PostgreSQL, Pentest…" />
-              </div>
-              <div style="grid-column:span 3;">
-                <label for="rfComment">Justificatif / contexte pour le PMO (visible en revue)</label>
-                <input type="text" id="rfComment" placeholder="Ex. Chemin critique avant bascule, créneau flexible ou contraint…" />
-              </div>
             </div>
+
+            <details class="res-opt-details" id="rfOptDetails">
+              <summary>▸ Détails optionnels (intitulé personnalisé, compétence, justificatif PMO)</summary>
+              <div class="res-form-grid" style="margin-top:8px;">
+                <div>
+                  <label for="rfScope">Maille / Type</label>
+                  <select id="rfScope" onchange="onRfScopeChange()">
+                    <option value="phase">Grande phase</option>
+                    <option value="transverse">Pilotage &amp; Transverse</option>
+                    <option value="chantier">Chantier spécifique FDR</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="rfPhase">Nom de la phase</label>
+                  <input type="text" id="rfPhase" placeholder="Ex. Réalisation" />
+                </div>
+                <div style="grid-column:span 2;">
+                  <label for="rfTitle">Intitulé affiché (pré-rempli depuis la phase)</label>
+                  <input type="text" id="rfTitle" placeholder="Ex. Réalisation — Interfaces PIIA" />
+                </div>
+                <div id="rfTaskSelectWrap">
+                  <label for="rfTaskSelect">Ou rattacher à une tâche FDR précise</label>
+                  <select id="rfTaskSelect" onchange="onRfTaskPick()"></select>
+                </div>
+                <div>
+                  <label for="rfComp">Compétence / Acteur</label>
+                  <input type="text" id="rfComp" placeholder="Ex. API, PostgreSQL, Pentest…" />
+                </div>
+                <div style="grid-column:span 2;">
+                  <label for="rfComment">Justificatif / contexte pour le PMO</label>
+                  <input type="text" id="rfComment" placeholder="Ex. Chemin critique avant bascule, créneau flexible ou contraint…" />
+                </div>
+              </div>
+            </details>
+
             <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:10px;">
               <button type="button" class="rbtn" onclick="closeResInlineForm()">Annuler</button>
-              <button type="button" class="rbtn green" onclick="saveResInlineForm()">✅ Enregistrer la ligne</button>
+              <button type="button" class="rbtn green" onclick="saveResInlineForm()">✅ Enregistrer le besoin</button>
             </div>
           </div>
 
-          <div id="resTableContainer"></div>
+          <!-- Zone de travail complète (masquée tant que vide & sans historique ouvert) -->
+          <div id="resWorkArea">
+            <div class="res-tabs">
+              <div class="res-tabs-left">
+                <button type="button" class="res-tab-btn active" id="resTabBtnBesoins" onclick="setResSubTab('besoins')">
+                  📋 Besoins déclarés <span class="res-tab-cnt" id="resTabCntBesoins">0</span>
+                </button>
+                <button type="button" class="res-tab-btn" id="resTabBtnMensuel" onclick="setResSubTab('mensuel')">
+                  📆 Vue mensuelle
+                </button>
+                <button type="button" class="res-tab-btn" id="resTabBtnHist" onclick="setResSubTab('hist')">
+                  📜 Historique échanges <span class="res-tab-cnt" id="resTabCntHist">0</span>
+                </button>
+              </div>
+              <div id="resDraftActions" style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button type="button" class="rbtn primary sm" onclick="openPrefillWizard()">✨ Pré-saisie par phases</button>
+                <button type="button" class="rbtn blue sm" onclick="openResInlineForm(null)">➕ Ajouter un besoin</button>
+              </div>
+            </div>
 
-          <!-- Barre de soumission directe (visible en brouillon) -->
-          <div id="resSubmitBar" class="res-submit-bar">
-            <input type="text" id="resSubmitNote" placeholder="Note globale pour le PMO (optionnel, ex. Priorité bascule T4, dates flexibles sur P3…)" />
-            <div style="display:flex; gap:7px; flex-wrap:wrap; align-items:center;">
-              <button type="button" class="rbtn primary" id="btnSubmitDirectPmo" onclick="submitRessourcesDirect()">📤 Soumettre au PMO (synchro directe)</button>
-              <button type="button" class="rbtn sm" onclick="saveJson()" title="Télécharger une copie .json de secours (ex. pour transfert vers un autre PC)">💾 Copie .json</button>
+            <!-- SOUS-ONGLET 1 : BESOINS DÉCLARÉS & SOUMISSION -->
+            <div id="resSubBesoins">
+              <div id="resTableContainer"></div>
+
+              <!-- Barre de soumission directe (visible en brouillon si ≥ 1 ligne) -->
+              <div id="resSubmitBar" class="res-submit-bar">
+                <input type="text" id="resSubmitNote" placeholder="Note globale pour le PMO (optionnel, ex. Priorité bascule T4, dates flexibles sur P3…)" />
+                <div style="display:flex; gap:7px; flex-wrap:wrap; align-items:center;">
+                  <button type="button" class="rbtn primary" id="btnSubmitDirectPmo" onclick="submitRessourcesDirect()">📤 Soumettre au PMO (synchro directe)</button>
+                  <button type="button" class="rbtn sm" onclick="saveJson()" title="Télécharger une copie .json de secours (ex. pour transfert vers un autre PC)">💾 Copie .json</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- SOUS-ONGLET 2 : VUE MENSUELLE -->
+            <div id="resSubMensuel" style="display:none;">
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-top:8px;">
+                <div style="display:flex; align-items:center; gap:8px;">
+                  <label for="resMonthYearSel" style="font-size:12px; font-weight:700; color:#475569;">Exercice :</label>
+                  <select id="resMonthYearSel" onchange="renderRessourcesMonthly()" style="border:1px solid #cbd5e1; border-radius:999px; padding:4px 10px; font-weight:800; font-size:12px;"></select>
+                </div>
+                <span class="info" style="margin:0;">Répartition mensuelle au prorata des jours ouvrés (lundi → vendredi), identique à 4. Revue Ressources.</span>
+              </div>
+              <div id="resMonthlyContainer"></div>
+            </div>
+
+            <!-- SOUS-ONGLET 3 : HISTORIQUE DES ÉCHANGES -->
+            <div id="resSubHist" style="display:none;">
+              <div id="resHistContainer"></div>
             </div>
           </div>
-        </div>
-
-        <!-- SOUS-ONGLET 2 : VUE MENSUELLE -->
-        <div id="resSubMensuel" style="display:none;">
-          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-top:8px;">
-            <div style="display:flex; align-items:center; gap:8px;">
-              <label for="resMonthYearSel" style="font-size:12px; font-weight:700; color:#475569;">Exercice :</label>
-              <select id="resMonthYearSel" onchange="renderRessourcesMonthly()" style="border:1px solid #cbd5e1; border-radius:999px; padding:4px 10px; font-weight:800; font-size:12px;"></select>
-            </div>
-            <span class="info" style="margin:0;">Répartition mensuelle au prorata des jours ouvrés (lundi → vendredi), identique à 4. Revue Ressources.</span>
-          </div>
-          <div id="resMonthlyContainer"></div>
-        </div>
-
-        <!-- SOUS-ONGLET 3 : HISTORIQUE DES ÉCHANGES -->
-        <div id="resSubHist" style="display:none;">
-          <div id="resHistContainer"></div>
         </div>
       </div>
     </div>
-  </div>
-
-  <div class="section planning-section">
-    <div class="box">
-      <div class="sect">PLANNING</div>
-      <div class="timeline-card">
-        <div id="milestonesStrip" class="milestones-strip" style="display:none;"></div>
-        <div id="ganttContainer"></div>
-      </div>
-      <div class="info">
-        <b>Non modifiable ici :</b> ce planning vient de la feuille de route cible.  
-      </div>
-      <button class="btn link" onclick="openFeuilleDeRoute()">➡ <span class="no-print">Modifier le planning dans la feuille de route</span></button>
-    </div>
-  </div>
+  </div> <!-- fin #viewRessources -->
   
 </div>
 
@@ -1775,7 +2133,7 @@ input:checked + .slider:before { transform: translateX(18px); }
             <label>Hypothèses / commentaire</label>
             <textarea id="e_cp_assumption" placeholder="Hypothèses : éditeur fait l’intégration…"
                       oninput="updateChargesProjetAssumption(this.value)"></textarea>
-            <div class="hint">Le total (jours) est recalculé automatiquement. Pour déclarer les besoins datés et soumettre au PMO, utilise le bloc intégré <b>👥 Ressources DNSI</b> sur la fiche.</div>
+            <div class="hint">Le total (jours) est recalculé automatiquement. Pour déclarer les besoins par grande phase et soumettre au PMO, ouvre l’onglet <b>👥 Ressources &amp; PMO</b>.</div>
           </div>
         </div>
       </div>
@@ -1789,7 +2147,7 @@ input:checked + .slider:before { transform: translateX(18px); }
 </div>
 
 <script>
-const APP_VERSION = "V2.0";
+const APP_VERSION = "V2.1";
 
 /* Modèle interne */
 let data = {
@@ -3284,16 +3642,47 @@ function openSupport(target, url){
 }
 
 function openFeuilleDeRoute(){ openSupport("fiche-projet","GOLD_FeuilleDeRoute.html"); }
-function openRessources(){
-  resPanelCollapsed = false;
-  const body = document.getElementById("resPanelBody");
-  const btn = document.getElementById("btnToggleResBody");
-  if(body) body.style.display = "block";
-  if(btn) btn.textContent = "▾ Réduire";
-  renderRessourcesPanel();
-  const panel = document.getElementById("ressourcesPanel");
-  if(panel) panel.scrollIntoView({ behavior: "smooth", block: "start" });
+let activeMainTab = "fiche"; // "fiche" | "ressources"
+
+function setMainTab(tab){
+  activeMainTab = (tab === "ressources") ? "ressources" : "fiche";
+  const vFiche = document.getElementById("viewFicheProjet");
+  const vRes   = document.getElementById("viewRessources");
+  const bFiche = document.getElementById("mainTabBtnFiche");
+  const bRes   = document.getElementById("mainTabBtnRes");
+  if(vFiche) vFiche.style.display = (activeMainTab === "fiche") ? "block" : "none";
+  if(vRes)   vRes.style.display   = (activeMainTab === "ressources") ? "block" : "none";
+  if(bFiche){
+    bFiche.classList.toggle("active", activeMainTab === "fiche");
+    bFiche.setAttribute("aria-selected", String(activeMainTab === "fiche"));
+  }
+  if(bRes){
+    bRes.classList.toggle("active", activeMainTab === "ressources");
+    bRes.setAttribute("aria-selected", String(activeMainTab === "ressources"));
+  }
+  if(activeMainTab === "ressources"){
+    renderRessourcesPanel();
+  } else {
+    renderTimeline();
+  }
+  window.scrollTo({ top: 0, behavior: "smooth" });
 }
+
+function openRessources(){
+  setMainTab("ressources");
+}
+
+window.addEventListener("beforeprint", () => {
+  const vFiche = document.getElementById("viewFicheProjet");
+  if(vFiche && vFiche.style.display === "none"){
+    vFiche.style.display = "block";
+    renderTimeline();
+  }
+});
+window.addEventListener("afterprint", () => {
+  const vFiche = document.getElementById("viewFicheProjet");
+  if(vFiche) vFiche.style.display = (activeMainTab === "fiche") ? "block" : "none";
+});
 function openMeteo(){ openSupport("fiche-projet","GOLD_FicheMeteo.html"); }
 function openRaci(){ openSupport("fiche-projet","GOLD_RACI.html"); }
 function openPlanningDetaille(){ openSupport("fiche-projet","GOLD_Planning.html"); }
@@ -3523,6 +3912,38 @@ function getEffectiveResWorkflowStatus(){
   return wf.statut || "brouillon";
 }
 
+function getFdrPhaseSummaries(){
+  const phasesSrc =
+    (pivotModel?.feuilleDeRoute && Array.isArray(pivotModel.feuilleDeRoute.phases) && pivotModel.feuilleDeRoute.phases.length)
+      ? pivotModel.feuilleDeRoute.phases
+      : (Array.isArray(pivotModel?.phases) && pivotModel.phases.length)
+        ? pivotModel.phases
+        : [];
+  const out = [];
+  const byNorm = new Map();
+  phasesSrc.forEach(ph => {
+    const pName = String(ph.phase || ph.name || "").trim();
+    if(!pName) return;
+    const key = rNorm(pName);
+    let rec = byNorm.get(key);
+    if(!rec){
+      rec = { name: pName, start: "", end: "", taskCount: 0 };
+      byNorm.set(key, rec);
+      out.push(rec);
+    }
+    (ph.tasks || []).forEach(t => {
+      const s = String(t.start || "").slice(0, 10);
+      const e = String(t.end || t.start || "").slice(0, 10);
+      if(s && rParseIso(s)){
+        rec.taskCount++;
+        if(!rec.start || s < rec.start) rec.start = s;
+        if(!rec.end || (e && e > rec.end)) rec.end = e || s;
+      }
+    });
+  });
+  return out.filter(p => p.start && p.end);
+}
+
 function computeLineFdrImpact(d, propStart, propEnd){
   const ps = rParseIso(propStart);
   const pe = rParseIso(propEnd || propStart);
@@ -3538,16 +3959,27 @@ function computeLineFdrImpact(d, propStart, propEnd){
   }
   const tasks = getFdrTasksList();
   const match = tasks.find(t => rNorm(t.phase) === rNorm(d.phase) && rNorm(t.title) === rNorm(d.chantierTitle));
-  if(!match || !rParseIso(match.start) || !rParseIso(match.end || match.start)){
-    return { lvl: "warn", label: "Chantier non trouvé en FDR", taskRef: null };
+  if(match && rParseIso(match.start) && rParseIso(match.end || match.start)){
+    const cs = rParseIso(match.start);
+    const ce = rParseIso(match.end || match.start);
+    const late  = pe > ce ? Math.round((pe - ce) / 86400000) : 0;
+    const early = ps < cs ? Math.round((cs - ps) / 86400000) : 0;
+    if(late > 0) return { lvl: "bad", label: `⚠️ +${late} j hors FDR (fin ${toFR(match.end)})`, taskRef: match };
+    if(early > 0) return { lvl: "warn", label: `⚠️ −${early} j avant FDR (${toFR(match.start)})`, taskRef: match };
+    return { lvl: "ok", label: "✅ Compatible FDR", taskRef: match };
   }
-  const cs = rParseIso(match.start);
-  const ce = rParseIso(match.end || match.start);
-  const late  = pe > ce ? Math.round((pe - ce) / 86400000) : 0;
-  const early = ps < cs ? Math.round((cs - ps) / 86400000) : 0;
-  if(late > 0) return { lvl: "bad", label: `⚠️ +${late} j hors FDR (fin ${toFR(match.end)})`, taskRef: match };
-  if(early > 0) return { lvl: "warn", label: `⚠️ −${early} j avant FDR (${toFR(match.start)})`, taskRef: match };
-  return { lvl: "ok", label: "✅ Compatible FDR", taskRef: match };
+  const phases = getFdrPhaseSummaries();
+  const phMatch = phases.find(p => rNorm(p.name) === rNorm(d.phase) || rNorm(p.name) === rNorm(d.chantierTitle));
+  if(phMatch){
+    const cs = rParseIso(phMatch.start);
+    const ce = rParseIso(phMatch.end);
+    const late  = pe > ce ? Math.round((pe - ce) / 86400000) : 0;
+    const early = ps < cs ? Math.round((cs - ps) / 86400000) : 0;
+    if(late > 0) return { lvl: "bad", label: `⚠️ +${late} j hors phase ${phMatch.name} (fin ${toFR(phMatch.end)})`, taskRef: phMatch };
+    if(early > 0) return { lvl: "warn", label: `⚠️ −${early} j avant phase ${phMatch.name} (${toFR(phMatch.start)})`, taskRef: phMatch };
+    return { lvl: "ok", label: `✅ Compatible phase FDR`, taskRef: phMatch };
+  }
+  return { lvl: "warn", label: "Phase / chantier absent de la FDR", taskRef: null };
 }
 
 function appendCdpHistory({ action, statutResultant, resume, details=[] }){
@@ -3729,13 +4161,8 @@ function pullFromGouvernanceIfNewer(showNotif=true, showIfNone=false){
     localStorage.setItem("currentProjectJson", JSON.stringify(pivotModel));
     autoSaveToLocalStorage();
 
-    // Déplier automatiquement le panneau si une réponse PMO vient d'arriver
     if(govWf.statut === "revision_proposee" || govWf.reponseNonLue){
       resPanelCollapsed = false;
-      const body = document.getElementById("resPanelBody");
-      const btn = document.getElementById("btnToggleResBody");
-      if(body) body.style.display = "block";
-      if(btn) btn.textContent = "▾ Réduire";
     }
 
     renderAll();
@@ -3777,25 +4204,83 @@ function setResSubTab(tab){
   if(tab === "hist") renderRessourcesHistory();
 }
 
+let resForceShowWorkArea = false;
+let wizardRows = [];
+
+function showResWorkArea(flag){
+  resForceShowWorkArea = !!flag;
+  renderRessourcesPanel();
+}
+
+function populateRfPhasePick(){
+  const sel = document.getElementById("rfPhasePick");
+  if(!sel) return;
+  const phases = getFdrPhaseSummaries();
+  const win = getProjectWindowDates();
+  let opts = `<option value="__transverse__">🧭 Pilotage &amp; Transverse (${toFR(win.start)} → ${toFR(win.end)})</option>`;
+  if(phases.length > 0){
+    opts += `<optgroup label="Grandes phases de ma Feuille de route">` +
+      phases.map((p, i) => `<option value="fdr:${i}">📅 ${rEsc(p.name)} (${toFR(p.start)} → ${toFR(p.end)})</option>`).join("") +
+      `</optgroup>`;
+  }
+  const stdNames = ["Pré-cadrage","Cadrage","Conception","Réalisation","Recette","Déploiement"];
+  const existingNorms = new Set(phases.map(p => rNorm(p.name)));
+  const missingStd = stdNames.filter(n => !existingNorms.has(rNorm(n)));
+  if(missingStd.length > 0){
+    opts += `<optgroup label="Autres grandes phases DNSI">` +
+      missingStd.map(n => `<option value="std:${rEsc(n)}">📌 ${rEsc(n)}</option>`).join("") +
+      `</optgroup>`;
+  }
+  opts += `<option value="__custom__">✏️ Autre / saisie libre…</option>`;
+  sel.innerHTML = opts;
+}
+
+function onRfPhasePick(){
+  const val = document.getElementById("rfPhasePick")?.value || "";
+  const win = getProjectWindowDates();
+  if(val === "__transverse__"){
+    document.getElementById("rfScope").value = "transverse";
+    document.getElementById("rfPhase").value = "Pilotage & Transverse";
+    document.getElementById("rfTitle").value = "Pilotage & coordination projet";
+    document.getElementById("rfStart").value = win.start;
+    document.getElementById("rfEnd").value   = win.end;
+  } else if(val.startsWith("fdr:")){
+    const idx = Number(val.slice(4));
+    const p = getFdrPhaseSummaries()[idx];
+    if(p){
+      document.getElementById("rfScope").value = "phase";
+      document.getElementById("rfPhase").value = p.name;
+      document.getElementById("rfTitle").value = p.name;
+      document.getElementById("rfStart").value = p.start;
+      document.getElementById("rfEnd").value   = p.end;
+    }
+  } else if(val.startsWith("std:")){
+    const name = val.slice(4);
+    document.getElementById("rfScope").value = "phase";
+    document.getElementById("rfPhase").value = name;
+    document.getElementById("rfTitle").value = name;
+    if(!document.getElementById("rfStart").value) document.getElementById("rfStart").value = win.start;
+    if(!document.getElementById("rfEnd").value)   document.getElementById("rfEnd").value   = win.end;
+  } else if(val === "__custom__"){
+    const det = document.getElementById("rfOptDetails");
+    if(det) det.open = true;
+    document.getElementById("rfTitle")?.focus();
+  }
+  onRfScopeChange();
+}
+
 function populateRfTaskSelect(){
   const sel = document.getElementById("rfTaskSelect");
   if(!sel) return;
   const tasks = getFdrTasksList();
-  sel.innerHTML = `<option value="">-- Saisie libre ou choisir un chantier FDR --</option>` +
+  sel.innerHTML = `<option value="">-- Optionnel : choisir une tâche précise --</option>` +
     tasks.map((t, i) => `<option value="${i}">[${rEsc(t.phase)}] ${rEsc(t.title)} (${toFR(t.start)}→${toFR(t.end)})</option>`).join("");
 }
 
 function onRfScopeChange(){
-  const sc = document.getElementById("rfScope")?.value || "chantier";
+  const sc = document.getElementById("rfScope")?.value || "phase";
   const wrap = document.getElementById("rfTaskSelectWrap");
   if(wrap) wrap.style.display = (sc === "transverse") ? "none" : "block";
-  if(sc === "transverse"){
-    const win = getProjectWindowDates();
-    document.getElementById("rfPhase").value = "Pilotage & Transverse";
-    if(!document.getElementById("rfTitle").value) document.getElementById("rfTitle").value = "Direction & pilotage continu du projet";
-    if(!document.getElementById("rfStart").value) document.getElementById("rfStart").value = win.start;
-    if(!document.getElementById("rfEnd").value)   document.getElementById("rfEnd").value   = win.end;
-  }
 }
 
 function onRfTaskPick(){
@@ -3803,6 +4288,7 @@ function onRfTaskPick(){
   if(idx === "") return;
   const t = getFdrTasksList()[Number(idx)];
   if(!t) return;
+  document.getElementById("rfScope").value = "chantier";
   document.getElementById("rfPhase").value = t.phase;
   document.getElementById("rfTitle").value = t.title;
   if(t.start) document.getElementById("rfStart").value = t.start;
@@ -3814,41 +4300,73 @@ function openResInlineForm(demandId){
     alert("La demande est verrouillée dans son statut actuel. Passe d'abord en brouillon / avenant pour modifier.");
     return;
   }
+  closePrefillWizard();
   setResSubTab("besoins");
+  populateRfPhasePick();
   populateRfTaskSelect();
   const form = document.getElementById("resInlineForm");
+  const det  = document.getElementById("rfOptDetails");
   const dems = data.chargesProjet?.demandes || [];
   const existing = demandId ? dems.find(x => x.id === demandId) : null;
   const win = getProjectWindowDates();
 
   document.getElementById("rfEditId").value = existing ? existing.id : "";
   document.getElementById("resFormTitle").textContent = existing
-    ? `✏️ Modifier la sollicitation (${existing.id})`
-    : "➕ Nouvelle sollicitation d'équipe DNSI";
-  document.getElementById("rfScope").value   = existing ? (existing.scope || "chantier") : "chantier";
-  document.getElementById("rfPhase").value   = existing ? (existing.phase || "") : "";
-  document.getElementById("rfTitle").value   = existing ? (existing.chantierTitle || "") : "";
-  document.getElementById("rfPole").value    = existing ? (existing.pole || "ETUDES") : "ETUDES";
-  document.getElementById("rfJours").value   = existing ? rRound1(existing.joursDemandes) : 5;
-  document.getElementById("rfStart").value   = existing ? (existing.start || win.start) : win.start;
-  document.getElementById("rfEnd").value     = existing ? (existing.end || win.end) : win.end;
-  document.getElementById("rfComp").value    = existing ? (existing.competence || "") : "";
-  document.getElementById("rfComment").value = existing ? (existing.comment || "") : "";
+    ? `✏️ Modifier le besoin (${existing.id})`
+    : "➕ Ajouter un besoin de ressource";
+
+  if(existing){
+    document.getElementById("rfPole").value    = existing.pole || "ETUDES";
+    document.getElementById("rfJours").value   = rRound1(existing.joursDemandes);
+    document.getElementById("rfStart").value   = existing.start || win.start;
+    document.getElementById("rfEnd").value     = existing.end || win.end;
+    document.getElementById("rfScope").value   = existing.scope || "phase";
+    document.getElementById("rfPhase").value   = existing.phase || "";
+    document.getElementById("rfTitle").value   = existing.chantierTitle || "";
+    document.getElementById("rfComp").value    = existing.competence || "";
+    document.getElementById("rfComment").value = existing.comment || "";
+
+    const sel = document.getElementById("rfPhasePick");
+    if(existing.scope === "transverse"){
+      sel.value = "__transverse__";
+    } else {
+      const phases = getFdrPhaseSummaries();
+      const idx = phases.findIndex(p => rNorm(p.name) === rNorm(existing.phase));
+      if(idx >= 0) sel.value = `fdr:${idx}`;
+      else if(Array.from(sel.options).some(o => o.value === `std:${existing.phase}`)) sel.value = `std:${existing.phase}`;
+      else sel.value = "__custom__";
+    }
+    if(det) det.open = !!(existing.comment || existing.competence || (existing.chantierTitle && rNorm(existing.chantierTitle) !== rNorm(existing.phase)));
+  } else {
+    document.getElementById("rfPole").value = "ETUDES";
+    document.getElementById("rfJours").value = 5;
+    document.getElementById("rfComp").value = "";
+    document.getElementById("rfComment").value = "";
+    const phases = getFdrPhaseSummaries();
+    const sel = document.getElementById("rfPhasePick");
+    sel.value = phases.length > 0 ? "fdr:0" : "__transverse__";
+    onRfPhasePick();
+    if(det) det.open = false;
+  }
+
   onRfScopeChange();
   form.classList.add("open");
+  updateEmptyHeroVisibility();
   form.scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
 
 function closeResInlineForm(){
   document.getElementById("resInlineForm")?.classList.remove("open");
+  updateEmptyHeroVisibility();
 }
 
 function saveResInlineForm(){
   ensurePivotModelForRessources();
   const editId = document.getElementById("rfEditId").value.trim();
-  const scope  = document.getElementById("rfScope").value === "transverse" ? "transverse" : "chantier";
+  const scopeRaw = document.getElementById("rfScope").value;
+  const scope  = ["transverse","phase","chantier"].includes(scopeRaw) ? scopeRaw : "phase";
   const phase  = (document.getElementById("rfPhase").value || (scope === "transverse" ? "Pilotage & Transverse" : "Phase")).trim();
-  const title  = (document.getElementById("rfTitle").value || "").trim();
+  const title  = (document.getElementById("rfTitle").value || phase).trim();
   const pole   = String(document.getElementById("rfPole").value || "ETUDES").toUpperCase();
   const jours  = rRound1(document.getElementById("rfJours").value);
   const start  = String(document.getElementById("rfStart").value || "").slice(0, 10);
@@ -3856,7 +4374,7 @@ function saveResInlineForm(){
   const comp   = (document.getElementById("rfComp").value || "").trim();
   const comment = (document.getElementById("rfComment").value || "").trim();
 
-  if(!title){ alert("Merci de renseigner le libellé du besoin."); return; }
+  if(!title){ alert("Merci de choisir une grande phase ou de saisir un intitulé."); return; }
   if(jours <= 0){ alert("La charge estimée doit être strictement supérieure à 0 jour."); return; }
   if(!start || !end || end < start){ alert("Merci de saisir une période Début → Fin valide."); return; }
 
@@ -3890,75 +4408,456 @@ function saveResInlineForm(){
   renderAll();
   autoSaveToLocalStorage();
   broadcastProjectUpdate();
-  showToast(editId ? "Ligne de besoin mise à jour ✅" : "Besoin ajouté au brouillon ✅");
+  showToast(editId ? "Besoin mis à jour ✅" : "Besoin ajouté au brouillon ✅");
 }
 
 function deleteResDemand(demandId){
   if(getEffectiveResWorkflowStatus() !== "brouillon") return;
   if(!confirm("Supprimer cette sollicitation de ressource ?")) return;
   data.chargesProjet.demandes = (data.chargesProjet.demandes || []).filter(d => d.id !== demandId);
-  recomputeChargesFromDemandes();
+  if(data.chargesProjet.demandes.length > 0){
+    recomputeChargesFromDemandes();
+  } else {
+    data.chargesProjet.teams = RES_POLES.map(rp => ({ code: rp.code, label: rp.label, estimated: 0 }));
+    data.chargesProjet.totalEstimated = 0;
+    data.chargesProjet.byYear = {};
+    if(pivotModel) pivotModel.chargesProjet = JSON.parse(JSON.stringify(data.chargesProjet));
+  }
   renderAll();
   autoSaveToLocalStorage();
   broadcastProjectUpdate();
 }
 
-function prefillResFromFdr(){
-  if(getEffectiveResWorkflowStatus() !== "brouillon") return;
-  const tasks = getFdrTasksList().filter(t => t.start && t.end);
-  if(tasks.length === 0){
-    alert("Aucun chantier daté trouvé dans la Feuille de route. Ajoute d'abord tes chantiers dans 📅 Feuille de route ou clique sur « ➕ Ajouter un besoin ».");
+/* =========================================================================
+   V2.1 : GÉNÉRATEUR INTELLIGENT DE PRÉ-SAISIE PAR GRANDES PHASES
+   ========================================================================= */
+function openPrefillWizard(){
+  if(getEffectiveResWorkflowStatus() !== "brouillon"){
+    alert("La demande est verrouillée dans son statut actuel. Passe d'abord en brouillon / avenant pour pré-remplir.");
     return;
   }
+  closeResInlineForm();
+  const wiz = document.getElementById("resPrefillWizard");
+  if(!wiz) return;
+
+  const fdrPhases = getFdrPhaseSummaries();
+  const sel = document.getElementById("wizSourceSel");
+  const yrInp = document.getElementById("wizYearInput");
+  if(yrInp && !yrInp.value) yrInp.value = String(data.budget?.year || new Date().getFullYear());
+  if(sel){
+    sel.value = fdrPhases.length > 0 ? "fdr" : "tpl_app";
+  }
+
+  const hasExisting = (data.chargesProjet?.demandes || []).length > 0;
+  const repWrap = document.getElementById("wizReplaceWrap");
+  if(repWrap) repWrap.style.display = hasExisting ? "inline-flex" : "none";
+  const repChk = document.getElementById("wizReplaceExisting");
+  if(repChk) repChk.checked = false;
+
+  wiz.classList.add("open");
+  buildPrefillProposal();
+  updateEmptyHeroVisibility();
+  wiz.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+function closePrefillWizard(){
+  document.getElementById("resPrefillWizard")?.classList.remove("open");
+  updateEmptyHeroVisibility();
+}
+
+function getRolesTemplateForPhaseName(phaseName){
+  const n = rNorm(phaseName);
+  if(n.includes("pre-cadr") || n.includes("precadr")){
+    return [
+      { pole: "ETUDES", title: `${phaseName} — Opportunité & cadrage initial`, weight: 1.0, defJ: 5, comment: "Étude d'opportunité et préparation lancement" }
+    ];
+  }
+  if(n.includes("cadr")){
+    return [
+      { pole: "ETUDES", title: `${phaseName} — Expression de besoins & gouvernance`, weight: 1.4, defJ: 10, comment: "Ateliers métiers et dossier de cadrage" },
+      { pole: "SSI",    title: `${phaseName} — Analyse de risques & ISP`,            weight: 1.0, defJ: 3,  comment: "Homologation / exigences sécurité initiales" }
+    ];
+  }
+  if(n.includes("concept") || n.includes("archi")){
+    return [
+      { pole: "ETUDES", title: `${phaseName} — Spécifications fonctionnelles`,       weight: 1.4, defJ: 10, comment: "Validation de la conception fonctionnelle" },
+      { pole: "PIIA",   title: `${phaseName} — Modèle de données & interfaces`,      weight: 1.2, defJ: 8,  comment: "Cadrage flux, API et reprise de données" },
+      { pole: "TIRS",   title: `${phaseName} — Architecture technique & infra`,      weight: 1.0, defJ: 5,  comment: "Dimensionnement environnements et réseau" }
+    ];
+  }
+  if(n.includes("realis") || n.includes("dev") || n.includes("integ") || n.includes("const")){
+    return [
+      { pole: "ETUDES", title: `${phaseName} — Suivi réalisation & paramétrage`,     weight: 1.8, defJ: 15, comment: "Suivi intégrateur et paramétrage applicatif" },
+      { pole: "PIIA",   title: `${phaseName} — Développement interfaces & reprise`,  weight: 2.0, defJ: 15, comment: "Construction des flux et migrations" },
+      { pole: "TIRS",   title: `${phaseName} — Mise à disposition environnements`,   weight: 1.5, defJ: 10, comment: "Serveurs, bases, SSO et ouverture flux" }
+    ];
+  }
+  if(n.includes("recett") || n.includes("test") || n.includes("valid")){
+    return [
+      { pole: "ETUDES", title: `${phaseName} — Coordination recette & anomalies`,    weight: 1.4, defJ: 10, comment: "Pilotage de la campagne de recette" },
+      { pole: "PIIA",   title: `${phaseName} — Tests d'intégration & flux`,          weight: 1.0, defJ: 6,  comment: "Validation de bout en bout des interfaces" },
+      { pole: "SSI",    title: `${phaseName} — Tests sécurité & validation ISP`,     weight: 1.2, defJ: 4,  comment: "Contrôle sécurité avant mise en production" }
+    ];
+  }
+  if(n.includes("deploi") || n.includes("mep") || n.includes("prod") || n.includes("basc")){
+    return [
+      { pole: "ETUDES", title: `${phaseName} — Bascule & accompagnement démarrage`,  weight: 1.2, defJ: 10, comment: "Conduite de la bascule et VSR" },
+      { pole: "TIRS",   title: `${phaseName} — Mise en production & supervision`,    weight: 1.2, defJ: 6,  comment: "Passage en production et MCO initial" },
+      { pole: "PIIA",   title: `${phaseName} — Bascule flux de production`,          weight: 0.8, defJ: 4,  comment: "Activation des interfaces en production" }
+    ];
+  }
+  return [
+    { pole: "ETUDES", title: `${phaseName} — Contribution projet`, weight: 1.0, defJ: 5, comment: "" }
+  ];
+}
+
+function getStandardTemplatePhases(mode, year){
+  const y = Number(year) || new Date().getFullYear();
+  if(mode === "tpl_infra"){
+    return [
+      { name: "Cadrage",      start: `${y}-01-15`, end: `${y}-02-28`, roles: [
+        { pole: "TIRS",   title: "Cadrage — Audit & architecture cible", weight: 1.5, defJ: 8,  comment: "Dimensionnement infrastructure et réseau" },
+        { pole: "ETUDES", title: "Cadrage — Coordination & planning",    weight: 1.0, defJ: 4,  comment: "Cadrage projet DNSI" },
+        { pole: "SSI",    title: "Cadrage — Exigences sécurité / ISP",   weight: 1.0, defJ: 3,  comment: "Validation sécurité architecture" }
+      ]},
+      { name: "Réalisation",  start: `${y}-03-01`, end: `${y}-06-30`, roles: [
+        { pole: "TIRS",   title: "Réalisation — Déploiement infra & migration", weight: 2.5, defJ: 20, comment: "Installation, configuration et migration" },
+        { pole: "PIIA",   title: "Réalisation — Reconnexion flux & données",    weight: 1.0, defJ: 5,  comment: "Adaptation des connexions applicatives" }
+      ]},
+      { name: "Recette",      start: `${y}-07-01`, end: `${y}-08-31`, roles: [
+        { pole: "TIRS",   title: "Recette — Tests de charge & PRA",             weight: 1.2, defJ: 6,  comment: "Tests techniques et bascule" },
+        { pole: "SSI",    title: "Recette — Audit sécurité avant MEP",          weight: 1.0, defJ: 3,  comment: "Validation sécurité finale" }
+      ]},
+      { name: "Déploiement",  start: `${y}-09-01`, end: `${y}-10-15`, roles: [
+        { pole: "TIRS",   title: "Déploiement — Bascule & supervision",         weight: 1.5, defJ: 8,  comment: "Mise en production et transfert MCO" },
+        { pole: "ETUDES", title: "Déploiement — Clôture & VSR",                 weight: 0.8, defJ: 3,  comment: "Suivi post-bascule" }
+      ]}
+    ];
+  }
+  if(mode === "tpl_fast"){
+    return [
+      { name: "Cadrage",     start: `${y}-02-01`, end: `${y}-02-28`, roles: [
+        { pole: "ETUDES", title: "Cadrage — Besoin & planning", weight: 1.0, defJ: 4, comment: "Cadrage rapide avec le métier" }
+      ]},
+      { name: "Réalisation", start: `${y}-03-01`, end: `${y}-04-30`, roles: [
+        { pole: "ETUDES", title: "Réalisation — Paramétrage & suivi", weight: 1.5, defJ: 8, comment: "Mise en œuvre de l'évolution" },
+        { pole: "PIIA",   title: "Réalisation — Interface / flux",    weight: 1.0, defJ: 5, comment: "Adaptation données / API" }
+      ]},
+      { name: "Déploiement", start: `${y}-05-01`, end: `${y}-05-31`, roles: [
+        { pole: "ETUDES", title: "Déploiement — Recette & mise en service", weight: 1.0, defJ: 4, comment: "Validation métier et MEP" },
+        { pole: "TIRS",   title: "Déploiement — Mise en production",        weight: 1.0, defJ: 3, comment: "Déploiement technique" }
+      ]}
+    ];
+  }
+  return [
+    { name: "Cadrage",     start: `${y}-01-15`, end: `${y}-03-15` },
+    { name: "Conception",  start: `${y}-03-16`, end: `${y}-05-31` },
+    { name: "Réalisation", start: `${y}-06-01`, end: `${y}-09-30` },
+    { name: "Recette",     start: `${y}-10-01`, end: `${y}-11-15` },
+    { name: "Déploiement", start: `${y}-11-16`, end: `${y}-12-18` }
+  ];
+}
+
+function buildPrefillProposal(){
+  const mode = document.getElementById("wizSourceSel")?.value || "fdr";
+  const yrWrap = document.getElementById("wizYearWrap");
+  if(yrWrap) yrWrap.style.display = (mode === "fdr") ? "none" : "inline-flex";
+
+  const year = Number(document.getElementById("wizYearInput")?.value) || data.budget?.year || new Date().getFullYear();
+  let phasesList = [];
+  if(mode === "fdr"){
+    phasesList = getFdrPhaseSummaries();
+    if(phasesList.length === 0){
+      document.getElementById("wizSourceSel").value = "tpl_app";
+      if(yrWrap) yrWrap.style.display = "inline-flex";
+      phasesList = getStandardTemplatePhases("tpl_app", year);
+    }
+  } else {
+    phasesList = getStandardTemplatePhases(mode, year);
+  }
+
+  const starts = phasesList.map(p => p.start).filter(Boolean).sort();
+  const ends   = phasesList.map(p => p.end).filter(Boolean).sort();
+  const winStart = starts[0] || `${year}-01-15`;
+  const winEnd   = ends[ends.length - 1] || `${year}-12-18`;
+
+  const rows = [];
+  rows.push({
+    checked: true,
+    scope: "transverse",
+    phase: "Pilotage & Transverse",
+    chantierTitle: "Direction & pilotage continu du projet",
+    pole: "ETUDES",
+    start: winStart,
+    end: winEnd,
+    weight: 2.0,
+    joursDemandes: 15,
+    comment: "Pilotage transverse, comités et coordination sur toute la durée du projet"
+  });
+
+  phasesList.forEach(ph => {
+    const roles = Array.isArray(ph.roles) ? ph.roles : getRolesTemplateForPhaseName(ph.name);
+    roles.forEach(r => {
+      rows.push({
+        checked: true,
+        scope: "phase",
+        phase: ph.name,
+        chantierTitle: r.title,
+        pole: r.pole,
+        start: ph.start,
+        end: ph.end,
+        weight: r.weight || 1,
+        joursDemandes: r.defJ || 5,
+        comment: r.comment || ""
+      });
+    });
+  });
+
+  const env = { ETUDES: 0, PIIA: 0, TIRS: 0, SSI: 0 };
+  (data.chargesProjet?.teams || []).forEach(t => {
+    const c = String(t.code || "").toUpperCase();
+    if(Object.prototype.hasOwnProperty.call(env, c)) env[c] = Math.max(0, rRound1(t.estimated));
+  });
+  const envTotal = rRound1(env.ETUDES + env.PIIA + env.TIRS + env.SSI);
+  const envBanner = document.getElementById("wizEnvelopeBanner");
+
+  if(envTotal > 0){
+    RES_POLES.forEach(rp => {
+      const target = env[rp.code];
+      const pRows = rows.filter(r => r.pole === rp.code);
+      if(pRows.length === 0) return;
+      if(target <= 0){
+        pRows.forEach(r => { r.checked = false; });
+        return;
+      }
+      const sumW = pRows.reduce((s, r) => s + r.weight, 0) || pRows.length;
+      let allocated = 0;
+      pRows.forEach((r, idx) => {
+        if(idx === pRows.length - 1){
+          r.joursDemandes = Math.max(0.5, Math.round((target - allocated) * 2) / 2);
+        } else {
+          const share = Math.max(0.5, Math.round((target * (r.weight / sumW)) * 2) / 2);
+          r.joursDemandes = share;
+          allocated += share;
+        }
+      });
+    });
+    if(envBanner){
+      envBanner.style.display = "block";
+      envBanner.innerHTML = `💡 <b>Enveloppe existante détectée (${rFmtJ(envTotal)}) :</b> les jours proposés ci-dessous ont été pré-ventilés automatiquement à partir de ton bloc <i>Budget &amp; Charges</i> (ETUDES ${rFmtJ(env.ETUDES)} · PIIA ${rFmtJ(env.PIIA)} · TIRS ${rFmtJ(env.TIRS)} · SSI ${rFmtJ(env.SSI)}).`;
+    }
+  } else if(envBanner){
+    envBanner.style.display = "block";
+    envBanner.innerHTML = `ℹ️ <b>Estimation type proposée</b> : ajuste librement les jours et décoche les lignes non concernées avant de valider.`;
+  }
+
+  wizardRows = rows;
+  renderWizardTable();
+}
+
+function renderWizardTable(){
+  const wrap = document.getElementById("wizPreviewTableWrap");
+  if(!wrap) return;
+  const bodyHtml = wizardRows.map((r, i) => `
+    <tr style="${r.checked ? "" : "opacity:.48;"}">
+      <td style="text-align:center;">
+        <input type="checkbox" ${r.checked ? "checked" : ""} onchange="onWizCheck(${i}, this.checked)" style="width:15px; height:15px; cursor:pointer;" />
+      </td>
+      <td>
+        <div style="font-weight:800;">${rEsc(r.phase)}</div>
+        <div style="font-size:11px; color:#64748b;">${rEsc(r.chantierTitle)}</div>
+      </td>
+      <td><span class="pole-pill pp-${r.pole}">${r.pole}</span></td>
+      <td style="white-space:nowrap;">
+        <input type="date" class="wiz-inp" value="${rEsc(r.start)}" onchange="wizardRows[${i}].start=this.value" />
+        ➔
+        <input type="date" class="wiz-inp" value="${rEsc(r.end)}" onchange="wizardRows[${i}].end=this.value" />
+      </td>
+      <td style="white-space:nowrap;">
+        <input type="number" class="wiz-inp res-mono" min="0.5" step="0.5" value="${r.joursDemandes}" style="width:68px; font-weight:800;" oninput="onWizDays(${i}, this.value)" /> j
+      </td>
+    </tr>`).join("");
+
+  wrap.innerHTML = `
+    <div class="res-table-wrap">
+      <table class="res-table">
+        <thead>
+          <tr>
+            <th style="width:36px; text-align:center;">✓</th>
+            <th>Grande phase &amp; libellé</th>
+            <th>Équipe</th>
+            <th>Période</th>
+            <th>Jours</th>
+          </tr>
+        </thead>
+        <tbody>${bodyHtml}</tbody>
+      </table>
+    </div>`;
+  updateWizardSummary();
+}
+
+function onWizCheck(i, checked){
+  if(wizardRows[i]) wizardRows[i].checked = !!checked;
+  renderWizardTable();
+}
+function onWizDays(i, val){
+  if(wizardRows[i]) wizardRows[i].joursDemandes = Math.max(0.5, rRound1(val));
+  updateWizardSummary();
+}
+function toggleAllWizardRows(val){
+  wizardRows.forEach(r => { r.checked = !!val; });
+  renderWizardTable();
+}
+function updateWizardSummary(){
+  const sel = wizardRows.filter(r => r.checked);
+  const sums = { ETUDES: 0, PIIA: 0, TIRS: 0, SSI: 0 };
+  sel.forEach(r => {
+    if(Object.prototype.hasOwnProperty.call(sums, r.pole)) sums[r.pole] = rRound1(sums[r.pole] + rRound1(r.joursDemandes));
+  });
+  const tot = rRound1(sums.ETUDES + sums.PIIA + sums.TIRS + sums.SSI);
+  const elSum = document.getElementById("wizTotalSummary");
+  if(elSum){
+    elSum.textContent = `${sel.length} ligne(s) cochée(s) · Total ${rFmtJ(tot)} (ET ${sums.ETUDES} · PI ${sums.PIIA} · TI ${sums.TIRS} · SS ${sums.SSI})`;
+  }
+  const btn = document.getElementById("btnApplyWizard");
+  if(btn){
+    btn.disabled = sel.length === 0;
+    btn.textContent = `✅ Ajouter ${sel.length} besoin(s)`;
+  }
+}
+
+function applyPrefillWizard(){
+  const selected = wizardRows.filter(r => r.checked);
+  if(selected.length === 0) return;
+  for(const r of selected){
+    if(!r.start || !r.end || r.end < r.start || rRound1(r.joursDemandes) <= 0){
+      alert(`Merci de vérifier les dates et jours de la ligne « ${r.phase} (${r.pole}) ».`);
+      return;
+    }
+  }
   ensurePivotModelForRessources();
+  const replaceMode = !!document.getElementById("wizReplaceExisting")?.checked;
+  if(replaceMode){
+    data.chargesProjet.demandes = [];
+  }
   const dems = data.chargesProjet.demandes;
-  let added = 0;
   let maxN = dems.reduce((mx, d) => {
     const m = String(d.id || "").match(/(\d+)$/);
     return m ? Math.max(mx, parseInt(m[1], 10)) : mx;
   }, 0);
 
-  tasks.forEach(t => {
-    const exists = dems.some(d => rNorm(d.chantierTitle) === rNorm(t.title) && rNorm(d.phase) === rNorm(t.phase));
-    if(!exists){
-      maxN++;
-      dems.push({
-        id: `DEM-${String(maxN).padStart(3, "0")}`,
-        scope: "chantier",
-        phase: t.phase,
-        chantierTitle: t.title,
-        start: t.start,
-        end: t.end,
-        pole: "ETUDES",
-        actorId: "",
-        competence: "",
-        joursDemandes: 5,
-        joursAccordes: null,
-        statut: "demande",
-        comment: "",
-        decisionPMO: { statut: "en_attente", startPropose: "", endPropose: "", motif: "" }
-      });
-      added++;
-    }
+  let added = 0;
+  selected.forEach(r => {
+    maxN++;
+    dems.push({
+      id: `DEM-${String(maxN).padStart(3, "0")}`,
+      scope: r.scope,
+      phase: r.phase,
+      chantierTitle: r.chantierTitle,
+      start: r.start,
+      end: r.end,
+      pole: r.pole,
+      actorId: "",
+      competence: "",
+      joursDemandes: rRound1(r.joursDemandes),
+      joursAccordes: null,
+      statut: "demande",
+      comment: r.comment || "",
+      decisionPMO: { statut: "en_attente", startPropose: "", endPropose: "", motif: "" }
+    });
+    added++;
   });
 
-  if(added === 0){
-    showToast("Tous les chantiers de la Feuille de route sont déjà présents.");
-    return;
-  }
   recomputeChargesFromDemandes();
+  closePrefillWizard();
+  setResSubTab("besoins");
   renderAll();
   autoSaveToLocalStorage();
-  showToast(`⚡ ${added} ligne(s) pré-remplie(s) depuis la Feuille de route — ajuste les équipes et jours`);
+  broadcastProjectUpdate();
+  showToast(`✨ ${added} besoin(s) généré(s) par grande phase — ajuste puis soumets au PMO !`);
 }
 
+function prefillResFromFdr(){ openPrefillWizard(); }
 function quickAddTransverse(){
-  if(getEffectiveResWorkflowStatus() !== "brouillon") return;
   openResInlineForm(null);
-  document.getElementById("rfScope").value = "transverse";
-  onRfScopeChange();
+  const sel = document.getElementById("rfPhasePick");
+  if(sel){ sel.value = "__transverse__"; onRfPhasePick(); }
   document.getElementById("rfPole").value = "ETUDES";
   document.getElementById("rfJours").value = 15;
+}
+
+function updateEmptyHeroVisibility(){
+  const dems = data.chargesProjet?.demandes || [];
+  const hist = data.chargesProjet?.historique || [];
+  const wfStatut = getEffectiveResWorkflowStatus();
+  const wizOpen  = document.getElementById("resPrefillWizard")?.classList.contains("open");
+  const formOpen = document.getElementById("resInlineForm")?.classList.contains("open");
+
+  const showHero = (dems.length === 0 && wfStatut === "brouillon" && !wizOpen && !formOpen && !resForceShowWorkArea);
+  const hero = document.getElementById("resEmptyHero");
+  const work = document.getElementById("resWorkArea");
+  const histHint = document.getElementById("resEmptyHeroHistHint");
+
+  if(hero) hero.style.display = showHero ? "block" : "none";
+  if(work) work.style.display = showHero ? "none" : "block";
+  if(histHint) histHint.style.display = (showHero && hist.length > 0) ? "block" : "none";
+}
+
+function renderResStepper(effStatut, dems, wf){
+  const s1 = document.getElementById("resStep1");
+  const s2 = document.getElementById("resStep2");
+  const s3 = document.getElementById("resStep3");
+  const sub1 = document.getElementById("resStep1Sub");
+  const sub2 = document.getElementById("resStep2Sub");
+  const sub3 = document.getElementById("resStep3Sub");
+  if(!s1 || !s2 || !s3) return;
+
+  [s1, s2, s3].forEach(el => el.className = "res-step");
+  const nb = dems.length;
+  const tot = rRound1(dems.reduce((a, d) => a + rRound1(d.joursDemandes), 0));
+
+  if(effStatut === "brouillon"){
+    if(nb === 0){
+      s1.classList.add("is-active");
+      sub1.textContent = "Ajoute ou génère tes besoins par phase";
+      sub2.textContent = "Envoi direct sans fichier JSON";
+      sub3.textContent = "Validation ou décalage de dates";
+    } else {
+      s1.classList.add("is-done");
+      s2.classList.add("is-active");
+      sub1.textContent = `${nb} besoin(s) · ${rFmtJ(tot)} prêt(s)`;
+      sub2.textContent = "Clique sur « Soumettre au PMO »";
+      sub3.textContent = "En attente d'envoi";
+    }
+  } else if(effStatut === "soumise"){
+    s1.classList.add("is-done");
+    s2.classList.add("is-done");
+    s3.classList.add("is-active");
+    sub1.textContent = `${nb} besoin(s) · ${rFmtJ(tot)}`;
+    sub2.textContent = `Soumise V${wf.revision || 1} au PPM`;
+    sub3.textContent = "En cours d'arbitrage dans 4. Revue";
+  } else if(effStatut === "revision_proposee"){
+    s1.classList.add("is-done");
+    s2.classList.add("is-done");
+    s3.classList.add("is-warn");
+    sub1.textContent = `${nb} besoin(s) · ${rFmtJ(tot)}`;
+    sub2.textContent = `Revue PMO #${wf.pmoSyncVersion || 1} reçue`;
+    sub3.textContent = "Action requise : accepter ou réviser";
+  } else if(effStatut === "desynchronisee"){
+    s1.classList.add("is-warn");
+    s2.classList.add("is-warn");
+    s3.classList.add("is-warn");
+    sub1.textContent = "FDR ou charges modifiées";
+    sub2.textContent = "Ouvrir un avenant V+1";
+    sub3.textContent = "À resoumettre au PMO";
+  } else if(effStatut === "validee"){
+    s1.classList.add("is-done");
+    s2.classList.add("is-done");
+    s3.classList.add("is-done");
+    sub1.textContent = `${nb} besoin(s) · ${rFmtJ(tot)}`;
+    sub2.textContent = `Demande V${wf.revision || 1} arbitrée`;
+    sub3.textContent = `Accord validé (PMO #${wf.pmoSyncVersion || 1})`;
+  }
 }
 
 function submitRessourcesDirect(){
@@ -4064,12 +4963,24 @@ function alignFdrTaskDates(phaseName, taskTitle, newStart, newEnd){
     if(!Array.isArray(arr)) return;
     arr.forEach(ph => {
       if(rNorm(ph.phase || ph.name) !== rNorm(phaseName)) return;
-      (ph.tasks || []).forEach(t => {
+      const tasks = Array.isArray(ph.tasks) ? ph.tasks : [];
+      let matched = false;
+      tasks.forEach(t => {
         if(rNorm(t.title || t.label) === rNorm(taskTitle)){
           if(newStart && (!t.start || newStart < t.start)) t.start = newStart;
           if(newEnd && (!t.end || newEnd > t.end)) t.end = newEnd;
+          matched = true;
         }
       });
+      if(!matched && tasks.length > 0){
+        const dated = tasks.filter(t => t.start);
+        if(dated.length > 0){
+          const firstT = dated.reduce((a, b) => (b.start < a.start ? b : a), dated[0]);
+          const lastT  = dated.reduce((a, b) => ((b.end || b.start) > (a.end || a.start) ? b : a), dated[0]);
+          if(newStart && newStart < firstT.start) firstT.start = newStart;
+          if(newEnd && newEnd > (lastT.end || lastT.start)) lastT.end = newEnd;
+        }
+      }
     });
   };
   updatePhases(pivotModel?.phases);
@@ -4116,7 +5027,7 @@ function acceptPmoProposalDirect(){
     const oldS = d.start, oldE = d.end;
     const newS = d.decisionPMO.startPropose;
     const newE = d.decisionPMO.endPropose || newS;
-    if(autoAlignFdr && d.scope === "chantier"){
+    if(autoAlignFdr && (d.scope === "chantier" || d.scope === "phase")){
       alignFdrTaskDates(d.phase, d.chantierTitle, newS, newE);
     }
     d.start = newS;
@@ -4182,19 +5093,31 @@ function renderRessourcesPanel(){
   const effStatut = getEffectiveResWorkflowStatus();
   const isDraft = effStatut === "brouillon";
 
-  // Badges d'en-tête
+  if(dems.length > 0) resForceShowWorkArea = false;
+
+  const map = {
+    brouillon:         ["wf-chip-brouillon", dems.length ? `📝 ${dems.length}` : ""],
+    soumise:           ["wf-chip-soumise",   `📤 Soumise V${wf.revision || 1}`],
+    validee:           ["wf-chip-validee",   wf.reponseNonLue ? `🔔 Validée PMO` : `🟢 Validée`],
+    revision_proposee: ["wf-chip-revision",  `🔔 Réponse PMO`],
+    desynchronisee:    ["wf-chip-desync",    `⚠️ Avenant`]
+  };
+  const [cls, txt] = map[effStatut] || map.brouillon;
+
   const stBadge = document.getElementById("resPanelStatusBadge");
   if(stBadge){
-    const map = {
-      brouillon:         ["wf-chip-brouillon", "📝 Brouillon"],
-      soumise:           ["wf-chip-soumise",   `📤 Soumise V${wf.revision || 1}`],
-      validee:           ["wf-chip-validee",   `🟢 Validée V${wf.revision || 1}`],
-      revision_proposee: ["wf-chip-revision",  `🟠 Réponse PMO (V${wf.revision || 1})`],
-      desynchronisee:    ["wf-chip-desync",    `⚠️ Avenant requis`]
-    };
-    const [cls, txt] = map[effStatut] || map.brouillon;
     stBadge.className = `wf-chip-badge visible ${cls}`;
-    stBadge.textContent = txt;
+    stBadge.textContent = txt || "📝 Brouillon";
+  }
+  const mainBadge = document.getElementById("mainTabResBadge");
+  if(mainBadge){
+    if(txt){
+      mainBadge.className = `wf-chip-badge visible ${cls}`;
+      mainBadge.textContent = txt;
+    } else {
+      mainBadge.className = "wf-chip-badge";
+      mainBadge.textContent = "";
+    }
   }
 
   const syncChip = document.getElementById("resPanelSyncChip");
@@ -4207,26 +5130,26 @@ function renderRessourcesPanel(){
     liveBadge.textContent = hasGov ? "🔗 Synchro directe PPM active" : "🔗 Prêt pour synchro PPM";
   }
 
-  // Compteurs sous-onglets
+  renderResStepper(effStatut, dems, wf);
+
   const cBes = document.getElementById("resTabCntBesoins");
   const cHis = document.getElementById("resTabCntHist");
   if(cBes) cBes.textContent = String(dems.length);
   if(cHis) cHis.textContent = String(hist.length);
 
-  // Boutons brouillon
   const draftActs = document.getElementById("resDraftActions");
   if(draftActs) draftActs.style.display = isDraft ? "flex" : "none";
   const subBar = document.getElementById("resSubmitBar");
-  if(subBar) subBar.style.display = isDraft ? "flex" : "none";
-  if(!isDraft) closeResInlineForm();
+  if(subBar) subBar.style.display = (isDraft && dems.length > 0) ? "flex" : "none";
+  if(!isDraft){
+    closeResInlineForm();
+    closePrefillWizard();
+  }
 
-  // Bandeau dynamique Réponse PMO / Workflow
+  updateEmptyHeroVisibility();
   renderResPmoBanner(effStatut, wf, dems);
-
-  // Tableau des besoins
   renderResDemandsTable(dems, isDraft);
 
-  // Sous-onglets actifs
   if(resSubTab === "mensuel") renderRessourcesMonthly();
   if(resSubTab === "hist") renderRessourcesHistory();
 }
